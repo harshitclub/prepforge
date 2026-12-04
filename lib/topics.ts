@@ -204,7 +204,9 @@ export function getParsedTopic(topicId: string): ParsedTopic | null {
   const meta = TOPICS.find((t) => t.id === topicId);
   if (!meta) return null;
 
-  const prepDir = path.resolve(process.cwd(), "..", "int_prep");
+  const localPrepDir = path.resolve(process.cwd(), "data", "int_prep");
+  const parentPrepDir = path.resolve(process.cwd(), "..", "int_prep");
+  const prepDir = fs.existsSync(localPrepDir) ? localPrepDir : parentPrepDir;
   const md = fs.readFileSync(path.join(prepDir, meta.file), "utf8");
   const lines = md.split(/\r?\n/);
 
