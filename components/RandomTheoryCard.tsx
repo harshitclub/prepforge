@@ -39,6 +39,23 @@ function shuffleIds(items: TheoryQuestion[], avoidFirstId?: string): string[] {
 
 type FontScale = "normal" | "large" | "xl";
 
+const TOPIC_COLOR_MAP: Record<string, string> = {
+  "AI & Machine Learning": "purple",
+  JavaScript: "yellow",
+  TypeScript: "blue",
+  "Node.js & Express": "green",
+  Databases: "orange",
+  "Backend Engineering": "red",
+  "System Design": "cyan",
+  "Operating Systems": "indigo",
+  "Computer Networks": "pink",
+  "Programming & Architecture": "lime"
+};
+
+function getTopicColor(topic: string): string {
+  return TOPIC_COLOR_MAP[topic] ?? "blue";
+}
+
 export function RandomTheoryCard({ questions }: { questions: TheoryQuestion[] }) {
   const topics = useMemo(() => {
     const set = new Set<string>();
@@ -346,6 +363,7 @@ export function RandomTheoryCard({ questions }: { questions: TheoryQuestion[] })
       ) : (
         <div
           className={`theory-card theory-font-${fontScale}`}
+          data-topic-color={getTopicColor(current.topic)}
           onTouchStart={(e) => {
             if (e.touches.length === 1) {
               touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };

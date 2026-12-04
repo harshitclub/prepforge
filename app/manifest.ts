@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "2,210+ story-driven theoretical Q&As, study guides, and architecture diagrams for backend, AI, and systems engineering.",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#09090b",
+    background_color: "#f8fafc",
+    theme_color: "#f8fafc",
     orientation: "portrait-primary",
     icons: [
       {

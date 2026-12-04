@@ -8,6 +8,17 @@ import type { TheoryQuestion } from "@/lib/theory";
 import { ChevronRightIcon, QuizIcon, TopicIcon } from "./Icons";
 import { RandomTheoryCard } from "./RandomTheoryCard";
 
+const TOPIC_COLOR_BY_ID: Record<string, string> = {
+  javascript: "yellow",
+  typescript: "blue",
+  nodejs: "green",
+  databases: "orange",
+  backend: "red",
+  "system-design": "cyan",
+  "cn-os": "pink",
+  dsa: "purple"
+};
+
 const TRACKS = [
   {
     id: "runtime",
@@ -64,26 +75,28 @@ export function HomeDashboard({
         <div className="command-kpis">
           <div className="kpi-card">
             <span className="kpi-label">Question Bank</span>
-            <strong className="kpi-value">{totalQuestions.toLocaleString()}</strong>
+            <strong className="kpi-value" style={{ color: "var(--c-blue)" }}>
+              {totalQuestions.toLocaleString()}
+            </strong>
             <span className="kpi-sub">Questions &amp; drills</span>
           </div>
           <div className="kpi-card">
             <span className="kpi-label">Study Guides</span>
-            <strong className="kpi-value" style={{ color: "var(--success)" }}>
+            <strong className="kpi-value" style={{ color: "var(--c-green)" }}>
               {topics.length}
             </strong>
             <span className="kpi-sub">Beginner → Advanced</span>
           </div>
           <div className="kpi-card">
             <span className="kpi-label">Visualizations</span>
-            <strong className="kpi-value" style={{ color: "var(--accent)" }}>
+            <strong className="kpi-value" style={{ color: "var(--c-orange)" }}>
               24
             </strong>
             <span className="kpi-sub">SVG diagrams</span>
           </div>
           <div className="kpi-card">
             <span className="kpi-label">Theory Cards</span>
-            <strong className="kpi-value" style={{ color: "var(--purple)" }}>
+            <strong className="kpi-value" style={{ color: "var(--c-purple)" }}>
               {theoryQuestions.length.toLocaleString()}
             </strong>
             <span className="kpi-sub">Random deep-dive Q&amp;As</span>
@@ -109,7 +122,12 @@ export function HomeDashboard({
 
             <div className="topic-grid">
               {trackTopics.map((t) => (
-                <Link key={t.id} href={`/topics/${t.id}`} className="topic-card">
+                <Link
+                  key={t.id}
+                  href={`/topics/${t.id}`}
+                  className="topic-card"
+                  data-topic-color={TOPIC_COLOR_BY_ID[t.id] ?? "blue"}
+                >
                   <div className="topic-card-top">
                     <div className="topic-card-icon">
                       <TopicIcon id={t.id} size={17} />

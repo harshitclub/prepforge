@@ -18,10 +18,10 @@ const PrepContext = createContext<PrepContextValue | null>(null);
 export function PrepProvider({ children }: { children: React.ReactNode }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [quizMode, setQuizMode] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
-    const savedTheme = (localStorage.getItem(THEME_KEY) as "dark" | "light") || "dark";
+    const savedTheme = (localStorage.getItem(THEME_KEY) as "dark" | "light") || "light";
     setTheme(savedTheme);
     document.documentElement.setAttribute("data-theme", savedTheme);
   }, []);

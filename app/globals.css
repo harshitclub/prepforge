@@ -1,57 +1,102 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
-:root {
+:root,
+[data-theme="light"] {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-muted: #f1f5f9;
+  --bg-code: #f8fafc;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-fg: #ffffff;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.1);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --purple: #7c3aed;
+  --purple-soft: rgba(124, 58, 237, 0.1);
+
+  /* Vibrant Pastel + Neon Palette */
+  --c-blue: #2563eb;
+  --c-blue-soft: rgba(37, 99, 235, 0.1);
+  --c-green: #059669;
+  --c-green-soft: rgba(5, 150, 105, 0.1);
+  --c-orange: #ea580c;
+  --c-orange-soft: rgba(234, 88, 12, 0.1);
+  --c-red: #e11d48;
+  --c-red-soft: rgba(225, 29, 72, 0.1);
+  --c-yellow: #ca8a04;
+  --c-yellow-soft: rgba(234, 179, 8, 0.14);
+  --c-purple: #7c3aed;
+  --c-purple-soft: rgba(124, 58, 237, 0.1);
+  --c-cyan: #0891b2;
+  --c-cyan-soft: rgba(8, 145, 178, 0.1);
+  --c-indigo: #4f46e5;
+  --c-indigo-soft: rgba(79, 70, 229, 0.1);
+  --c-pink: #db2777;
+  --c-pink-soft: rgba(219, 39, 119, 0.1);
+  --c-lime: #65a30d;
+  --c-lime-soft: rgba(101, 163, 13, 0.11);
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 10px;
+  --sidebar-w: 272px;
+  --topbar-h: 56px;
+}
+
+[data-theme="dark"] {
   --bg: #09090b;
-  --bg-elevated: #09090b;
-  --bg-card: #111114;
-  --bg-muted: #18181b;
-  --bg-code: #0c0c0f;
+  --bg-elevated: #0c0c10;
+  --bg-card: #111116;
+  --bg-muted: #18181f;
+  --bg-code: #0c0c10;
   --border: #27272a;
   --border-hover: #3f3f46;
   --text: #fafafa;
   --text-secondary: #d4d4d8;
   --text-muted: #a1a1aa;
-  --primary: #fafafa;
+  --primary: #38bdf8;
   --primary-fg: #09090b;
   --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.1);
-  --success: #22c55e;
-  --success-soft: rgba(34, 197, 94, 0.12);
-  --warning: #eab308;
-  --warning-soft: rgba(234, 179, 8, 0.12);
-  --purple: #a78bfa;
-  --purple-soft: rgba(167, 139, 250, 0.12);
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.13);
+  --warning: #facc15;
+  --warning-soft: rgba(250, 204, 21, 0.13);
+  --purple: #c084fc;
+  --purple-soft: rgba(192, 132, 252, 0.13);
 
-  --radius: 4px;
-  --radius-sm: 3px;
-  --radius-lg: 6px;
-  --sidebar-w: 272px;
-  --topbar-h: 56px;
-}
-
-[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-muted: #f4f4f5;
-  --bg-code: #fafafa;
-  --border: #e4e4e7;
-  --border-hover: #d4d4d8;
-  --text: #09090b;
-  --text-secondary: #27272a;
-  --text-muted: #71717a;
-  --primary: #18181b;
-  --primary-fg: #fafafa;
-  --accent: #0284c7;
-  --accent-soft: rgba(2, 132, 199, 0.08);
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.1);
-  --warning: #ca8a04;
-  --warning-soft: rgba(202, 138, 4, 0.1);
-  --purple: #7c3aed;
-  --purple-soft: rgba(124, 58, 237, 0.1);
+  /* Electric Neon Counterparts */
+  --c-blue: #38bdf8;
+  --c-blue-soft: rgba(56, 189, 248, 0.14);
+  --c-green: #34d399;
+  --c-green-soft: rgba(52, 211, 153, 0.14);
+  --c-orange: #fb923c;
+  --c-orange-soft: rgba(251, 146, 60, 0.14);
+  --c-red: #fb7185;
+  --c-red-soft: rgba(251, 113, 133, 0.14);
+  --c-yellow: #facc15;
+  --c-yellow-soft: rgba(250, 204, 21, 0.14);
+  --c-purple: #c084fc;
+  --c-purple-soft: rgba(192, 132, 252, 0.14);
+  --c-cyan: #22d3ee;
+  --c-cyan-soft: rgba(34, 211, 238, 0.14);
+  --c-indigo: #818cf8;
+  --c-indigo-soft: rgba(129, 140, 248, 0.14);
+  --c-pink: #f472b6;
+  --c-pink-soft: rgba(244, 114, 182, 0.14);
+  --c-lime: #a3e635;
+  --c-lime-soft: rgba(163, 230, 53, 0.14);
 }
 
 * {
@@ -1812,4 +1857,84 @@ th {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* Vibrant Pastel & Neon Topic Color Accents */
+[data-topic-color="blue"] { --tc: var(--c-blue); --tc-soft: var(--c-blue-soft); }
+[data-topic-color="green"] { --tc: var(--c-green); --tc-soft: var(--c-green-soft); }
+[data-topic-color="orange"] { --tc: var(--c-orange); --tc-soft: var(--c-orange-soft); }
+[data-topic-color="red"] { --tc: var(--c-red); --tc-soft: var(--c-red-soft); }
+[data-topic-color="yellow"] { --tc: var(--c-yellow); --tc-soft: var(--c-yellow-soft); }
+[data-topic-color="purple"] { --tc: var(--c-purple); --tc-soft: var(--c-purple-soft); }
+[data-topic-color="cyan"] { --tc: var(--c-cyan); --tc-soft: var(--c-cyan-soft); }
+[data-topic-color="indigo"] { --tc: var(--c-indigo); --tc-soft: var(--c-indigo-soft); }
+[data-topic-color="pink"] { --tc: var(--c-pink); --tc-soft: var(--c-pink-soft); }
+[data-topic-color="lime"] { --tc: var(--c-lime); --tc-soft: var(--c-lime-soft); }
+
+.theory-card[data-topic-color] {
+  border-top: 3px solid var(--tc);
+  box-shadow: 0 6px 24px -12px var(--tc-soft);
+}
+
+.theory-card[data-topic-color] .theory-topic-pill {
+  color: var(--tc);
+  background: var(--tc-soft);
+  border-color: var(--tc);
+}
+
+.theory-card[data-topic-color] .theory-explanation strong {
+  color: var(--tc);
+}
+
+.theory-card[data-topic-color] .theory-takeaway {
+  border-left-color: var(--tc);
+  background: var(--tc-soft);
+}
+
+.topic-card[data-topic-color] .topic-card-icon {
+  background: var(--tc-soft);
+  color: var(--tc);
+  border-color: transparent;
+}
+
+.topic-card[data-topic-color] .topic-badge {
+  background: var(--tc-soft);
+  color: var(--tc);
+  border-color: transparent;
+}
+
+.topic-card[data-topic-color]:hover {
+  border-color: var(--tc);
+}
+
+.command-hero {
+  background:
+    radial-gradient(circle at 10% 15%, var(--c-blue-soft), transparent 45%),
+    radial-gradient(circle at 88% 20%, var(--c-purple-soft), transparent 45%),
+    radial-gradient(circle at 50% 95%, var(--c-green-soft), transparent 45%),
+    var(--bg-card);
+}
+
+.inline-code {
+  color: var(--c-pink);
+  background: var(--c-pink-soft);
+  border: 1px solid rgba(219, 39, 119, 0.18);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+}
+
+.q-body strong {
+  color: var(--c-indigo);
+}
+
+.concept-chip {
+  color: var(--c-cyan);
+  background: var(--c-cyan-soft);
+  border-color: transparent;
+}
+
+.brand-logo {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #38bdf8;
+  border-color: #334155;
 }
