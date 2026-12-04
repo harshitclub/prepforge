@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Backend Prep Hub
+
+A Next.js study portal for backend engineering, AI/ML, databases, system design, operating systems, computer networks, JavaScript, TypeScript, Node.js, and Python DSA.
+
+## Features
+
+- **8 Study Guides**: Structured interview guides from `../int_prep/*.md` with 24 inline SVG architecture diagrams and Quiz Mode.
+- **2,210+ Theory Q&As**: Story-driven, random-shuffled theory cards on the homepage with topic filters, Self-Test blur, audio playback (`speechSynthesis`), swipe/keyboard navigation, and font scaling.
+- **Global Quick Jump (`Ctrl/Cmd + K`)**: Instant search across all theory cards and study guides.
+- **Offline PWA**: Installable web app with service worker caching and dark/light Zinc theme.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx next build --webpack
+npm run start
+```

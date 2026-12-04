@@ -1,0 +1,1722 @@
+[
+  {
+    "id": "ts-1",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "What is the fundamental difference between static typing and dynamic typing?",
+    "explanation": "Think of static typing like checking luggage dimensions at the airport gate before boarding, while dynamic typing is waiting until you try to shove the bag into the overhead bin mid-flight. In a statically typed language like TypeScript, types are verified before the program ever runs, catching mismatches early. In a dynamically typed language like JavaScript, variables do not have fixed types attached to them; instead, values carry their own types and errors only surface when an invalid operation actually executes at runtime.",
+    "keyTakeaway": "Static typing checks type compatibility before execution, whereas dynamic typing checks values only when operations run."
+  },
+  {
+    "id": "ts-2",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "Why is TypeScript described as a gradual static type system on top of a dynamic language?",
+    "explanation": "JavaScript is inherently dynamic, meaning any variable can hold a number one moment and a string the next. Rather than forcing you to annotate every single line from day one, TypeScript lets you adopt static types incrementally, like adding guardrails to a highway one mile at a time. You can leave parts of a codebase untyped or loosely typed while strictly checking critical business logic, making migration from JavaScript practical.",
+    "keyTakeaway": "Gradual typing allows developers to mix strict static checks with flexible dynamic code during incremental adoption."
+  },
+  {
+    "id": "ts-3",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "What is the difference between strong versus weak typing and static versus dynamic typing?",
+    "explanation": "People often confuse these two axes, but they measure completely different things: static versus dynamic asks when types are checked, while strong versus weak asks how strictly a language resists implicit conversions. For example, Python is dynamic yet strongly typed because it refuses to silently add a number to a string, whereas JavaScript is dynamic and weakly typed because it happily coerces a number into a string during concatenation. TypeScript adds static checking on top of JavaScript, catching those questionable operations before runtime.",
+    "keyTakeaway": "Static versus dynamic describes when types are checked, while strong versus weak describes how strictly implicit coercions are prevented."
+  },
+  {
+    "id": "ts-4",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "How does static typing act as living documentation for a software team?",
+    "explanation": "Imagine walking into a kitchen where every jar is unlabeled versus one where every container clearly states its contents and expiration date. Static type signatures describe the exact shape of inputs a function expects and the outputs it promises to return, without you having to read the entire implementation. Unlike comments that quietly rot when code changes, type annotations are verified by the compiler on every build, so they stay accurate automatically.",
+    "keyTakeaway": "Static types serve as compiler-verified documentation that never drifts out of sync with the actual code."
+  },
+  {
+    "id": "ts-5",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "What kinds of bugs can static typing catch, and what bugs can it not catch?",
+    "explanation": "Static typing excels at catching structural and contract mistakes, such as misspelling a property name, passing a string where a number is expected, or forgetting to handle a missing value. However, a type checker cannot verify business logic or runtime external data, much like a spellchecker can confirm every word is spelled right without knowing if your essay makes sense. If an API returns unexpected JSON at runtime or your discount formula uses plus instead of minus, static types alone will not save you.",
+    "keyTakeaway": "Static typing eliminates shape and contract errors at compile time, but cannot catch flawed business logic or unvalidated external payloads."
+  },
+  {
+    "id": "ts-6",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "Why does static typing dramatically improve IDE refactoring and autocompletion?",
+    "explanation": "Without static types, an editor can only guess what methods an object might have by scanning text patterns across files, which is like trying to navigate a city with a hand-drawn sketch. With TypeScript's type system, the language server builds an exact map of every variable, parameter, and return value across your entire project. When you rename a property or inspect an object, the editor knows with certainty which references belong to that exact type and updates them safely.",
+    "keyTakeaway": "Static types give IDEs a precise semantic map of your codebase, enabling reliable autocompletion and safe automated refactoring."
+  },
+  {
+    "id": "ts-7",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "What trade-offs does introducing a static type system bring to a JavaScript project?",
+    "explanation": "Adding static types is like putting up scaffolding before painting a building: it takes extra setup and discipline upfront, but prevents costly falls later. You gain earlier bug detection, safer refactoring, and clearer team contracts, at the cost of a build step, learning type-level concepts, and occasionally wrestling with complex third-party types. For tiny throwaway scripts, that overhead may feel heavy, whereas for multi-person or long-lived applications, the safety pays for itself many times over.",
+    "keyTakeaway": "Static typing trades upfront annotation and build-step overhead for long-term maintainability and fewer runtime surprises."
+  },
+  {
+    "id": "ts-8",
+    "topic": "TypeScript",
+    "subtopic": "Static vs Dynamic Typing",
+    "question": "Why does a passing TypeScript compilation not guarantee zero runtime type errors?",
+    "explanation": "TypeScript only guards the boundaries inside your source code at compile time, like an airport security checkpoint that screens passengers before they board. Once the compiled JavaScript runs in the browser or Node, external data from network requests, user input, or poorly typed libraries can enter without matching the compile-time promises. Unless you validate external boundaries at runtime, bad data can still slip through and cause runtime failures.",
+    "keyTakeaway": "Compile-time types do not automatically validate untrusted runtime inputs like network responses or user data."
+  },
+  {
+    "id": "ts-9",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "What is structural typing, and how does it differ from nominal typing?",
+    "explanation": "Nominal typing is like a VIP club that checks your membership card's exact brand name at the door, which is how Java and C# work. Structural typing, which TypeScript uses, is like a lock that only cares whether your key has the right teeth and grooves, regardless of what label is stamped on it. If two types have the same required properties and compatible types, TypeScript treats them as compatible even if they have completely different names.",
+    "keyTakeaway": "Structural typing determines compatibility by the shape of a value rather than the explicit name of its type."
+  },
+  {
+    "id": "ts-10",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "Why did the TypeScript team choose structural typing over nominal typing?",
+    "explanation": "JavaScript code relies heavily on object literals, duck typing, and passing plain objects around without formal class hierarchies. If TypeScript had used nominal typing, developers would constantly have to create formal classes and explicit inheritance chains just to pass a simple configuration object to a function. Structural typing mirrors how idiomatic JavaScript already works, allowing plain objects to satisfy interfaces seamlessly.",
+    "keyTakeaway": "TypeScript adopted structural typing because it naturally fits JavaScript's object-literal and duck-typed programming style."
+  },
+  {
+    "id": "ts-11",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "How does duck typing relate to structural typing?",
+    "explanation": "Duck typing comes from the saying: if it walks like a duck and quacks like a duck, treat it as a duck. In dynamic languages like JavaScript, duck typing happens at runtime when code simply tries to call a method and hopes it exists. Structural typing in TypeScript is the compile-time equivalent of duck typing: the compiler checks before running that the object actually has the expected walk and quack methods.",
+    "keyTakeaway": "Structural typing is essentially compile-time, statically verified duck typing."
+  },
+  {
+    "id": "ts-12",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "Why does TypeScript allow an object with extra properties to be assigned to a type with fewer properties in some cases, yet reject it in object literals?",
+    "explanation": "Normally, having extra properties is harmless under structural typing, just like a Swiss Army knife still works when you only need a bottle opener. However, when you write a brand-new object literal directly where a specific type is expected, TypeScript triggers excess property checking because extra keys in a fresh literal are usually typos or misunderstandings. Once that object is stored in a variable first, TypeScript falls back to pure structural compatibility and allows the extra properties.",
+    "keyTakeaway": "TypeScript applies stricter excess property checks on fresh object literals to catch typos, while variables follow pure structural subtyping."
+  },
+  {
+    "id": "ts-13",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "What is a potential pitfall of structural typing when two distinct domain concepts share the same shape?",
+    "explanation": "Imagine a UserId and an OrderId that are both represented as plain strings, or Dollars and Euros that are both plain numbers. Because their shapes are identical, a structurally typed system will happily let you pass an OrderId into a function expecting a UserId without warning. Without extra safeguards, structural typing cannot tell two semantically different concepts apart when their underlying data structures match.",
+    "keyTakeaway": "Structural typing can accidentally allow mixing distinct domain concepts if they share the exact same underlying shape."
+  },
+  {
+    "id": "ts-14",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "How do developers simulate nominal typing in TypeScript when they need strict identity checks?",
+    "explanation": "To make two identical shapes incompatible, developers use a technique called branding or tagging, which is like putting an invisible watermark on a banknote. By intersecting a primitive or object type with a phantom property carrying a unique literal tag, the compiler treats the two types as structurally distinct even though no extra data exists at runtime. Classes with private or protected members also behave nominally in TypeScript because the compiler checks that both values originate from the same class declaration.",
+    "keyTakeaway": "Branded types with phantom tag properties or classes with private members let you emulate nominal typing inside TypeScript."
+  },
+  {
+    "id": "ts-15",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "Why do TypeScript classes with private properties behave nominally instead of structurally?",
+    "explanation": "Normally, two classes with identical public fields are interchangeable in TypeScript. However, when a class declares a private or protected property, TypeScript requires any compatible value to originate from that exact same class declaration rather than an unrelated lookalike. This protects encapsulation, ensuring an outsider cannot forge an object that mimics internal state.",
+    "keyTakeaway": "Private and protected class members enforce origin-based nominal checks to protect internal encapsulation."
+  },
+  {
+    "id": "ts-16",
+    "topic": "TypeScript",
+    "subtopic": "Structural vs Nominal Typing",
+    "question": "What does subtyping mean in a structural type system?",
+    "explanation": "In a structural type system, type A is a subtype of type B if A has at least everything B requires, with compatible types for each member. Think of a smartphone as a subtype of a telephone: it can do everything a basic phone does, plus extra features like running apps. Therefore, anywhere the system asks for a basic phone, you can safely hand it a smartphone.",
+    "keyTakeaway": "A structural subtype provides at least all the required members of its supertype, making it safely substitutable wherever the supertype is expected."
+  },
+  {
+    "id": "ts-17",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "What is type erasure in TypeScript?",
+    "explanation": "Type erasure means that every interface, type alias, generic parameter, and type annotation is completely stripped away when TypeScript compiles into JavaScript. Imagine writing pencil notes in the margins of a script to help actors rehearse, then erasing all the pencil marks before printing the final book. The JavaScript engine that eventually runs your code never sees any TypeScript types.",
+    "keyTakeaway": "Type erasure removes all TypeScript-only type syntax during compilation, leaving pure JavaScript for runtime."
+  },
+  {
+    "id": "ts-18",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "Why does TypeScript perform type erasure instead of keeping type metadata at runtime?",
+    "explanation": "A core design goal of TypeScript is zero runtime overhead and complete alignment with standard JavaScript semantics. If TypeScript injected hidden type descriptors and runtime checks everywhere, compiled bundles would bloat, execution would slow down, and interoperating with plain JavaScript libraries would become messy. By erasing types, TypeScript guarantees that your runtime performance and behavior match the underlying JavaScript you wrote.",
+    "keyTakeaway": "Erasing types ensures zero runtime performance cost and keeps generated JavaScript clean and idiomatic."
+  },
+  {
+    "id": "ts-19",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "Why can you not use an interface or type alias with the runtime instanceof operator?",
+    "explanation": "The instanceof operator is a JavaScript runtime instruction that walks an object's prototype chain to see if it was built by a specific constructor function. Because interfaces and type aliases are erased completely during compilation, they do not exist as objects or functions when the code runs. Trying to check a value against an interface at runtime is like asking a security guard to check a badge that only existed in the blueprint.",
+    "keyTakeaway": "Interfaces and type aliases do not exist at runtime after type erasure, so runtime operators like instanceof cannot inspect them."
+  },
+  {
+    "id": "ts-20",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "How does type erasure affect TypeScript generics at runtime?",
+    "explanation": "In languages like C#, generic type arguments are preserved at runtime so the program can inspect what type a list holds. In TypeScript, generics are purely a compile-time checking mechanism and are completely erased in the emitted JavaScript. A generic function compiles down to a single plain JavaScript function with no runtime awareness of what type parameter was passed.",
+    "keyTakeaway": "Generic type parameters exist only during compile-time checking and leave no trace in the emitted JavaScript."
+  },
+  {
+    "id": "ts-21",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "Which TypeScript features are NOT erased at runtime, and why?",
+    "explanation": "While most TypeScript syntax is purely type-level, a few features like standard enums, namespaces with runtime code, and parameter properties actually generate real JavaScript objects or assignments. This happens because those constructs introduce runtime values or initialization logic rather than just describing shapes. Modern TypeScript guidelines often encourage type-only alternatives like union literals so that compilation remains strictly type erasure.",
+    "keyTakeaway": "Constructs like non-const enums and class parameter properties emit actual JavaScript code rather than being purely erased."
+  },
+  {
+    "id": "ts-22",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "What does the principle of TypeScript having distinct value space and type space mean?",
+    "explanation": "TypeScript maintains two parallel worlds inside the same file: the value space, which contains variables, functions, and classes that survive into JavaScript, and the type space, which contains interfaces and type aliases that vanish after compilation. A single name, like a class, can actually live in both spaces at once—acting as a constructor value at runtime and a shape type at compile time. Understanding which space an identifier belongs to explains why you cannot pass a type into a runtime function.",
+    "keyTakeaway": "TypeScript separates compile-time type declarations from runtime values, erasing everything in the type space upon compilation."
+  },
+  {
+    "id": "ts-23",
+    "topic": "TypeScript",
+    "subtopic": "Type Erasure",
+    "question": "Why are type assertions (the as keyword) potentially dangerous if misunderstood?",
+    "explanation": "A type assertion tells the compiler to trust you and treat a value as a different type, without generating any runtime conversion or validation code. It is like putting a 'Fragile: Glass' sticker on a cardboard box without actually checking what is inside; if the box holds bricks, nothing stops it from breaking a shelf later. Because the assertion is erased at runtime, an incorrect assertion silently bypasses compiler safety.",
+    "keyTakeaway": "Type assertions override the compiler's judgment at compile time without performing any runtime checks or conversions."
+  },
+  {
+    "id": "ts-24",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What are the five main stages of the TypeScript compiler pipeline in order?",
+    "explanation": "The TypeScript compiler processes your source code in a clean assembly line: Scanner, Parser, Binder, Checker, and Emitter. First it breaks raw text into tokens, then builds a structural tree of the code, links names to their declarations, verifies that all types match up, and finally writes out clean JavaScript. Each stage transforms the program into a richer representation for the next stage.",
+    "keyTakeaway": "TypeScript compiles code through five sequential stages: Scanner, Parser, Binder, Checker, and Emitter."
+  },
+  {
+    "id": "ts-25",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What is the role of the Scanner in the TypeScript compiler?",
+    "explanation": "The Scanner, also called a lexer, reads your source file character by character and groups them into meaningful chunks called tokens, such as keywords, identifiers, numbers, and punctuation. Think of it like reading a sentence and separating letters into individual words and commas before figuring out the grammar. It ignores whitespace and comments unless needed, handing a clean stream of tokens to the Parser.",
+    "keyTakeaway": "The Scanner converts raw source code text into a stream of meaningful lexical tokens."
+  },
+  {
+    "id": "ts-26",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What does the Parser produce in the TypeScript compiler pipeline?",
+    "explanation": "The Parser takes the flat stream of tokens from the Scanner and organizes them into an Abstract Syntax Tree, or AST, which represents the grammatical structure of your program. If the Scanner identifies the words in a sentence, the Parser diagrams the sentence into subjects, verbs, and clauses. If you have a missing bracket or malformed statement, the Parser catches those syntax errors right here.",
+    "keyTakeaway": "The Parser transforms tokens into an Abstract Syntax Tree (AST) and reports syntax errors."
+  },
+  {
+    "id": "ts-27",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What is the purpose of the Binder stage in TypeScript?",
+    "explanation": "Once the Parser builds the AST, the Binder walks through it to create Symbols and link every identifier usage to its corresponding declaration. Imagine reading a novel and building a character index that connects every mention of 'he' or 'Alice' back to the exact character profile. This scoping and symbol table allows later stages to know instantly which variable or type a name refers to.",
+    "keyTakeaway": "The Binder builds symbol tables and links identifier references across scopes to their original declarations."
+  },
+  {
+    "id": "ts-28",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What happens during the Checker stage of the TypeScript compiler?",
+    "explanation": "The Checker is the heart of TypeScript's intelligence and usually the most computationally heavy stage. Using the AST from the Parser and the Symbols from the Binder, it infers types, resolves generics, performs control flow narrowing, and verifies that every assignment and function call is type-safe. Whenever you see a red squiggly line about an incompatible type in your editor, the Checker produced that diagnostic.",
+    "keyTakeaway": "The Checker performs type inference and semantic validation across the AST and symbol tables to produce type diagnostics."
+  },
+  {
+    "id": "ts-29",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What does the Emitter do at the end of the TypeScript pipeline?",
+    "explanation": "The Emitter takes the AST and generates the final output files, which typically include compiled JavaScript, source maps, and optionally declaration files. During emission, it strips away all TypeScript-only type annotations and downlevels modern JavaScript syntax if you are targeting an older runtime environment. Notably, unless configured otherwise, the Emitter can still produce JavaScript even if the Checker reported type errors.",
+    "keyTakeaway": "The Emitter strips types, downlevels syntax if needed, and writes the final JavaScript, source maps, and declaration files."
+  },
+  {
+    "id": "ts-30",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "Why can TypeScript emit JavaScript even when type errors exist?",
+    "explanation": "Because type checking and code emission are decoupled in TypeScript's architecture, the Emitter does not strictly depend on the Checker passing with zero errors. This design helps developers migrating messy JavaScript codebases: they can still run and test their application while fixing type errors piece by piece. If you want to block output on errors, you can enable the noEmitOnError compiler option.",
+    "keyTakeaway": "TypeScript decouples type checking from emission so developers can still generate runnable JavaScript during incremental migrations."
+  },
+  {
+    "id": "ts-31",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "How do tools like esbuild or SWC compile TypeScript so much faster than tsc?",
+    "explanation": "Tools like esbuild and SWC skip the Binder and Checker stages completely and only perform parsing and emission—essentially stripping out type annotations file by file. Because type checking requires resolving symbols and relationships across the entire project graph, skipping it makes transpilation orders of magnitude faster. However, those tools do not catch type errors, so teams still run the TypeScript compiler separately in CI or editors for safety.",
+    "keyTakeaway": "Fast bundlers achieve speed by only stripping type syntax per file while skipping TypeScript's project-wide type checker."
+  },
+  {
+    "id": "ts-32",
+    "topic": "TypeScript",
+    "subtopic": "Compiler Pipeline",
+    "question": "What is the role of the TypeScript Language Service in an IDE?",
+    "explanation": "While the command-line compiler runs once from start to finish, the TypeScript Language Service wraps the same compiler pipeline in a long-lived background process tailored for editors. It caches ASTs and type information in memory and incrementally updates only the files you edit, giving instant feedback for hover tooltips, go-to-definition, and autocomplete. This keeps your editor responsive even in massive codebases.",
+    "keyTakeaway": "The Language Service keeps an incremental, cached instance of the compiler pipeline running to power real-time IDE features."
+  },
+  {
+    "id": "ts-33",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "What does it mean for a type system to be 'sound'?",
+    "explanation": "A sound type system offers a mathematical guarantee: if a program compiles without errors, a value at runtime will never violate its static type. Think of it like a bank vault that is physically impossible to open without the exact combination. In a 100 percent sound system, runtime type mismatches simply cannot happen unless you step outside the language.",
+    "keyTakeaway": "Type soundness means a compiled program is mathematically guaranteed never to suffer a type mismatch at runtime."
+  },
+  {
+    "id": "ts-34",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "Why is TypeScript intentionally not 100 percent sound?",
+    "explanation": "Achieving total soundness on top of a wildly dynamic language like JavaScript would force developers to write mountains of boilerplate and reject common, safe JavaScript patterns. TypeScript's creators explicitly chose pragmatism over academic purity, aiming to catch the vast majority of real-world bugs while keeping developer productivity high. They designed a sweet spot where the type system is helpful and ergonomic rather than painfully restrictive.",
+    "keyTakeaway": "TypeScript intentionally sacrifices complete soundness to stay ergonomic, practical, and compatible with idiomatic JavaScript."
+  },
+  {
+    "id": "ts-35",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "How do mutable arrays create a classic soundness hole in TypeScript?",
+    "explanation": "In TypeScript, an array of Dogs is treated as assignable to an array of Animals because a Dog is an Animal. While reading from that array is safe, mutating it through the Animal reference lets you push a Cat into what is actually a Dog array. Strict academic type systems forbid this, but TypeScript allows it because treating arrays as read-only everywhere would frustrate everyday JavaScript coding.",
+    "keyTakeaway": "TypeScript treats mutable arrays covariantly for convenience, which allows pushing incompatible subtypes through a broader array reference."
+  },
+  {
+    "id": "ts-36",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "Why does indexing an array or object by number or string normally not include undefined by default?",
+    "explanation": "If you look up an item at index 100 of a 3-element array, JavaScript returns undefined at runtime. By default, TypeScript types array element access as the element type alone rather than element-or-undefined, because forcing null checks on every single array loop would overwhelm developers. However, projects wanting stricter soundness here can turn on the noUncheckedIndexedAccess flag.",
+    "keyTakeaway": "By default, TypeScript omits undefined from indexed access types for convenience, trading safety for cleaner loop code."
+  },
+  {
+    "id": "ts-37",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "Why does TypeScript allow a function that returns a value to be passed where a void-returning function is expected?",
+    "explanation": "In JavaScript, callbacks like array forEach ignore whatever value your callback returns. If TypeScript forbade passing a function that returns a number or boolean into a callback expecting void, common patterns like calling an array push inside a callback would fail to compile. Treating void returns as 'the caller promises to ignore the return value' is a pragmatic choice that matches how JavaScript callbacks actually work.",
+    "keyTakeaway": "A void return type in a callback contract means the caller ignores the return value, not that the function is forbidden from returning anything."
+  },
+  {
+    "id": "ts-38",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "How can object property mutation break TypeScript's type narrowing assumptions?",
+    "explanation": "When you check that an object property is not null, TypeScript narrows its type for the lines that follow. However, if you call another function in between, that function might mutate the shared object and set the property back to null behind the scenes. TypeScript assumes functions generally do not invalidate local property checks because tracking every possible side effect globally would make type checking impossibly slow and noisy.",
+    "keyTakeaway": "TypeScript assumes function calls do not silently mutate narrowed object properties, trading global alias tracking for speed and simplicity."
+  },
+  {
+    "id": "ts-39",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "What is the relationship between type assertions and soundness?",
+    "explanation": "Type assertions act as an escape hatch where the programmer tells the compiler, 'I know more than you do here.' Every time you use an assertion, you manually disable the compiler's verification for that expression, creating a potential soundness gap if your assumption is wrong. They exist for pragmatic situations—like interacting with untyped DOM APIs—where the developer truly has context the compiler cannot infer.",
+    "keyTakeaway": "Type assertions intentionally bypass compiler verification as a pragmatic escape hatch, shifting type-safety responsibility to the developer."
+  },
+  {
+    "id": "ts-40",
+    "topic": "TypeScript",
+    "subtopic": "Soundness vs Pragmatism",
+    "question": "How do TypeScript's strictness flags let teams tune the balance between soundness and pragmatism?",
+    "explanation": "Instead of forcing one rigid rulebook on everyone, TypeScript offers compiler flags that act like dials on a soundboard. A team porting legacy JavaScript can start with relaxed settings, while a team building financial software can turn on strict null checks, strict function types, and unchecked index checks. This lets each project decide exactly how close to full soundness it wants to get.",
+    "keyTakeaway": "Compiler strictness flags allow teams to dial TypeScript closer to mathematical soundness as their codebase matures."
+  },
+  {
+    "id": "ts-41",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "What is a 'top type' in type theory, and which types play that role in TypeScript?",
+    "explanation": "If you picture all types as a family tree or hierarchy of sets, a top type is the universal superset at the very peak that encompasses every possible value in the language. Any string, number, object, or function is assignable to a top type. TypeScript actually has two top types: unknown, which is type-safe, and any, which disables type checking altogether.",
+    "keyTakeaway": "A top type is the universal supertype capable of holding any value; in TypeScript, both unknown and any sit at the top."
+  },
+  {
+    "id": "ts-42",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "What is the critical difference between 'any' and 'unknown'?",
+    "explanation": "Think of any as a VIP pass that lets you walk anywhere without security checks, while unknown is a locked mystery box you are not allowed to open until you inspect what is inside. With any, TypeScript lets you call any method or read any property without complaint, turning off type safety completely. With unknown, TypeScript accepts any value in, but forbids you from using it until you narrow its type with runtime checks.",
+    "keyTakeaway": "any turns off type checking completely, whereas unknown accepts any value safely by requiring narrowing before use."
+  },
+  {
+    "id": "ts-43",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "Why is 'any' sometimes called contagious in a TypeScript codebase?",
+    "explanation": "If you assign a value typed as any to a variable or return it from a function, that lack of type checking spreads outward like ink in water. Any expression computed from an any value often becomes any itself, silently disabling TypeScript's safety net across downstream functions. That is why using unknown at untrusted boundaries is strongly preferred over any.",
+    "keyTakeaway": "any propagates silently through expressions and function boundaries, eroding type safety across connected code."
+  },
+  {
+    "id": "ts-44",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "What is a 'bottom type' in type theory, and how does 'never' represent it in TypeScript?",
+    "explanation": "At the very bottom of the type hierarchy sits the bottom type, which represents the empty set of values—a type that no runtime value can ever inhabit. In TypeScript, this is the never type. Because no value can ever be of type never, it is assignable to every other type, yet nothing (except never itself) can be assigned to it.",
+    "keyTakeaway": "never is TypeScript's bottom type representing the empty set of values that can never occur at runtime."
+  },
+  {
+    "id": "ts-45",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "In what real-world situations does a function naturally have a return type of 'never'?",
+    "explanation": "A function returns never when it cannot reach its end point normally—like a one-way street with no exit. This happens when a function always throws an exception, enters an infinite event loop, or terminates the process. It tells the compiler that execution will never continue past a call to that function.",
+    "keyTakeaway": "Functions that always throw errors or run infinite loops have a return type of never because they never finish normally."
+  },
+  {
+    "id": "ts-46",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "How is the 'never' type useful in exhaustive union checking?",
+    "explanation": "When you handle every possible case of a union type in a switch statement, the remaining type in the default branch narrows down to never because zero possibilities are left. If you try to pass that leftover value into a helper expecting never, TypeScript will celebrate when all cases are handled. However, if someone adds a new option to the union later and forgets to update the switch, the leftover value is no longer never, triggering an immediate compile-time error.",
+    "keyTakeaway": "Assigning a leftover branch value to never creates a compile-time exhaustiveness check that catches unhandled union cases."
+  },
+  {
+    "id": "ts-47",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "What is the conceptual difference between 'void' and 'never'?",
+    "explanation": "Void means a function finishes its work and returns normally, just without handing back any meaningful value—like a courier dropping off a package and leaving empty-handed. Never means the function does not finish returning at all, such as crashing with an error or looping forever. One represents an empty return; the other represents the impossibility of returning.",
+    "keyTakeaway": "void indicates a normal return with no meaningful value, while never indicates that a function never returns at all."
+  },
+  {
+    "id": "ts-48",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "What is the difference between 'object', 'Object', and '{}' in TypeScript?",
+    "explanation": "The lowercase object type means any non-primitive value, such as arrays, functions, and plain objects, excluding strings, numbers, and booleans. The empty braces type '{}' and uppercase 'Object' are much broader: they match almost every value except null and undefined, including primitives like numbers and strings because primitives auto-box to access methods like toString. For clarity and safety, lowercase object or specific interfaces are usually preferred over '{}' or 'Object'.",
+    "keyTakeaway": "Lowercase object excludes primitives, whereas '{}' and uppercase Object accept any non-nullish value including primitives."
+  },
+  {
+    "id": "ts-49",
+    "topic": "TypeScript",
+    "subtopic": "Top & Bottom Types",
+    "question": "How does TypeScript treat 'null' and 'undefined' in the type hierarchy when strictNullChecks is on versus off?",
+    "explanation": "When strictNullChecks is off, null and undefined behave like bottom types that silently sneak into every other type, meaning any string or number variable could secretly be null. Turning strictNullChecks on pulls null and undefined out into their own separate types, like giving empty boxes their own distinct category. This forces you to explicitly declare when a value might be missing and check for it before use.",
+    "keyTakeaway": "With strictNullChecks enabled, null and undefined become distinct types instead of silently inhabiting every type."
+  },
+  {
+    "id": "ts-50",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "What is Control Flow Analysis (CFA) in TypeScript?",
+    "explanation": "Control Flow Analysis is TypeScript's ability to trace how a variable's possible types change line by line as code branches, returns, or throws. Imagine a detective following footprints through a house: if a hallway splits into two rooms and one has a sign saying 'Strings Only,' the detective knows anyone entering that room must be a string. TypeScript uses those runtime checks to refine a broad union type into a specific type inside each branch.",
+    "keyTakeaway": "Control Flow Analysis tracks runtime branches and early exits to automatically narrow a variable's type along each code path."
+  },
+  {
+    "id": "ts-51",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "What is a type guard, and why does TypeScript need them?",
+    "explanation": "A type guard is a runtime check—like typeof, instanceof, or an 'in' property check—that proves to both JavaScript and TypeScript what kind of value you are holding. Because TypeScript types disappear at runtime, the compiler relies on these real JavaScript expressions to bridge compile-time safety with runtime reality. Once a type guard passes, TypeScript safely unlocks the properties specific to that narrowed type.",
+    "keyTakeaway": "A type guard is a runtime JavaScript check that TypeScript recognizes to narrow a variable's static type."
+  },
+  {
+    "id": "ts-52",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "How does truthiness narrowing work, and what subtle bug can it hide?",
+    "explanation": "Using a variable directly inside an if-condition filters out falsy values such as null, undefined, empty strings, zero, and false. While this is great for quickly ruling out null or undefined on objects, it can backfire on numbers or strings when zero or an empty string are valid inputs. A truthiness check accidentally treats zero and empty strings as missing data, routing them down the wrong branch.",
+    "keyTakeaway": "Truthiness narrowing eliminates null and undefined, but also unintentionally filters out valid falsy values like 0 or empty strings."
+  },
+  {
+    "id": "ts-53",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "What is a user-defined type predicate, and when should you use it?",
+    "explanation": "Sometimes built-in checks like typeof are not enough, such as when you write a custom helper function to inspect whether an unknown object is a valid User. A type predicate is a special return annotation on that helper telling TypeScript that if the function returns true, the argument is definitely that specific type. Because TypeScript trusts your predicate without verifying its body, you must write the runtime check accurately.",
+    "keyTakeaway": "A user-defined type predicate teaches TypeScript to narrow a variable's type based on the boolean result of a custom validation function."
+  },
+  {
+    "id": "ts-54",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "What is an assertion function in TypeScript, and how does it differ from a type predicate?",
+    "explanation": "A type predicate returns true or false so you can use it inside an if-statement, whereas an assertion function either returns nothing or throws an error if the condition fails. Think of a type predicate as a bouncer answering 'yes or no,' while an assertion function simply throws out anyone who fails the check. If execution continues past an assertion function call, TypeScript narrows the checked variable for the rest of the scope.",
+    "keyTakeaway": "Assertion functions narrow types for all subsequent lines by throwing an error when a runtime condition is not met."
+  },
+  {
+    "id": "ts-55",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "How does the 'in' operator narrow object union types?",
+    "explanation": "The JavaScript 'in' operator checks whether a property name exists on an object or its prototype chain. When you have a union of two object types—say, a Bird that can fly and a Fish that can swim—checking if 'fly' is in the animal lets TypeScript narrow the union down to Bird. It is especially useful when working with plain objects that lack class constructors for instanceof.",
+    "keyTakeaway": "The 'in' operator narrows object unions by checking for the presence of a property unique to specific union members."
+  },
+  {
+    "id": "ts-56",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "Why does TypeScript sometimes lose narrowed types inside callback functions?",
+    "explanation": "Suppose you narrow a variable from string-or-null down to string, and then reference that variable inside a nested callback or timer that runs later. Because TypeScript cannot predict when that callback will execute, the outer variable might have been reassigned back to null before the callback fires. Consequently, TypeScript conservatively resets the variable inside the callback back to its broader declared type, unless the variable is a constant or copied to a local constant first.",
+    "keyTakeaway": "Mutable variables lose their narrowed type inside asynchronous or deferred callbacks because they could be reassigned before the callback runs."
+  },
+  {
+    "id": "ts-57",
+    "topic": "TypeScript",
+    "subtopic": "Control Flow Narrowing",
+    "question": "How does assignment narrowing work in TypeScript?",
+    "explanation": "If a variable is declared with a broad union type like string or number, and you assign a number to it, TypeScript temporarily narrows its type to just number for the following lines. It is like putting a specific book into a shelf labeled 'Fiction or Non-Fiction'—until you swap it out, you know for sure what is sitting there. If you later assign a string to that same variable, TypeScript updates its tracked type accordingly.",
+    "keyTakeaway": "Assigning a specific value to a union-typed variable narrows its active type to the assigned type until it is reassigned."
+  },
+  {
+    "id": "ts-58",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "What is a discriminated union (also known as a tagged union)?",
+    "explanation": "A discriminated union is a union of object types that all share a common property with distinct literal values, called the discriminant or tag. Imagine a stack of envelopes where every envelope has a colored sticker in the corner: red for bills, green for checks, blue for letters. By inspecting that single tag property, both your runtime code and TypeScript immediately know the exact shape of the rest of the object.",
+    "keyTakeaway": "A discriminated union combines multiple object shapes that share a common literal tag property used to uniquely identify each variant."
+  },
+  {
+    "id": "ts-59",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "Why are discriminated unions preferred over a single interface with many optional properties?",
+    "explanation": "A single interface with optional fields—like loading, data, and error all marked optional—allows impossible combinations, such as being both loading and failed at the same time. Discriminated unions let you 'make illegal states unrepresentable' by modeling each valid state as its own distinct shape. A loading variant has no data or error, while a success variant guarantees data is present, eliminating defensive null checks.",
+    "keyTakeaway": "Discriminated unions prevent invalid state combinations by modeling each valid state with its own exact properties."
+  },
+  {
+    "id": "ts-60",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "What makes a property a valid discriminant in TypeScript?",
+    "explanation": "For a property to act as a reliable discriminant, every member of the union should include it with a singleton literal type—such as a specific string, number, or boolean literal—that distinguishes it from the other members. If two variants share the exact same tag value, checking the tag will only narrow down to those two variants rather than a single one. Using unique literal tags ensures a clean one-to-one mapping in switch statements.",
+    "keyTakeaway": "A valid discriminant is a shared property whose distinct literal types uniquely identify each member of the union."
+  },
+  {
+    "id": "ts-61",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "How does TypeScript achieve exhaustiveness checking with discriminated unions?",
+    "explanation": "When you switch on a discriminated union's tag and handle each variant, TypeScript narrows the remaining type at each case until nothing is left. In the default branch, the remaining type becomes never, meaning every possibility has been covered. If you add a new variant to the union later, the default branch's value becomes that new variant instead of never, causing a compile error wherever you forgot to update your switch.",
+    "keyTakeaway": "Exhaustiveness checking uses the never type in a default branch to guarantee at compile time that every union variant is handled."
+  },
+  {
+    "id": "ts-62",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "Can TypeScript narrow a discriminated union when you destructure the tag property into a local variable?",
+    "explanation": "Modern versions of TypeScript can track relationships between a destructured tag variable and the rest of the object, as long as the variables are constants. Think of it like pulling the colored sticker off the envelope while holding both in your hands: TypeScript remembers they came from the same envelope. Checking the extracted tag variable still narrows the remaining destructured fields cleanly.",
+    "keyTakeaway": "TypeScript tracks correlated destructured constants from a discriminated union so checking the tag still narrows the payload fields."
+  },
+  {
+    "id": "ts-63",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "How do discriminated unions simplify modeling API responses and UI state machines?",
+    "explanation": "UI components and API calls naturally move through mutually exclusive phases such as idle, loading, success, and error. Modeling those phases as a discriminated union turns your state into a strict finite state machine where each phase carries only the data that makes sense for it. Rendering logic becomes a clean switch statement where TypeScript guarantees you never try to read response data before a request succeeds.",
+    "keyTakeaway": "Discriminated unions map cleanly to finite state machines, ensuring UI and API states only expose data valid for the current phase."
+  },
+  {
+    "id": "ts-64",
+    "topic": "TypeScript",
+    "subtopic": "Discriminated Unions",
+    "question": "What happens if you use a non-literal type like 'string' instead of specific string literals for a discriminant?",
+    "explanation": "If one member of a union uses a broad 'string' type for its tag instead of a specific literal like 'success', checking whether the tag equals 'error' cannot rule out the broad member. Because 'string' includes every possible string, TypeScript cannot narrow the union cleanly. For discrimination to work, the tag types must be narrow literal types.",
+    "keyTakeaway": "Using a broad primitive type like string instead of distinct literal types breaks discriminant narrowing."
+  },
+  {
+    "id": "ts-65",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "What does 'variance' mean in a type system?",
+    "explanation": "Variance describes how subtyping relationships between simple types carry over to complex types built from them, such as arrays, boxes, or functions. If a Dog is a subtype of an Animal, variance asks whether a Box of Dogs is a subtype of a Box of Animals, the other way around, both, or neither. Understanding variance explains why some assignments are safe and others would silently corrupt data.",
+    "keyTakeaway": "Variance defines how subtyping between inner types determines subtyping between wrapper or function types."
+  },
+  {
+    "id": "ts-66",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "What is covariance, and where does it appear naturally?",
+    "explanation": "Covariance means the subtyping direction stays the same: if Dog is a subtype of Animal, then a Producer of Dogs is a subtype of a Producer of Animals. Think of a pet adoption agency that promises to hand you an Animal—if they hand you a Dog, they fulfilled their promise. Read-only containers and function return types are naturally covariant because they only output values.",
+    "keyTakeaway": "Covariance preserves subtyping direction and applies safely to outputs, such as function return types and read-only containers."
+  },
+  {
+    "id": "ts-67",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "What is contravariance, and why do function parameters behave contravariantly?",
+    "explanation": "Contravariance reverses the subtyping direction: if Dog is a subtype of Animal, then a function accepting any Animal is a subtype of a function expecting a Dog. Imagine hiring a veterinarian: if you need a doctor who can treat Dogs, a general Animal vet can do the job, whereas a Dog-only specialist cannot safely treat an arbitrary Animal like a Cat. Function parameters are contravariant because inputs flow into the function, so a broader input requirement is safer.",
+    "keyTakeaway": "Contravariance reverses subtyping direction and applies to function parameters because a function handling a broader supertype can safely accept any subtype."
+  },
+  {
+    "id": "ts-68",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "What is invariance, and why are mutable containers theoretically invariant?",
+    "explanation": "Invariance means there is no subtyping relationship in either direction: a MutableBox of Dogs is neither a subtype nor a supertype of a MutableBox of Animals. If it were covariant, you could sneak a Cat into a Dog box; if it were contravariant, you could pull a Cat out expecting a Dog. Because a mutable container both reads and writes, the only mathematically sound rule is invariance, requiring an exact type match.",
+    "keyTakeaway": "Invariance forbids subtyping in either direction and is required for full soundness on containers that both read and write."
+  },
+  {
+    "id": "ts-69",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "What is bivariance, and why is it generally unsafe?",
+    "explanation": "Bivariance means two complex types are treated as compatible in both directions—if Dog is a subtype of Animal, a bivariant handler of Dogs and handler of Animals are mutually assignable. While convenient, it is unsound because it lets you pass a Dog-specific handler where any Animal might be fed in, crashing when a Cat arrives. TypeScript historically allowed bivariance for methods to keep DOM and array types ergonomic.",
+    "keyTakeaway": "Bivariance allows subtyping in both directions, sacrificing runtime type safety for convenience."
+  },
+  {
+    "id": "ts-70",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "Why does TypeScript treat method syntax differently from function property syntax regarding variance?",
+    "explanation": "In TypeScript, methods declared with shorthand method syntax remain bivariant even when strictFunctionTypes is enabled, while functions declared as object properties are checked contravariantly. This quirk exists so built-in types like arrays—which have methods like push—can stay covariant without breaking millions of lines of JavaScript code. If you want strict parameter checking on an interface callback, writing it as a function property gives you contravariance.",
+    "keyTakeaway": "Shorthand methods in TypeScript are bivariant for ecosystem compatibility, whereas function-typed properties are strictly contravariant under strictFunctionTypes."
+  },
+  {
+    "id": "ts-71",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "How do the 'in' and 'out' variance annotations on TypeScript generics work?",
+    "explanation": "Starting in TypeScript 4.7, you can place 'out' or 'in' modifiers on generic type parameters to explicitly declare whether a type is covariant (output only) or contravariant (input only). This acts both as clear documentation for readers and as a performance boost, allowing the compiler to compare generic types directly instead of structurally expanding every member. If you accidentally use an 'out' type parameter in an input position, the compiler catches your mistake immediately.",
+    "keyTakeaway": "Explicit 'in' and 'out' variance annotations document generic intent, catch misuse, and speed up type checking."
+  },
+  {
+    "id": "ts-72",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "Why is a function's return type covariant while its parameter types are contravariant?",
+    "explanation": "Think in terms of producers and consumers: a caller expects a function to accept whatever arguments the caller has and return something the caller can handle. If you swap in a replacement function, it is safe as long as it demands no more from its inputs (contravariant parameters) and promises at least as much in its output (covariant return). Flipping either direction would break the contract between caller and callee.",
+    "keyTakeaway": "Functions are contravariant in their inputs and covariant in their outputs to preserve safe substitutability for callers."
+  },
+  {
+    "id": "ts-73",
+    "topic": "TypeScript",
+    "subtopic": "Variance",
+    "question": "What happens when a generic type parameter appears in both input and output positions?",
+    "explanation": "If a type parameter is used both as a parameter to a method and as a return type, it must satisfy both contravariance and covariance at the same time. The only way both directions hold simultaneously is when the two types are identical, making the generic type parameter invariant. That is why a read-write state store cannot safely be substituted with a narrower or broader store.",
+    "keyTakeaway": "Using a generic type parameter in both input and output positions makes it invariant."
+  },
+  {
+    "id": "ts-74",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What problem do generics solve in a static type system?",
+    "explanation": "Without generics, writing a reusable container or identity function forces a painful choice: either duplicate the function for every single type, or fall back to 'any' and lose all type safety. Generics act like type-level variables—placeholders that capture whatever type the caller passes in and preserve that exact type relationship through to the output. They give you both reusability and full type precision at the same time.",
+    "keyTakeaway": "Generics enable reusable components and functions that preserve exact type relationships without sacrificing type safety."
+  },
+  {
+    "id": "ts-75",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What is a generic constraint, and why is it needed?",
+    "explanation": "An unconstrained generic type parameter could be anything—a number, undefined, or a function—so TypeScript forbids you from accessing properties like length on it. Adding a constraint with 'extends' narrows the allowed types to only those that satisfy a minimum shape, like requiring a length property. Think of it as setting minimum qualifications for a job: you do not care who applies, as long as they have a driver's license.",
+    "keyTakeaway": "Generic constraints restrict type parameters to a minimum required shape so the implementation can safely access those members."
+  },
+  {
+    "id": "ts-76",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What does the 'extends' keyword mean in a generic constraint versus a class inheritance?",
+    "explanation": "In class syntax, 'extends' means inheriting implementation from a parent class. Inside a generic constraint or conditional type, however, 'extends' simply means 'is assignable to' or 'is a subset of.' It is a structural check asking whether the candidate type meets at least the shape of the constraint, with no runtime inheritance involved.",
+    "keyTakeaway": "In TypeScript's type system, 'extends' means structural assignability rather than runtime class inheritance."
+  },
+  {
+    "id": "ts-77",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "When is a generic type parameter actually unnecessary in a function signature?",
+    "explanation": "A common beginner mistake is adding a generic parameter that is only used once in a single parameter and nowhere else in the return type or other parameters. If a type parameter does not connect two or more places—like linking input to output, or linking two arguments together—it adds complexity without providing any relationship. In those cases, writing the constraint type directly is simpler and clearer.",
+    "keyTakeaway": "A generic type parameter is only useful when it relates at least two type positions, such as an input and an output."
+  },
+  {
+    "id": "ts-78",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What are conditional types, and how do they bring branching logic into the type system?",
+    "explanation": "Conditional types work like an if-else ternary expression for types: if type A is assignable to type B, evaluate to type X, otherwise evaluate to type Y. This lets library authors compute return types dynamically based on the shape of the inputs passed to a function. It turns TypeScript's type system from static labels into a programmable logic layer.",
+    "keyTakeaway": "Conditional types let TypeScript choose between two output types based on whether an input type satisfies a condition."
+  },
+  {
+    "id": "ts-79",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What does it mean for a conditional type to be 'distributive' over unions?",
+    "explanation": "When a naked generic type parameter holding a union—such as string or number—is passed into a conditional type, TypeScript automatically distributes the check across each member individually and unions the results back together. Imagine sorting a mixed basket of apples and oranges one fruit at a time rather than inspecting the whole basket as a single unit. This distributive behavior is how utility types like Exclude and Extract filter members out of unions.",
+    "keyTakeaway": "Distributive conditional types evaluate a union member by member and combine the resulting types back into a union."
+  },
+  {
+    "id": "ts-80",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What are mapped types, and how do they transform existing object types?",
+    "explanation": "A mapped type loops over the property keys of an existing type and builds a new object type by transforming each property's modifiers or value type. Think of it like a factory assembly line that takes a blueprint and produces a new blueprint where every room is marked read-only or optional. Built-in helpers like Partial, Required, and Readonly are all implemented as mapped types.",
+    "keyTakeaway": "Mapped types iterate over the keys of an existing type to systematically produce a transformed object type."
+  },
+  {
+    "id": "ts-81",
+    "topic": "TypeScript",
+    "subtopic": "Generics & Constraints",
+    "question": "What is the intuition behind the 'infer' keyword inside conditional types?",
+    "explanation": "The 'infer' keyword lets you declare a temporary type variable inside the condition branch of a conditional type to extract a piece of another type. Imagine matching a pattern like 'Array of something' and asking TypeScript to capture whatever 'something' is so you can return it. It is the mechanism behind utility types like ReturnType and Parameters, which pull inner types out of function signatures.",
+    "keyTakeaway": "The 'infer' keyword pattern-matches against a type structure to extract and name an inner type within a conditional type."
+  },
+  {
+    "id": "ts-82",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "How does TypeScript's type inference reduce annotation noise?",
+    "explanation": "TypeScript does not force you to label everything like older statically typed languages; instead, it deduces types automatically from initial values and usage context. If you initialize a variable with a number or return a string from a function, the compiler already knows the type without you repeating it. Good TypeScript style relies on inference for local variables while adding explicit annotations at public function boundaries for clarity.",
+    "keyTakeaway": "Type inference deduces types from values and context automatically, keeping code concise without losing static safety."
+  },
+  {
+    "id": "ts-83",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "What is 'type widening' when declaring variables with let versus const?",
+    "explanation": "When you declare a variable with 'let' and assign it a string literal, TypeScript assumes you might change it to a different string later, so it widens the inferred type from that exact literal to the general string type. When you use 'const', the variable cannot be reassigned, so TypeScript preserves the narrow literal type itself. This difference prevents unnecessary errors on mutable variables while keeping constants maximally precise.",
+    "keyTakeaway": "TypeScript widens literal values to general primitive types for mutable 'let' variables, while preserving exact literal types for 'const' variables."
+  },
+  {
+    "id": "ts-84",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "Why does TypeScript widen properties inside a 'const' object literal?",
+    "explanation": "Even if an object is declared with 'const', JavaScript still allows you to mutate its internal properties later. Because an object's status property could be overwritten after creation, TypeScript widens that property from a specific literal like 'pending' to the general string type. If you want the properties locked down as exact literals, you need 'as const' or an explicit type annotation.",
+    "keyTakeaway": "Properties inside a const object are widened because JavaScript allows mutating object properties even on const bindings."
+  },
+  {
+    "id": "ts-85",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "What does a 'const assertion' (as const) do to type inference?",
+    "explanation": "Adding 'as const' tells TypeScript to infer the narrowest possible literal types for the entire expression and mark all nested properties and arrays as readonly. Think of it as flash-freezing an object or array at compile time so every string stays its exact literal and every array becomes a fixed tuple. It is especially handy for turning configuration arrays into exact discriminated union sources.",
+    "keyTakeaway": "A const assertion freezes an expression's inferred type into deep readonly literal types and tuples."
+  },
+  {
+    "id": "ts-86",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "What is 'contextual typing' in TypeScript?",
+    "explanation": "Usually, type inference flows bottom-up from a value to the variable holding it, but contextual typing works top-down from the expected destination to the expression. For example, when you pass an inline arrow function into an array's map or event listener, TypeScript looks at what that method expects and automatically infers the parameter types of your callback. You get full autocomplete inside callbacks without writing a single parameter annotation.",
+    "keyTakeaway": "Contextual typing infers the types of an expression—such as callback parameters—from the expected type of its surrounding position."
+  },
+  {
+    "id": "ts-87",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "What is the 'best common type' algorithm in TypeScript inference?",
+    "explanation": "When TypeScript infers the type of an array literal containing mixed items—like numbers and nulls, or Dogs and Cats—it looks for a single type that covers every element. If one of the elements is already a supertype of all the others, TypeScript picks that; otherwise, it forms a union of the element types. This ensures an array's inferred type accurately reflects everything inside it without silently dropping possibilities.",
+    "keyTakeaway": "When inferring from multiple expressions like array elements, TypeScript selects a supertype or creates a union that encompasses all candidates."
+  },
+  {
+    "id": "ts-88",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "What problem does the 'satisfies' operator solve compared to a normal type annotation?",
+    "explanation": "A normal type annotation forces a variable to take on the broader annotated type, throwing away the specific literal details TypeScript originally inferred. The 'satisfies' operator lets you verify that an object conforms to a contract while keeping the narrow, exact inferred types of its values. Think of it as checking that a passport is valid without erasing the specific stamps inside it.",
+    "keyTakeaway": "The 'satisfies' operator validates an expression against a type contract without widening away its specific inferred literal types."
+  },
+  {
+    "id": "ts-89",
+    "topic": "TypeScript",
+    "subtopic": "Type Inference",
+    "question": "Why is it often a good practice to annotate function return types explicitly even though TypeScript can infer them?",
+    "explanation": "While TypeScript can infer a function's return type from its body, an accidental change inside the function can silently change the inferred return type and break callers far away. Annotating the return type explicitly acts as a contract at the function boundary, ensuring the error appears right inside the function if you accidentally return the wrong thing. It also speeds up compiler performance in large projects because callers do not have to analyze the function body.",
+    "keyTakeaway": "Explicit return type annotations catch implementation mistakes at the source and improve compiler performance across large codebases."
+  },
+  {
+    "id": "ts-90",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "What is a TypeScript declaration file (.d.ts), and what problem does it solve?",
+    "explanation": "A declaration file contains only type signatures—interfaces, function headers, and module shapes—with zero executable JavaScript implementation. Imagine a restaurant menu that describes every dish and its ingredients without containing the actual recipes or kitchen. Declaration files allow TypeScript to type-check code that calls plain JavaScript libraries, browser APIs, or precompiled packages.",
+    "keyTakeaway": "Declaration files (.d.ts) describe the static type surface of JavaScript code without containing any runtime implementation."
+  },
+  {
+    "id": "ts-91",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "What does the 'declare' keyword signify in TypeScript?",
+    "explanation": "The 'declare' keyword tells TypeScript that a variable, function, or module already exists at runtime—provided by the browser, Node, or an external script—even though TypeScript cannot see its implementation. It is an 'ambient declaration,' meaning it promises the compiler a runtime value will be there without emitting any JavaScript code for it. Without 'declare', TypeScript would assume you are trying to create a brand-new variable.",
+    "keyTakeaway": "The 'declare' keyword defines ambient types for values that already exist at runtime, emitting no JavaScript code."
+  },
+  {
+    "id": "ts-92",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "What is DefinitelyTyped and the @types ecosystem?",
+    "explanation": "Many popular npm packages are written in plain JavaScript and do not ship their own TypeScript types. DefinitelyTyped is a massive community-maintained repository that hosts declaration files for thousands of those JavaScript libraries, published to npm under the '@types/' scope. Installing a '@types' package gives TypeScript full type awareness and autocomplete for an otherwise untyped JavaScript library.",
+    "keyTakeaway": "DefinitelyTyped provides community-maintained @types declaration packages so plain JavaScript libraries work seamlessly in TypeScript."
+  },
+  {
+    "id": "ts-93",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "What is declaration merging, and why does it exist?",
+    "explanation": "Declaration merging happens when TypeScript combines two or more separate declarations with the same name—most famously two interfaces—into a single unified definition. This is essential in JavaScript ecosystems where plugins regularly attach new properties onto global objects like Window or library namespaces. Note that interfaces support declaration merging, whereas type aliases do not.",
+    "keyTakeaway": "Declaration merging combines multiple declarations of the same name into one definition, enabling extensible plugin and global types."
+  },
+  {
+    "id": "ts-94",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "What is module augmentation, and when do developers use it?",
+    "explanation": "Module augmentation uses declaration merging to safely add new type definitions to an existing third-party module without editing its source files in node_modules. For example, if an Express middleware attaches a custom user object onto the standard Request type, you can augment the Express module in your own project so TypeScript knows that property exists. It keeps your extensions type-safe and local to your codebase.",
+    "keyTakeaway": "Module augmentation lets you extend third-party module types cleanly from within your own project using declaration merging."
+  },
+  {
+    "id": "ts-95",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "Why are declaration maps (.d.ts.map) useful in monorepos and library development?",
+    "explanation": "When one package consumes another compiled package, clicking 'Go to Definition' in an editor normally jumps into the generated .d.ts file instead of the original TypeScript source. Declaration maps act like a bridge—just like JavaScript source maps—linking compiled type declarations back to the original source files. This lets developers jump straight to the real implementation across package boundaries.",
+    "keyTakeaway": "Declaration maps link generated .d.ts files back to original TypeScript source files for seamless IDE navigation."
+  },
+  {
+    "id": "ts-96",
+    "topic": "TypeScript",
+    "subtopic": "Declaration Files",
+    "question": "Why should you be cautious with 'skipLibCheck' in TypeScript configuration?",
+    "explanation": "Enabling skipLibCheck tells TypeScript to skip type-checking the contents of .d.ts declaration files, checking only your own source code against them. This dramatically speeds up builds and avoids failing because two third-party libraries have conflicting internal types. The trade-off is that if you accidentally write broken ambient declarations yourself, skipLibCheck may hide errors inside your own .d.ts files.",
+    "keyTakeaway": "skipLibCheck speeds up compilation by skipping validation inside .d.ts files, but can mask errors in your own ambient declarations."
+  },
+  {
+    "id": "ts-97",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What does enabling the 'strict' flag in tsconfig.json actually do?",
+    "explanation": "The 'strict' setting is an umbrella switch that turns on TypeScript's core family of safety checks all at once, including strictNullChecks, noImplicitAny, and strictFunctionTypes. Think of it as flipping on all standard smoke detectors in a building rather than wiring each one individually. Starting new projects with 'strict' enabled is the universal best practice because relaxing rules later is easy, whereas tightening a loose codebase later is painful.",
+    "keyTakeaway": "The 'strict' flag enables a comprehensive bundle of core type-safety checks and is the recommended baseline for TypeScript projects."
+  },
+  {
+    "id": "ts-98",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "Why is 'noImplicitAny' one of the most important compiler flags?",
+    "explanation": "When TypeScript cannot infer a variable or parameter's type—such as an unannotated function parameter—it silently falls back to 'any' if noImplicitAny is off. That silent fallback creates invisible blind spots where bugs pass right through without warning. Turning on noImplicitAny forces you to explicitly annotate parameters or acknowledge when you truly intend 'any', keeping accidental gaps out of your code.",
+    "keyTakeaway": "noImplicitAny prevents TypeScript from silently falling back to 'any' when a type cannot be inferred."
+  },
+  {
+    "id": "ts-99",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "How does 'strictNullChecks' prevent the classic 'cannot read properties of undefined' crash?",
+    "explanation": "Without strictNullChecks, TypeScript assumes every string, number, or object type might secretly be null or undefined, yet lets you access properties on them anyway. Enabling strictNullChecks separates null and undefined into their own distinct types, forcing functions that might return nothing to declare it explicitly. The compiler then refuses to let you use potentially missing values until you guard against them.",
+    "keyTakeaway": "strictNullChecks isolates null and undefined into distinct types, requiring explicit checks before accessing potentially missing values."
+  },
+  {
+    "id": "ts-100",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What does 'strictPropertyInitialization' enforce on TypeScript classes?",
+    "explanation": "When strictPropertyInitialization is enabled alongside strictNullChecks, TypeScript verifies that every non-optional class property is assigned a value either directly at declaration or inside the constructor. Without this check, forgetting to initialize a property leaves it undefined at runtime while its type falsely claims it is always present. It guarantees that freshly constructed class instances start in a valid state.",
+    "keyTakeaway": "strictPropertyInitialization ensures all non-optional class fields are initialized at declaration or in the constructor."
+  },
+  {
+    "id": "ts-101",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What is the purpose of 'useUnknownInCatchVariables'?",
+    "explanation": "In JavaScript, anything can be thrown—an Error object, a string, a number, or even null—so a catch block has no guarantee what it caught. Historically, TypeScript typed catch error variables as 'any', letting developers assume every caught value had a message property. Enabling useUnknownInCatchVariables types caught errors as 'unknown', forcing you to verify that an error is actually an Error instance before reading its properties.",
+    "keyTakeaway": "useUnknownInCatchVariables types caught exceptions as unknown rather than any, enforcing safe runtime inspection."
+  },
+  {
+    "id": "ts-102",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What does 'noUncheckedIndexedAccess' change about array and dictionary lookups?",
+    "explanation": "Even under the standard 'strict' umbrella, TypeScript assumes indexing into an array or Record returns the value type directly, ignoring the chance of an out-of-bounds or missing key. Turning on noUncheckedIndexedAccess automatically adds 'undefined' to the result of any index signature lookup. While it requires extra checks when reading arrays by index, it eliminates a major source of runtime undefined errors.",
+    "keyTakeaway": "noUncheckedIndexedAccess includes undefined in indexed lookup results to reflect that dynamic keys or indices may be missing."
+  },
+  {
+    "id": "ts-103",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "Why does 'exactOptionalPropertyTypes' distinguish between an omitted property and a property explicitly set to undefined?",
+    "explanation": "Normally, an optional property like 'name?: string' lets you either omit the key completely or assign undefined to it explicitly. In some APIs and React or state-merging patterns, having a key present with an undefined value behaves differently from omitting the key altogether. Enabling exactOptionalPropertyTypes forbids explicitly assigning undefined to an optional property unless you add undefined to its union type.",
+    "keyTakeaway": "exactOptionalPropertyTypes prevents assigning explicit undefined to optional properties unless undefined is explicitly included in the type."
+  },
+  {
+    "id": "ts-104",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "What is module resolution in TypeScript?",
+    "explanation": "Module resolution is the algorithm TypeScript uses to figure out which exact file on disk an import statement points to. Just like a postal service translating a street address into a physical building, TypeScript has to translate relative paths or package names into .ts, .tsx, or .d.ts files. Importantly, TypeScript must predict where the runtime (like Node or a bundler) will find the compiled JavaScript file later.",
+    "keyTakeaway": "Module resolution is the process TypeScript uses to map import specifiers to their corresponding source or declaration files."
+  },
+  {
+    "id": "ts-105",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "Why does TypeScript sometimes require '.js' extensions in relative imports inside TypeScript files?",
+    "explanation": "In modern Node ESM environments, relative imports must include the exact file extension that will exist at runtime. Because TypeScript does not rewrite your import specifier strings when emitting JavaScript, an import pointing to a '.ts' file would fail in Node after compilation. Writing '.js' in the TypeScript source lets Node find the compiled '.js' file at runtime, while TypeScript smartly maps that '.js' specifier back to your '.ts' source during type checking.",
+    "keyTakeaway": "TypeScript preserves import specifiers verbatim, so ESM projects write .js extensions that TypeScript maps to .ts files during checking."
+  },
+  {
+    "id": "ts-106",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "What is the difference between 'node16'/'nodenext' and 'bundler' moduleResolution strategies?",
+    "explanation": "The 'node16' and 'nodenext' strategies strictly mirror Node.js's actual runtime rules, including requiring file extensions on relative imports and respecting package.json exports fields. The 'bundler' strategy is designed for apps compiled by tools like Vite, webpack, or esbuild, which do not require file extensions on relative imports while still respecting modern package.json exports. Choosing the right strategy ensures TypeScript's assumptions match whatever tool actually executes or bundles your code.",
+    "keyTakeaway": "nodenext enforces Node.js's strict runtime ESM rules including extensions, while bundler supports package.json exports without requiring extensions."
+  },
+  {
+    "id": "ts-107",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "Why was the legacy 'node' (node10) moduleResolution strategy replaced in modern projects?",
+    "explanation": "The older 'node' strategy only understood CommonJS conventions like checking index files and main fields, and had no awareness of modern package.json features like the 'exports' map or ESM versus CommonJS duality. As the JavaScript ecosystem adopted ES modules and conditional package exports, the legacy strategy could no longer resolve modern libraries accurately. Modern projects use 'nodenext' or 'bundler' instead.",
+    "keyTakeaway": "The legacy node resolution strategy lacks support for modern ESM rules and package.json exports maps, making nodenext or bundler necessary."
+  },
+  {
+    "id": "ts-108",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "What is the purpose of 'import type' syntax, and how does it prevent runtime bugs?",
+    "explanation": "When you import an interface or type using a regular import, TypeScript tries to erase it if it detects it is only used in type positions, though edge cases with bundlers or side-effect modules can leave broken imports behind. Writing 'import type' explicitly tells both TypeScript and external transpilers like Babel or esbuild that the import is purely for compile-time checking. It guarantees the entire import statement is stripped cleanly and can never cause a circular runtime dependency.",
+    "keyTakeaway": "import type guarantees an import is erased completely at compile time, preventing runtime overhead and circular dependency issues."
+  },
+  {
+    "id": "ts-109",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "How do 'paths' aliases in tsconfig.json interact with runtime tools?",
+    "explanation": "Configuring path aliases in tsconfig.json—like mapping an '@' prefix to your src folder—only teaches TypeScript's type checker and editor where to find files. Because TypeScript does not rewrite import paths during compilation, Node.js or a browser will crash with a module-not-found error unless your bundler or runtime loader is also configured with the exact same aliases. Path aliases are a compile-time lookup map, not a code transformation.",
+    "keyTakeaway": "TypeScript path aliases only guide type checking and must be mirrored in your bundler or runtime loader to work when executed."
+  },
+  {
+    "id": "ts-110",
+    "topic": "TypeScript",
+    "subtopic": "Module Resolution",
+    "question": "What does 'isolatedModules' enforce, and why do modern bundlers need it?",
+    "explanation": "Single-file transpilers like esbuild, SWC, and Babel convert one TypeScript file at a time without reading other files in your project. When isolatedModules is enabled, TypeScript warns you against writing patterns—like re-exporting a type without 'export type' or using const enums—that cannot be safely translated without cross-file type knowledge. It keeps your code compatible with fast, single-file build pipelines.",
+    "keyTakeaway": "isolatedModules flags TypeScript constructs that require cross-file type information, ensuring compatibility with single-file transpilers."
+  },
+  {
+    "id": "ts-111",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "What are Product Types in TypeScript, and why are they called 'products'?",
+    "explanation": "Imagine ordering a custom sandwich where you must pick one bread from 3 options and one filling from 4 options. The total number of unique sandwiches you can build is 3 times 4, which equals 12 combinations.\n\nIn type theory, **product types** combine multiple types together so that a value must hold all of them simultaneously, just like **tuples** (`[A, B]`), **object interfaces** (`{ a: A; b: B }`), and **intersection types** (`A & B`). They are called products because the total number of possible inhabitants of the combined type is the **Cartesian product** (multiplication) of the possible values of each individual field.",
+    "keyTakeaway": "Product types combine values with logical AND, multiplying the number of possible states across all fields."
+  },
+  {
+    "id": "ts-112",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "What are Sum Types in TypeScript, and how do they differ from Product Types?",
+    "explanation": "Think of a vending machine slot that dispenses either a soda OR a bag of chips, never both at the same time. If there are 3 soda choices and 4 chip choices, you have 3 plus 4, or 7 total outcomes.\n\nIn TypeScript, **sum types** are modeled using **union types** (`A | B`), especially **discriminated unions** where a tag field distinguishes each variant. Unlike product types that multiply possibilities via logical AND, sum types add possibilities together via logical OR, letting you model mutually exclusive states without allowing impossible half-and-half combinations.",
+    "keyTakeaway": "Sum types represent mutually exclusive alternatives with logical OR, adding the possible states of each variant."
+  },
+  {
+    "id": "ts-113",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "How does calculating the cardinality (number of possible values) of a type help you design cleaner APIs?",
+    "explanation": "Suppose you are designing a light switch panel. Using two separate boolean flags (`isOn` and `isOff`) creates 2 times 2 = 4 states, meaning two of those states (`true/true` and `false/false`) are nonsensical bugs waiting to happen.\n\nBy computing a type's **cardinality**—multiplying fields for product types and adding variants for sum types—you can spot **illegal states** before writing any logic. Replacing `{ isLoading: boolean; data?: Data; error?: Error }` (which has many invalid combinations) with a **discriminated union** of 3 distinct states shrinks the type's cardinality to match only the valid realities of your domain.",
+    "keyTakeaway": "Analyzing type cardinality exposes invalid state combinations and guides you toward tighter discriminated unions."
+  },
+  {
+    "id": "ts-114",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "Why does intersecting two incompatible object types sometimes produce 'never' only on a single property rather than the whole object?",
+    "explanation": "Imagine merging two checklists for the same room: one says the wall color must be red, and the other says the wall color must be blue. The checklist still exists as a whole document, even though that one line item is impossible to satisfy.\n\nWhen TypeScript computes an **intersection** like `{ id: string } & { id: number }`, it merges properties key-by-key, producing `{ id: string & number }`, which simplifies to `{ id: never }`. The outer object type does not immediately collapse to `never` unless TypeScript evaluates **unit-type intersections** across discriminants or you try to construct an actual value, at which point no value can satisfy `never` for `id`.",
+    "keyTakeaway": "Object intersections merge properties individually, leaving impossible fields typed as never until reduced or instantiated."
+  },
+  {
+    "id": "ts-115",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "How does intersection distribute over union types (A & (B | C)), and why does that matter in practice?",
+    "explanation": "Think of elementary school algebra: multiplying `a * (b + c)` expands into `(a * b) + (a * c)`. TypeScript's type system obeys the exact same distributive law.\n\nWhen you intersect a common metadata object `Meta` with a union `Success | Failure`, TypeScript internally distributes the intersection into `(Meta & Success) | (Meta & Failure)`. This **distributivity** allows shared fields from `Meta` to remain accessible across every branch of a **discriminated union** without breaking narrowing on the discriminant tag.",
+    "keyTakeaway": "Intersections distribute over unions just like multiplication over addition, preserving discriminated union narrowing."
+  },
+  {
+    "id": "ts-116",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "What is the difference between 'never' as the additive identity (T | never) and 'unknown' as the multiplicative identity (T & unknown) in type algebra?",
+    "explanation": "In arithmetic, adding zero to a number leaves it unchanged, and multiplying a number by one leaves it unchanged. TypeScript's type algebra has its own equivalents for zero and one.\n\nThe bottom type **`never`** has zero inhabitants, so forming a union `T | never` adds zero new values and simplifies to `T` (**additive identity**), while intersecting `T & never` collapses to `never`. Conversely, **`unknown`** represents the set of all possible values, so intersecting `T & unknown` keeps `T` unchanged (**multiplicative identity**), while `T | unknown` absorbs everything into `unknown`.",
+    "keyTakeaway": "In type algebra, never acts like zero (additive identity) and unknown acts like one (multiplicative identity)."
+  },
+  {
+    "id": "ts-117",
+    "topic": "TypeScript",
+    "subtopic": "Algebraic Data Types",
+    "question": "Why is a union of two interfaces (A | B) often trickier to access properties on than an intersection (A & B)?",
+    "explanation": "Imagine you are handed a mystery envelope that contains either a train ticket OR a movie ticket. You cannot assume it has a seat number unless you know for sure that both kinds of tickets always include one.\n\nWith a **union type** `A | B`, TypeScript only allows direct access to properties guaranteed to exist on **both** `A` and `B`, because the runtime value might be either one. By contrast, an **intersection type** `A & B` guarantees the value possesses **all** properties of both `A` and `B`, making every property immediately accessible.",
+    "keyTakeaway": "Unions restrict direct property access to the common intersection of keys, whereas intersections expose the union of all keys."
+  },
+  {
+    "id": "ts-118",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "What does 'freshness' of an object literal mean inside the TypeScript type checker?",
+    "explanation": "Think of a loaf of bread straight out of the oven versus one sitting on a grocery shelf. While it is fresh from the oven, the baker inspects every single ingredient right there; once it is wrapped and shelved, it is just treated as a standard loaf.\n\nInside the TypeScript **checker**, a newly written object literal expression (like `{ name: 'Ada', agee: 30 }`) carries an internal **freshness** flag. While an object is fresh, TypeScript performs **Excess Property Checks** to catch typos and stray fields immediately, before that freshness is stripped away by assignment to an intermediate variable or type widening.",
+    "keyTakeaway": "Freshness is a temporary compiler flag on inline object literals that triggers strict excess property validation."
+  },
+  {
+    "id": "ts-119",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "Why do Excess Property Checks (EPC) trigger on an inline object literal but vanish when you store that exact same object in a variable first?",
+    "explanation": "If you hand a custom-made form directly to a clerk, they can tell immediately that you scribbled an extra, unrecognized box on it. If you instead copy that form into a generic folder and pass the folder later, the clerk only checks that the required fields are present.\n\nInline object literals are **fresh**, so TypeScript assumes no other code holds a reference to them and flags unknown properties as likely typos or dead config keys. Once you assign the object to a variable `const obj = { ... }`, its type is inferred and **freshness is lost**, reverting to standard **structural subtyping** where extra properties are permitted.",
+    "keyTakeaway": "Assigning an object literal to a variable removes its freshness flag, switching TypeScript from excess property checking to structural subtyping."
+  },
+  {
+    "id": "ts-120",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "How does adding an index signature affect Excess Property Checks, and what safety trade-off does it create?",
+    "explanation": "Adding an index signature like `[key: string]: unknown` to an interface is like writing 'and anything else you feel like bringing' at the bottom of a packing list. The gatekeeper stops questioning extra items.\n\nAn **index signature** tells the checker that arbitrary property names are explicitly valid on that type, which disables **Excess Property Checks** for any key matching the signature. The trade-off is that typos in optional property names (like `colr` instead of `color`) will silently match the index signature instead of triggering a compile-time error.",
+    "keyTakeaway": "Index signatures satisfy excess property checks for arbitrary keys, at the cost of hiding typos in optional property names."
+  },
+  {
+    "id": "ts-121",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "What are 'weak types' in TypeScript, and why does TypeScript reject assigning an unrelated object to a type with only optional properties?",
+    "explanation": "Imagine a club dress code that says 'wearing a hat is optional, wearing sunglasses is optional, wearing a scarf is optional.' Technically, someone walking in wearing only swimming trunks breaks zero rules, yet clearly they did not dress for the club at all.\n\nIn TypeScript, an object type where **every property is optional** (like `{ timeout?: number; retries?: number }`) is called a **weak type**. Under pure structural subtyping, almost any object—even `{ completelyUnrelated: true }`—would satisfy it, so TypeScript enforces **weak type detection**, requiring at least one property in common when assigning a non-empty object.",
+    "keyTakeaway": "Weak type detection prevents unrelated objects from accidentally matching interfaces whose properties are all optional."
+  },
+  {
+    "id": "ts-122",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "Why does TypeScript allow an object stored in a variable with extra properties to be assigned to a type with fewer properties?",
+    "explanation": "Suppose a job posting asks for someone who can drive a car. An applicant who can both drive a car AND fly a helicopter easily qualifies, because having extra skills does not take away their ability to drive.\n\nIn TypeScript's **structural type system**, an object type specifies the **minimum required contract**, not a closed, sealed set of properties. Because `{ a: number; b: string }` fulfills every requirement of `{ a: number }`, it is a valid **subtype**, allowing functions to accept richer objects without forcing callers to strip extra fields.",
+    "keyTakeaway": "Structural subtyping treats interfaces as open minimum contracts, so objects with extra properties remain valid subtypes."
+  },
+  {
+    "id": "ts-123",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "How does structural subtyping handle optional properties ({ a?: number }) versus required properties ({ a: number | undefined })?",
+    "explanation": "There is a real difference between a guest who might not RSVP at all versus a guest who explicitly replies 'I am undecided.' One leaves the guestbook line blank, while the other writes a value down.\n\nIn TypeScript, `{ a?: number }` means property `a` can be omitted entirely, whereas `{ a: number | undefined }` requires the key `a` to physically exist on the object, even if its value is `undefined`. Consequently, `{}` satisfies `{ a?: number }` but fails to satisfy `{ a: number | undefined }` because the property key itself is missing.",
+    "keyTakeaway": "An optional property allows omitting the key completely, whereas a union with undefined requires the key to be present."
+  },
+  {
+    "id": "ts-124",
+    "topic": "TypeScript",
+    "subtopic": "Freshness & EPC",
+    "question": "Why does TypeScript treat two identical enum declarations as incompatible with each other despite being structurally similar?",
+    "explanation": "Even if two different countries both number their highway exits 1, 2, and 3, an exit ticket from Country A is not valid for Country B. The numbers look identical, but they belong to separate systems.\n\nAlthough TypeScript is predominantly structural, **string and numeric enums** are treated **nominally** by the compiler—each `enum` declaration creates a unique, branded set of member types. Assigning `StatusA.Active` to a parameter expecting `StatusB` fails because TypeScript prevents accidental cross-pollination between distinct enum domains.",
+    "keyTakeaway": "Enums are an intentional nominal island in TypeScript, preventing identically shaped members from different enums from mixing."
+  },
+  {
+    "id": "ts-125",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "Why do conditional types only distribute when the checked type is a 'naked' type parameter?",
+    "explanation": "Think of a mail sorter that opens a bundle of letters and stamps each envelope one by one—it can only do that if you hand it the bare bundle. If you first lock the bundle inside a sealed box, the sorter treats the whole box as a single item.\n\nIn TypeScript, a conditional type `T extends U ? X : Y` is **distributive** only when `T` is a **naked type parameter** (appearing alone on the left of `extends`, not wrapped in `T[]`, `[T]`, or `Promise<T>`). When `T` is naked and receives a union like `A | B`, the compiler maps the condition over each member individually: `(A extends U ? X : Y) | (B extends U ? X : Y)`.",
+    "keyTakeaway": "Conditional types distribute over unions only when the type parameter sits bare and unwrapped on the left side of extends."
+  },
+  {
+    "id": "ts-126",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "How does wrapping a type parameter in a tuple ([T] extends [U]) disable distribution, and when do you want that?",
+    "explanation": "If you want to ask 'is this entire team composed of adults?' rather than 'which individual members of this team are adults?', you must evaluate the group as one unit.\n\nWrapping both sides in single-element tuples—`[T] extends [U] ? X : Y`—makes `T` no longer naked, which **suppresses distribution**. This is essential whenever you want to test whether a union *as a whole* is assignable to `U`, such as checking if `T` is `boolean` (`true | false`) instead of splitting `true` and `false` into separate branches.",
+    "keyTakeaway": "Wrapping a type parameter in a tuple disables union distribution so the union is evaluated as a single whole type."
+  },
+  {
+    "id": "ts-127",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "Why does passing 'never' into a distributive conditional type evaluate to 'never' instead of taking the false branch?",
+    "explanation": "Suppose you tell a baker: 'For every apple in this empty basket, bake a pie.' Since there are zero apples in the basket, you get zero pies—you do not suddenly bake a cake instead.\n\nIn type theory, **`never`** is the **empty union** (a union with zero members). When a **distributive conditional type** maps over an empty union `never`, there are zero members to evaluate, so the resulting union also has zero members: `never`. To actually test whether `T` is `never`, you must disable distribution using `[T] extends [never]`.",
+    "keyTakeaway": "Distributing over never maps over an empty union of zero members, immediately returning never unless distribution is disabled."
+  },
+  {
+    "id": "ts-128",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "What are tail-recursive conditional types, and how did TypeScript 4.5 expand their depth limit?",
+    "explanation": "Imagine climbing a spiral staircase where you must hold onto a rope from every step you have already passed; eventually your arms run out of slack. If instead you just step cleanly onto the next stair and let go of the previous one, you can climb much higher.\n\nBefore TypeScript 4.5, recursive conditional types hit an instantiation limit around **50 levels** because each step kept an active stack frame. When a conditional type is **tail-recursive**—meaning the recursive call is returned directly without further wrapping or post-processing—TypeScript reuses the evaluation frame in a loop, raising the depth limit to **1,000 iterations**.",
+    "keyTakeaway": "Tail-recursive conditional types return the recursive call directly, allowing TypeScript to loop up to 1,000 levels deep."
+  },
+  {
+    "id": "ts-129",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "Why does TypeScript enforce a recursion depth limit ('Type instantiation is excessively deep and possibly infinite') on type-level computations?",
+    "explanation": "If you point two mirrors at each other, the reflections bounce back and forth forever. A compiler cannot hang your editor indefinitely trying to resolve an infinite mirror reflection.\n\nTypeScript's type system is **Turing-complete** at compile time, meaning poorly written recursive types can loop forever or consume gigabytes of RAM. To keep both `tsc` and `tsserver` responsive, the checker tracks **instantiation depth** and aborts with an error once recursion exceeds the safety cap.",
+    "keyTakeaway": "Instantiation depth limits act as a circuit breaker against infinite or runaway type-level recursion."
+  },
+  {
+    "id": "ts-130",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "How does the 'infer' keyword perform pattern matching inside conditional types, and what happens when 'infer' appears in multiple positions?",
+    "explanation": "Think of `infer` like a blank space on a detective's template: 'If the note matches `From: [X] to [Y]`, tell me what X and Y are.'\n\nInside a conditional type's `extends` clause, `infer R` declares a **scoped type variable** that the checker solves for by structurally matching the input type against the pattern. If the same `infer R` variable appears in multiple places, TypeScript combines all matched candidates—either into a union or an intersection depending on their **variance positions**.",
+    "keyTakeaway": "The infer keyword declares a pattern-matched type variable inside extends clauses, combining multiple matches according to variance."
+  },
+  {
+    "id": "ts-131",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "Why does 'infer' in a covariant position produce a union while 'infer' in a contravariant position produces an intersection?",
+    "explanation": "Suppose two boxes each hold a prize: one holds a book and one holds a mug, so reaching into a random box gives you a `Book | Mug`. Now suppose two machines each accept a battery: one requires AAA and one requires rechargeable, so a universal battery that fits both must be `AAA & Rechargeable`.\n\nIn TypeScript, **covariant** positions (like object property values or function return types) widen multiple `infer` candidates into a **union** (`A | B`). **Contravariant** positions (like function parameters) narrow multiple `infer` candidates into an **intersection** (`A & B`) so a single input satisfies all constraints simultaneously.",
+    "keyTakeaway": "Multiple infer candidates combine into a union in covariant output positions and an intersection in contravariant input positions."
+  },
+  {
+    "id": "ts-132",
+    "topic": "TypeScript",
+    "subtopic": "Conditional Types",
+    "question": "How do Exclude<T, U> and Extract<T, U> leverage distributive conditional types under the hood?",
+    "explanation": "Imagine sifting pebbles through a mesh screen: each pebble is tested one by one, and either kept or dropped.\n\n`Exclude<T, U>` is defined simply as `T extends U ? never : T`, while `Extract<T, U>` is `T extends U ? T : never`. Because `T` is a **naked type parameter**, TypeScript distributes the check across every union member of `T`, replacing unwanted or wanted members with **`never`**, which automatically disappears from the final union.",
+    "keyTakeaway": "Exclude and Extract filter union types element-by-element by mapping unwanted members to never via distribution."
+  },
+  {
+    "id": "ts-133",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "How do Template Literal Types compute Cartesian products when given unions of string literals?",
+    "explanation": "If a restaurant offers 2 cup sizes (`'small' | 'large'`) and 3 drink flavors (`'tea' | 'coffee' | 'juice'`), writing both menus into a single label template automatically prints all 2 times 3 = 6 menu items.\n\nWhen TypeScript evaluates a **Template Literal Type** like `` `${Size}_${Flavor}` ``, it expands every interpolated union by taking their **Cartesian product**, generating `'small_tea' | 'small_coffee' | ...`. This lets you declaratively synthesize hundreds of valid string combinations (like CSS utility classes or event names) from small building-block unions.",
+    "keyTakeaway": "Template literal types automatically multiply interpolated unions into all possible string combinations."
+  },
+  {
+    "id": "ts-134",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "Why can a seemingly innocent Template Literal Type cause a 'Union type is too complex to represent' compiler error?",
+    "explanation": "Multiplying 10 options by 10 options gives 100, which is tiny; multiplying 5 unions of 20 options each explodes to 3.2 million combinations, instantly overwhelming a small desk.\n\nBecause **Template Literal Types** eagerly expand Cartesian products, chaining several large unions—such as CSS spacing tokens or HTTP route permutations—can cross TypeScript's hard cap of **100,000 union members**. When that happens, the checker halts with a complexity error to protect memory and CPU.",
+    "keyTakeaway": "Chaining multiple unions inside template literals causes exponential union growth that can hit TypeScript's 100,000-member limit."
+  },
+  {
+    "id": "ts-135",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "How does 'infer' inside a Template Literal Type parse structured strings like routes or CSS units at compile time?",
+    "explanation": "Imagine a postal sorter reading an envelope shaped like `[Street], [City] [Zip]` and instantly pulling out the city name just from the punctuation around it.\n\nBy combining **Template Literal Types** with **`infer`**, such as `` T extends `/users/${infer Id}/posts` ? Id : never ``, TypeScript matches literal delimiters at the type level and binds the substring between them. This powers zero-runtime-cost route parameter extraction in frameworks like Express, tRPC, and Next.js.",
+    "keyTakeaway": "Template literal inference extracts typed substrings from delimited string patterns purely at compile time."
+  },
+  {
+    "id": "ts-136",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "Why are intrinsic string manipulation types like Uppercase<S> and Capitalize<S> implemented inside the compiler rather than in lib.d.ts?",
+    "explanation": "You can build many recipes with standard kitchen tools, but changing the actual alphabet case of arbitrary text requires built-in support from the language itself.\n\nTypeScript's type system has no character-code lookup table for all Unicode letters, so **`Uppercase<S>`**, **`Lowercase<S>`**, **`Capitalize<S>`**, and **`Uncapitalize<S>`** use the special **`intrinsic`** keyword in `lib.d.ts`. This delegates the transformation directly to TypeScript's native compiler code in C#/JS, making case conversion instant and Unicode-aware.",
+    "keyTakeaway": "Intrinsic string utility types are backed directly by compiler code because TypeScript's type syntax cannot express arbitrary case mapping."
+  },
+  {
+    "id": "ts-137",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "How do Template Literal Types enable type-safe event emitter names and object key remapping?",
+    "explanation": "Suppose an object has properties `name` and `age`, and your event system automatically emits `onNameChange` and `onAgeChange`. Maintaining those event names by hand is tedious and error-prone.\n\nUsing **Template Literal Types** inside a **mapped type** with key remapping—like `` [K in keyof T as `on${Capitalize<string & K>}Change`] ``—TypeScript derives the exact event handler keys directly from the source interface. If someone renames a property on the data model, every corresponding event name updates automatically across the codebase.",
+    "keyTakeaway": "Combining template literals with mapped type key remapping keeps derived event or getter names synchronized with source keys."
+  },
+  {
+    "id": "ts-138",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "What happens when a Template Literal Type embeds 'string' or 'number' alongside literal text, such as `user_${number}`?",
+    "explanation": "If a badge template says `'Visitor #'` followed by any whole number, it cannot list every integer on Earth, yet it still knows `'Visitor #42'` fits the badge and `'Visitor #abc'` does not.\n\nWhen a Template Literal Type embeds a **primitive placeholder** like `number`, `bigint`, or `string` instead of a finite union, TypeScript represents it as an **infinite pattern type** rather than enumerating members. The checker validates literal strings against the pattern and even rejects invalid numeric substrings like `'user_hello'`.",
+    "keyTakeaway": "Embedding primitive types like number in template literals creates pattern-matched infinite types instead of finite unions."
+  },
+  {
+    "id": "ts-139",
+    "topic": "TypeScript",
+    "subtopic": "Template Literal Types",
+    "question": "How does greedy versus non-greedy matching work when multiple 'infer' placeholders appear in a single Template Literal Type?",
+    "explanation": "Imagine splitting a hyphenated string `'a-b-c'` into two parts around a hyphen. Does the first part grab `'a'` and leave `'b-c'`, or grab `'a-b'` and leave `'c'`?\n\nIn TypeScript, an `infer` placeholder followed by a literal delimiter matches **non-greedily** (reluctantly), stopping at the **very first** occurrence of that delimiter. So `` `${infer Head}-${infer Tail}` `` on `'a-b-c'` binds `Head` to `'a'` and `Tail` to `'b-c'`, which is what makes recursive type-level string splitters work cleanly from left to right.",
+    "keyTakeaway": "Multiple infer placeholders in template literals match non-greedily from left to right, stopping at the first matching delimiter."
+  },
+  {
+    "id": "ts-140",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "How does 'satisfies' differ from both a type annotation (: Type) and a type assertion (as Type)?",
+    "explanation": "Suppose you are packing a suitcase for a flight with a 20 kg limit. A **type annotation** (`: Bag`) replaces your exact knowledge of '12 kg' with a vague label 'under 20 kg'. A **type assertion** (`as Bag`) slaps an 'under 20 kg' sticker on a 35 kg boulder without weighing it. **`satisfies`** weighs the bag to verify it is under 20 kg, while still remembering it is 12 kg.\n\nTechnically, `expr satisfies T` runs a **compile-time assignability check** against `T` without widening or overriding the expression's inferred type. You get full validation against `T` while keeping the narrowest literal and structural types of the original value.",
+    "keyTakeaway": "satisfies validates a value against a target type without widening away its specific inferred type, unlike annotations or unsafe assertions."
+  },
+  {
+    "id": "ts-141",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "Why can a regular type annotation (const palette: Record<string, string | number[]>) destroy useful autocomplete that 'satisfies' preserves?",
+    "explanation": "If you put your red, green, and blue paint jars into a box labeled 'Assorted Art Supplies,' anyone reaching into the box later only knows they might pull out a liquid or an array of numbers—they lose track of which jar is which.\n\nAnnotating `const palette: Record<string, string | number[]>` forces TypeScript to **widen** the variable's type to the general annotation, erasing the fact that `palette.red` is specifically a `number[]` and `palette.blue` is a `string`. Using `satisfies Record<string, string | number[]>` validates every entry while keeping `palette.red` typed as `number[]` and preserving exact key autocompletion.",
+    "keyTakeaway": "Type annotations widen variables to the annotated supertype, whereas satisfies preserves exact property keys and value types."
+  },
+  {
+    "id": "ts-142",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "When is 'as const' combined with 'satisfies' ({ ... } as const satisfies Config) considered an idiomatic TypeScript pattern?",
+    "explanation": "Think of freezing a recipe card in laminated plastic (`as const`) and then checking it against the bakery's safety standards (`satisfies Config`). You want the ingredients locked to exact amounts, and you also want an immediate alarm if you forgot a required step.\n\nWriting `as const satisfies Config` freezes all nested properties into **deeply `readonly` literal types** first, and then verifies that the frozen structure conforms to `Config`. This gives you exact literal inference, immutability, and schema validation in one expression.",
+    "keyTakeaway": "Combining as const with satisfies locks values to readonly literals while still enforcing conformity to a broader configuration type."
+  },
+  {
+    "id": "ts-143",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "Why does TypeScript forbid casting directly between two completely unrelated types with 'as' unless you go through 'unknown' or 'any' first?",
+    "explanation": "If you try to tell a mechanic 'treat this toaster as a submarine,' they will stop you immediately because the two share nothing in common. You would have to first strip away all labels ('treat it as an unknown object') before making that leap.\n\nTypeScript's `as` operator requires the source and target types to have **sufficient overlap** (one must be assignable to the other) so accidental, nonsensical casts are caught. Double-casting `x as unknown as Target` explicitly signals to both the compiler and code reviewers that you are intentionally bypassing structural safety.",
+    "keyTakeaway": "Direct type assertions require overlapping shapes, forcing intentional double-casts via unknown when converting unrelated types."
+  },
+  {
+    "id": "ts-144",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "What are 'const' type parameters (<const T>), and how do they avoid forcing callers to write 'as const'?",
+    "explanation": "Imagine a custom framing shop where customers keep forgetting to ask for non-glare glass, so the shop makes non-glare glass the automatic default for every frame ordered there.\n\nA **`const` type parameter** (`function defineRoutes<const T>(routes: T)`) tells TypeScript to infer `T` as if the caller had written **`as const`** on the argument. Callers can pass a plain array or object literal like `['home', 'about']` and still receive exact readonly literal tuple inference `readonly ['home', 'about']` instead of widened `string[]`.",
+    "keyTakeaway": "Const type parameters automatically infer readonly literal types at call sites without requiring callers to write as const."
+  },
+  {
+    "id": "ts-145",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "What problem does NoInfer<T> solve when TypeScript infers a generic type parameter from too many arguments?",
+    "explanation": "Suppose you ask a friend 'pick a color from this palette, and tell me your default fallback color.' If they invent `'sparkle-purple'` as the fallback, you do not want the palette itself to suddenly expand to accept `'sparkle-purple'`.\n\nIn a generic function like `pickColor<T>(colors: T[], defaultColor: T)`, TypeScript normally gathers inference candidates from **both** arguments, widening `T` if `defaultColor` has a typo. Wrapping the second parameter in **`NoInfer<T>`** blocks it from contributing inference candidates, forcing `T` to be inferred strictly from `colors` so invalid `defaultColor` values are caught.",
+    "keyTakeaway": "NoInfer<T> prevents secondary arguments from widening a generic type parameter, turning them into strict consumers of the inferred type."
+  },
+  {
+    "id": "ts-146",
+    "topic": "TypeScript",
+    "subtopic": "Inference & Satisfies",
+    "question": "How does contextual typing flow backward from a variable's expected type into an inline callback or object literal?",
+    "explanation": "Usually, you figure out what a recipe makes by reading the ingredients first. **Contextual typing** works in reverse: knowing the box says 'Chocolate Cake' tells you immediately what the unlabeled white powder inside must be.\n\nWhen you pass an inline arrow function `(event) => ...` to `button.addEventListener('click', ...)`, TypeScript looks at the **expected signature** of `addEventListener` and flows the parameter type `MouseEvent` backward into `event`. This gives you full type safety and autocomplete inside callbacks without writing manual parameter annotations.",
+    "keyTakeaway": "Contextual typing propagates expected types backward from a target signature into inline expressions and callbacks."
+  },
+  {
+    "id": "ts-147",
+    "topic": "TypeScript",
+    "subtopic": "Branded & Opaque Types",
+    "question": "How do Branded (Opaque) types use 'unique symbol' or phantom properties to enforce nominal safety in a structural type system?",
+    "explanation": "Imagine two identical plastic hotel keycards: one opens Room 101 and one opens the gym. If they look identical, you might try the wrong door; stamping a tiny invisible watermark on each card keeps them distinct.\n\nIn TypeScript, a **branded type** intersects a primitive like `string` with a phantom object property, such as `string & { readonly __brand: 'UserId' }` or a **`unique symbol`** key. Because no plain `string` carries that brand property, TypeScript refuses to let a raw `string` or an `OrderId` slip into a function expecting a `UserId`.",
+    "keyTakeaway": "Branded types attach a compile-time phantom property to primitives so structurally identical values become nominally distinct."
+  },
+  {
+    "id": "ts-148",
+    "topic": "TypeScript",
+    "subtopic": "Branded & Opaque Types",
+    "question": "Why do branded type properties never exist in the emitted JavaScript at runtime?",
+    "explanation": "A security guard checking a stamp on your concert wristband only cares about it at the gate; once you are inside, the music sounds the same whether the ink is still there or not.\n\nBecause branded properties exist purely in TypeScript's **type space** (created via `type` aliases and `as` assertions in smart constructors), **type erasure** strips them away completely during compilation. At runtime, a `UserId` is still a plain, zero-overhead JavaScript `string`, with no extra wrapper objects or memory cost.",
+    "keyTakeaway": "Branded properties are purely type-level metadata that get completely erased, leaving zero runtime overhead."
+  },
+  {
+    "id": "ts-149",
+    "topic": "TypeScript",
+    "subtopic": "Branded & Opaque Types",
+    "question": "What is the difference between a public string-keyed brand (__brand: 'UserId') and a unique symbol brand?",
+    "explanation": "Writing a public name tag like `__brand` on a badge means anyone can read it in autocomplete and accidentally forge or inspect it, whereas a secret wax seal is hidden from everyday view.\n\nA string-keyed brand like `{ readonly __brand: 'UserId' }` shows `__brand` in IDE autocomplete and can collide if two libraries pick the same `__brand` string. Using **`declare const brandSym: unique symbol`** creates a **globally unique, unforgeable key** that cannot collide across modules and stays out of normal property autocomplete.",
+    "keyTakeaway": "Unique symbol brands prevent cross-library naming collisions and keep phantom keys out of everyday property autocomplete."
+  },
+  {
+    "id": "ts-150",
+    "topic": "TypeScript",
+    "subtopic": "Branded & Opaque Types",
+    "question": "Why do Branded types require runtime validation functions (smart constructors) to be truly trustworthy?",
+    "explanation": "Printing 'VIP Pass' on a piece of cardboard does not make someone a VIP unless a real bouncer verified their ticket before handing them the pass.\n\nSince branded types rely on a controlled `as BrandedType` cast inside a helper, any unvalidated `as UserId` cast elsewhere in the code would let invalid data (like an empty string) masquerade as valid. Centralizing creation inside a **smart constructor** (or **type predicate**) that validates the runtime value before branding guarantees that every `UserId` in your app is genuinely valid.",
+    "keyTakeaway": "Smart constructors act as the single runtime gatekeeper ensuring that branded values actually passed validation."
+  },
+  {
+    "id": "ts-151",
+    "topic": "TypeScript",
+    "subtopic": "Branded & Opaque Types",
+    "question": "How can Branded types prevent subtle unit-mismatch bugs (like mixing milliseconds and seconds, or USD and EUR)?",
+    "explanation": "In 1999, NASA lost the Mars Climate Orbiter because one team sent thruster data in pound-seconds while another expected newton-seconds—both were just plain numbers.\n\nIf `delayMs` and `timeoutSec` are both typed as `number`, TypeScript cannot see anything wrong with adding them together. By defining `Milliseconds` and `Seconds` as **branded numbers**, the compiler blocks accidental arithmetic or parameter swaps between incompatible units, forcing explicit conversion functions.",
+    "keyTakeaway": "Branding numeric primitives by unit or currency turns silent unit-conversion bugs into immediate compile-time errors."
+  },
+  {
+    "id": "ts-152",
+    "topic": "TypeScript",
+    "subtopic": "Branded & Opaque Types",
+    "question": "What is a phantom type parameter, and how can it encode state machines (like Unvalidated vs Validated) at compile time?",
+    "explanation": "Imagine a shipping crate with a digital status tag attached to its manifest: the physical items inside the box never change, yet the tag prevents customs from shipping an 'Uninspected' crate.\n\nA **phantom type parameter** is a generic parameter `State` on a type like `Form<State>` that does not appear in any runtime field of the object, only in a phantom brand. Transitions like `validate(form: Form<'Draft'>): Form<'Validated'>` enforce a **compile-time state machine**, making it impossible to call `submit(form: Form<'Validated'>)` with an unvalidated draft.",
+    "keyTakeaway": "Phantom type parameters track compile-time workflow states without storing extra state flags at runtime."
+  },
+  {
+    "id": "ts-153",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "How does Control Flow Analysis narrow an impossible branch to 'never', and how does that power dead code detection?",
+    "explanation": "If a weather app checks `if (temp > 0)` and then inside the `else` branch checks `if (temp > 10)`, there are zero numbers left that could possibly reach that inner block.\n\nAs **Control Flow Analysis (CFA)** walks through `if`, `switch`, and early `return` statements, it subtracts handled types from a variable's union. Once every member of the union has been eliminated, the remaining type becomes **`never`**, signaling that the branch is unreachable and allowing TypeScript to flag dead code or prove exhaustiveness.",
+    "keyTakeaway": "Control flow analysis narrows variables to never once all union possibilities are eliminated, exposing unreachable branches."
+  },
+  {
+    "id": "ts-154",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "Why does an assertNever(x: never) helper catch missing switch cases at compile time even if the function is never called?",
+    "explanation": "Think of a slot at the end of a sorting chute that is welded shut—if anything ever slides down to that slot, the machine jams before it even turns on.\n\nWhen you place `return assertNever(shape)` in the `default` branch of a `switch`, the parameter `x` is only assignable to `never` if **every single case** of the discriminated union has already been handled. The moment a teammate adds a new union variant like `'triangle'`, `shape` in the `default` branch becomes `'triangle'`, which fails to assign to `never` and breaks the build immediately.",
+    "keyTakeaway": "Passing a switched value into a never-typed helper turns any unhandled union variant into a compile-time type error."
+  },
+  {
+    "id": "ts-155",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "What happens to an unannotated empty array (const list = []), and why is never[] a common surprise?",
+    "explanation": "If you put an empty jar on a shelf without a label, a strict inspector looking inside sees zero items and writes 'contents: nothing at all' on the clipboard.\n\nWhen `strictNullChecks` and `noImplicitAny` are enabled and you write `const items = []` without a type annotation, TypeScript initially infers `never[]` (or tracks evolving array types within the same scope). If the array is returned or passed to a callback before anything is pushed, its frozen type remains **`never[]`**, rejecting attempts to push strings or numbers into it later.",
+    "keyTakeaway": "Unannotated empty arrays can freeze as never[] when they leave their local scope, requiring an explicit element type annotation."
+  },
+  {
+    "id": "ts-156",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "Why does keyof never evaluate to 'string | number | symbol' while keyof unknown evaluates to 'never'?",
+    "explanation": "Think of `keyof T` as asking 'which keys am I guaranteed to be able to read on EVERY value of type T?' For `unknown`, you know nothing, so zero keys are guaranteed. For `never`, there are zero values to contradict you, so any valid JS property key is vacuously safe.\n\nIn type theory, **`keyof`** is **contravariant**: as a type gets smaller, the set of valid keys gets larger. Since `unknown` is the largest type, `keyof unknown` is the smallest key set (`never`); since `never` is the smallest type, `keyof never` is the largest possible key set (`string | number | symbol`).",
+    "keyTakeaway": "Because keyof is contravariant, the top type unknown has no guaranteed keys (never) while the bottom type never allows all property keys."
+  },
+  {
+    "id": "ts-157",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "How does TypeScript's allowUnreachableCode option interact with functions that return 'never'?",
+    "explanation": "If a function's job is to pull the emergency brake and crash the train (`throw new Error()`), writing code on the next line after calling it is like laying track past a brick wall.\n\nBecause a function annotated to return **`never`** guarantees it never returns normally (it throws or loops forever), **Control Flow Analysis** marks any statements immediately following a call to it as **unreachable**. Depending on `allowUnreachableCode`, TypeScript either dims that code in your editor or emits a compiler error—though note that inferred `never` functions without explicit annotations do not always trigger CFA termination.",
+    "keyTakeaway": "Explicitly annotated never-returning functions tell Control Flow Analysis that subsequent statements are unreachable dead code."
+  },
+  {
+    "id": "ts-158",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "Why does intersecting two disjoint primitive types like 'string & number' collapse to 'never'?",
+    "explanation": "Ask someone to bring you a pet that is simultaneously a purebred golden retriever AND a goldfish. No such creature exists in the universe.\n\nAn intersection `A & B` represents values that belong to **both** sets at once. Because the set of all JavaScript strings and the set of all JavaScript numbers have **zero overlap**, TypeScript immediately reduces `string & number` to the empty set **`never`**.",
+    "keyTakeaway": "Intersecting two disjoint primitive types leaves zero possible values, so TypeScript collapses the intersection to never."
+  },
+  {
+    "id": "ts-159",
+    "topic": "TypeScript",
+    "subtopic": "Never & Exhaustiveness",
+    "question": "How can 'never' be used inside conditional mapped types to filter out unwanted properties from an object type?",
+    "explanation": "Imagine editing a guest list where you cross out anyone under 18 by replacing their name with an empty blank space—when the final list is printed, those blank entries vanish.\n\nUsing **key remapping** (`as`) in a mapped type, you can write `[K in keyof T as T[K] extends Function ? K : never]: T[K]`. Whenever the `as` clause evaluates a key to **`never`**, TypeScript completely omits that property from the resulting object type, enabling declarative type-level property filtering.",
+    "keyTakeaway": "Remapping a key to never inside a mapped type instructs TypeScript to drop that property from the resulting object."
+  },
+  {
+    "id": "ts-160",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "Why does noUncheckedIndexedAccess add '| undefined' to bracket lookups (arr[0]) but not to for...of loop variables?",
+    "explanation": "Reaching blindly into seat #50 of a theater might grab an empty chair, whereas shaking hands with every person currently sitting in the row guarantees each person you greet is actually there.\n\nWith **`noUncheckedIndexedAccess`**, TypeScript acknowledges that indexing an array `arr[i]` or dictionary `obj[key]` can always go out of bounds or miss a key, so it appends `| undefined` to the result. In a **`for...of`** loop, however, iteration only visits indices that physically exist in the array, so the loop element stays typed as `T` without `undefined`.",
+    "keyTakeaway": "noUncheckedIndexedAccess guards arbitrary index lookups with undefined while keeping for...of iteration elements non-nullable."
+  },
+  {
+    "id": "ts-161",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "How does noUncheckedIndexedAccess expose the difference between a tuple ([string, number]) and a variable-length array (string[])?",
+    "explanation": "A two-person tandem bicycle always has a front seat and a back seat, whereas a train can have anywhere from zero to fifty cars.\n\nA **tuple** like `[string, number]` encodes its exact length in the type system, so `tuple[0]` is guaranteed to be `string` and `tuple[1]` is `number` even with **`noUncheckedIndexedAccess`** enabled. By contrast, `string[]` has an unknown runtime length, so `arr[0]` includes `undefined` because the array might be empty.",
+    "keyTakeaway": "Fixed-length tuples guarantee element existence at known indices, whereas variable-length arrays require undefined checks under noUncheckedIndexedAccess."
+  },
+  {
+    "id": "ts-162",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "Why does Record<K, V> with a finite union key behave differently from Record<string, V> under noUncheckedIndexedAccess?",
+    "explanation": "If a hotel has exactly 3 named suites (`'north' | 'south' | 'east'`), the front desk knows all 3 keys exist in the ledger. If the ledger accepts any arbitrary guest name (`string`), looking up `'Bob'` might come up empty.\n\n`Record<'north' | 'south' | 'east', Room>` expands into an object type with **explicit, required properties**, not an index signature, so `noUncheckedIndexedAccess` does not add `| undefined`. Only types with an **index signature** (like `Record<string, Room>`) trigger the `| undefined` safety check.",
+    "keyTakeaway": "noUncheckedIndexedAccess only adds undefined to index-signature lookups, not to Record types built from finite literal unions."
+  },
+  {
+    "id": "ts-163",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What subtle runtime bug does exactOptionalPropertyTypes prevent when spreading or using Object.keys on partial objects?",
+    "explanation": "Suppose you have a default config `{ theme: 'dark' }`, and you merge a user override `{ theme: undefined }` on top of it with object spread (`{ ...defaults, ...overrides }`). That explicit `undefined` overwrites `'dark'` and breaks the default, whereas an omitted key would have left `'dark'` intact.\n\nIn JavaScript, `{ theme: undefined }` has `'theme' in obj === true` and appears in `Object.keys()`, unlike `{}`. **`exactOptionalPropertyTypes`** prevents accidental overwrites by forbidding explicit `undefined` assignments to optional properties unless `| undefined` is explicitly written in the type.",
+    "keyTakeaway": "exactOptionalPropertyTypes prevents explicit undefined values from sneaking into optional fields and clobbering defaults during object spreads."
+  },
+  {
+    "id": "ts-164",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "Under exactOptionalPropertyTypes, why is { name?: string } not assignable from { name: undefined }?",
+    "explanation": "Imagine a form asking for your middle name: leaving the line completely blank means 'no middle name provided,' whereas writing 'N/A' in pen physically fills the box.\n\nWhen **`exactOptionalPropertyTypes`** is enabled, `{ name?: string }` means the `name` property may be **absent** or hold a `string`, NOT hold the explicit value `undefined`. Passing `{ name: undefined }` creates an own property whose value is `undefined`, so TypeScript rejects it unless the property is explicitly typed as `{ name?: string | undefined }`.",
+    "keyTakeaway": "With exactOptionalPropertyTypes on, an optional property allows key omission but rejects explicit undefined unless stated."
+  },
+  {
+    "id": "ts-165",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What is the difference between noImplicitOverride (the override keyword) and normal method overriding in classes?",
+    "explanation": "Suppose a junior chef changes a recipe named `bakeBread()` in a child cookbook, unaware that the master cookbook renamed `bakeBread()` to `bakeLoaf()` last week. Without a warning, the old method sits orphaned and never gets called.\n\nEnabling **`noImplicitOverride`** forces subclass methods that replace a parent method to carry the **`override`** keyword. If the parent class later renames or deletes that method, TypeScript immediately flags the broken `override` in the subclass instead of silently turning it into an unrelated new method.",
+    "keyTakeaway": "noImplicitOverride requires explicit override markers so base-class method renames cannot silently orphan subclass overrides."
+  },
+  {
+    "id": "ts-166",
+    "topic": "TypeScript",
+    "subtopic": "Strictness Flags",
+    "question": "What does noPropertyAccessFromIndexSignature enforce, and why does it make dictionary lookups more explicit?",
+    "explanation": "In an airport terminal, fixed gates like `terminal.mainEntrance` are permanent architecture, whereas temporary pop-up booths `terminal['booth42']` might vanish tomorrow. Treating both with the same casual dot notation blurs which ones are guaranteed.\n\nWhen **`noPropertyAccessFromIndexSignature`** is enabled, properties declared explicitly on an interface can use dot syntax (`obj.knownKey`), while dynamic keys coming from an index signature (`[key: string]: string`) **must use bracket notation** (`obj['dynamicKey']`). This visual distinction warns readers that the lookup is dynamic and might not exist.",
+    "keyTakeaway": "noPropertyAccessFromIndexSignature requires bracket notation for index-signature keys, visually separating dynamic lookups from fixed properties."
+  },
+  {
+    "id": "ts-167",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "Why does isolatedModules forbid re-exporting a type without the 'type' keyword (export { MyType })?",
+    "explanation": "Imagine a translator working page by page without ever seeing the rest of the book. If a page says 'Forward `Blueprints` to the next chapter,' the translator cannot tell whether `Blueprints` is a real physical package or just an imaginary concept.\n\nSingle-file transpilers like **esbuild**, **SWC**, and **Babel** compile one `.ts` file at a time without building a cross-file type graph. Under **`isolatedModules`**, TypeScript forbids `export { MyType }` because a single-file transpiler cannot tell whether `MyType` is a value or a type—forcing `export type { MyType }` ensures the export can be safely erased.",
+    "keyTakeaway": "isolatedModules requires export type for type re-exports so single-file transpilers know what to strip without cross-file analysis."
+  },
+  {
+    "id": "ts-168",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "Why are 'const enum' declarations problematic under isolatedModules and cross-file bundlers?",
+    "explanation": "Suppose a bakery uses a secret shorthand 'Code 7' on its recipe cards, expecting a print shop in another city to substitute '7' with 'Chocolate Croissant'—but the print shop does not even have the bakery's codebook.\n\nA **`const enum`** has no runtime object emitted by default; `tsc` normally **inlines** its numeric or string values across every importing file by reading the original declaration. Under **`isolatedModules`**, single-file transpilers cannot look up another file's `const enum` definition to inline it, causing runtime `ReferenceError` crashes unless `preserveConstEnums` or regular `as const` objects are used.",
+    "keyTakeaway": "const enums require cross-file inlining during emit, which breaks single-file transpilers that lack whole-program type information."
+  },
+  {
+    "id": "ts-169",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "How does verbatimModuleSyntax simplify and unify TypeScript's older importsNotUsedAsValues and preserveValueImports flags?",
+    "explanation": "Before TypeScript 5.0, controlling which imports stayed in the JavaScript output felt like operating two overlapping thermostats that sometimes fought each other.\n\n**`verbatimModuleSyntax`** replaces both `importsNotUsedAsValues` and `preserveValueImports` with one crystal-clear rule: **anything without a `type` modifier stays**, and **anything marked `import type` or `export type` is erased**. There is no magical compiler guesswork trying to figure out whether an import was only used in a type position.",
+    "keyTakeaway": "verbatimModuleSyntax establishes a single predictable rule: type-modified imports are erased and all other imports are preserved verbatim."
+  },
+  {
+    "id": "ts-170",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "Under verbatimModuleSyntax, why does TypeScript refuse to automatically elide an unused value import if it might have side effects?",
+    "explanation": "Imagine importing a module like `import './register-polyfills'`—you never call a variable from it, yet running that file sets up crucial global behavior. If an overeager editor quietly deleted it, the app would break silently.\n\nWith **`verbatimModuleSyntax`**, TypeScript treats any non-`type` import as an intentional **runtime side-effect or value dependency**. If you import a type without writing `import type`, TypeScript throws an error rather than silently erasing it, guaranteeing that `tsc`, Babel, and Node loaders produce identical module graphs.",
+    "keyTakeaway": "verbatimModuleSyntax avoids silent import elision so module side effects are never accidentally dropped and single-file transpilers match tsc."
+  },
+  {
+    "id": "ts-171",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "What is erasableSyntaxOnly (introduced in TypeScript 5.8), and why do Node.js native type-stripping tools need it?",
+    "explanation": "Imagine editing a manuscript with a highlighter where you only cross out margin notes in yellow—leaving every actual sentence in the exact same spot on the page. That only works if none of the margin notes invent brand-new paragraphs.\n\nNode.js's built-in **type stripping** (`--experimental-strip-types`) replaces TypeScript annotations with spaces in-place without a full compiler transform. **`erasableSyntaxOnly`** forbids TypeScript features that generate runtime JavaScript code—such as **`enum`**, **`namespace` with runtime values**, and **parameter properties**—ensuring your `.ts` files can run directly in Node via pure syntax erasure.",
+    "keyTakeaway": "erasableSyntaxOnly restricts TypeScript to pure type-space syntax so runtimes like Node.js can strip types without full compilation."
+  },
+  {
+    "id": "ts-172",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "Why do TypeScript namespace blocks with runtime values or parameter properties in constructors violate type-stripping rules?",
+    "explanation": "Writing `constructor(public name: string) {}` looks like a tiny annotation, yet behind the scenes it secretly writes `this.name = name;` inside the constructor body. A tool that only erases annotations cannot invent new assignment statements.\n\nBoth **runtime `namespace` blocks** (which emit IIFE closures) and **constructor parameter properties** (which emit property assignments) require **AST transformation**, not mere erasure. Under `erasableSyntaxOnly` or Node's type stripping, they are rejected because removing them would change runtime behavior.",
+    "keyTakeaway": "Runtime namespaces and constructor parameter properties emit executable JavaScript rather than being pure annotations, breaking type-stripping tools."
+  },
+  {
+    "id": "ts-173",
+    "topic": "TypeScript",
+    "subtopic": "Isolated Modules",
+    "question": "How does isolatedDeclarations enable tools to generate .d.ts files in parallel without running full type inference?",
+    "explanation": "Think of a restaurant kitchen where every dish has its exact allergen card printed on the menu, so a clerk can print customer handouts without waiting for the head chef to taste-test every sauce.\n\nNormally, generating `.d.ts` declaration files requires TypeScript's **full type checker** to infer the return types of unannotated exported functions. Enabling **`isolatedDeclarations`** requires explicit parameter and return type annotations on exported symbols, allowing fast tools like **oxc** or **SWC** to emit `.d.ts` files per-file in parallel—dramatically speeding up monorepo builds.",
+    "keyTakeaway": "isolatedDeclarations requires explicit types on exports so external tools can emit .d.ts files per-file in parallel without full type checking."
+  },
+  {
+    "id": "ts-174",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "What are TypeScript Project References, and how do they solve memory and speed bottlenecks in large monorepos?",
+    "explanation": "Imagine trying to edit a single chapter of a 10,000-page encyclopedia if your word processor had to load all 10,000 pages into memory every time you opened a file. Splitting it into separate volumes with clear table-of-contents links lets you work on one volume at a time.\n\n**Project References** (`references: [{ path: '../core' }]` in `tsconfig.json`) divide a monolithic TypeScript codebase into smaller, independent subprojects. Each subproject compiles to its own `.d.ts` boundary, keeping `tsserver` memory low and letting builds skip untouched packages.",
+    "keyTakeaway": "Project References split large codebases into modular subprojects with .d.ts boundaries, reducing memory usage and incremental build times."
+  },
+  {
+    "id": "ts-175",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "What does composite: true enforce on a referenced tsconfig.json, and why is declaration: true mandatory with it?",
+    "explanation": "If Volume 2 of an encyclopedia wants to cite Volume 1 without reading every rough draft inside Volume 1, Volume 1 must publish a clean summary index first.\n\nSetting **`composite: true`** tells TypeScript that a project can be referenced by other projects. It mandates **`declaration: true`** (so downstream projects read its `.d.ts` contracts instead of re-checking its `.ts` source) and requires all input files to be statically listed via `include`/`files` so TypeScript can reliably detect when outputs are stale.",
+    "keyTakeaway": "composite: true enforces .d.ts generation and explicit file lists so dependent projects can type-check against stable boundaries."
+  },
+  {
+    "id": "ts-176",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "How does the .tsbuildinfo file allow incremental builds to skip re-checking unchanged files and subprojects?",
+    "explanation": "Think of a librarian who stamps a checksum date on every shelf after inspecting it. The next morning, if the checksum on Shelf A has not changed, the librarian walks right past it and only inspects Shelf B.\n\nWhen `incremental` or `composite` is enabled, `tsc` writes a **`.tsbuildinfo`** JSON manifest storing **file content hashes**, **dependency graphs**, and **cached semantic diagnostics**. On subsequent builds, TypeScript hashes the current files and skips parsing, checking, and emitting any file or subproject whose inputs and upstream `.d.ts` signatures remain unchanged.",
+    "keyTakeaway": "The .tsbuildinfo manifest caches file hashes and dependency graphs so tsc can skip re-checking unaffected files and projects."
+  },
+  {
+    "id": "ts-177",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "What is the difference between running tsc and running tsc --build (tsc -b)?",
+    "explanation": "Running plain `tsc` is like hiring a solo carpenter to build one room without checking if the foundation crew finished yet. Running `tsc -b` is like hiring a general contractor who coordinates every crew in order.\n\nPlain **`tsc`** only compiles a single `tsconfig.json` and assumes any referenced projects have already been built. **`tsc --build` (`tsc -b`)** acts as a **build orchestrator**: it traverses the entire `references` graph, determines topological order, checks `.tsbuildinfo` timestamps, and rebuilds only the outdated upstream and downstream projects.",
+    "keyTakeaway": "tsc compiles a single project, whereas tsc -b orchestrates incremental builds across the entire Project References dependency graph."
+  },
+  {
+    "id": "ts-178",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "How does project graph topological sorting ensure subprojects build in the right dependency order?",
+    "explanation": "You cannot put the roof on a house before the walls are framed, and you cannot frame the walls before the concrete foundation cures.\n\nWhen `tsc -b` reads the `references` arrays across your monorepo, it constructs a **Directed Acyclic Graph (DAG)** and performs a **topological sort**. Leaf libraries with zero dependencies compile first to produce their `.d.ts` files, followed by intermediate packages, and finally top-level applications—rejecting circular project references outright.",
+    "keyTakeaway": "tsc -b topologically sorts the project reference DAG so upstream .d.ts outputs are always built before downstream consumers."
+  },
+  {
+    "id": "ts-179",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "Why does skipDefaultLibCheck differ from skipLibCheck, and when does each affect build performance?",
+    "explanation": "Checking your own passport before a trip is fast, checking the entire airline's safety manual (`lib.d.ts`) takes longer, and checking every third-party vendor's manual in `node_modules` takes longest of all.\n\n**`skipDefaultLibCheck`** only skips type-checking TypeScript's built-in standard library files (`lib.*.d.ts`), whereas **`skipLibCheck`** skips **all** `.d.ts` files in the project, including `node_modules/@types`. `skipLibCheck` yields a much larger speed boost in large apps, though at the cost of hiding conflicting `.d.ts` definitions across third-party libraries.",
+    "keyTakeaway": "skipDefaultLibCheck only skips built-in lib.*.d.ts files, while skipLibCheck skips all declaration files including node_modules."
+  },
+  {
+    "id": "ts-180",
+    "topic": "TypeScript",
+    "subtopic": "Project References",
+    "question": "How does assumeChangesOnlyAffectDirectDependencies trade strictness for faster incremental rebuilds?",
+    "explanation": "Suppose a mail carrier changes a street name, and instead of re-verifying every map in the country, they only update the neighbors directly on that street.\n\nNormally, editing `A.ts` forces incremental `tsc` to re-check `B.ts` (which imports `A`), `C.ts` (which imports `B`), and the entire transitive chain. Enabling **`assumeChangesOnlyAffectDirectDependencies`** restricts re-checking strictly to **direct importers** (`B.ts`), slashing rebuild times in giant codebases at the slight risk of missing a transitive type error until a full clean build runs.",
+    "keyTakeaway": "assumeChangesOnlyAffectDirectDependencies speeds up incremental builds by only re-checking direct importers rather than full transitive chains."
+  },
+  {
+    "id": "ts-181",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "How does the TypeScript Language Server (tsserver) differ architecturally from the tsc CLI compiler?",
+    "explanation": "Think of `tsc` as a batch printing press that reads an entire book from cover to cover, checks every page, and shuts down. **`tsserver`** is a live personal tutor sitting beside you, keeping the book open on the desk and answering questions about whichever sentence you point to.\n\n**`tsc`** is a stateless, one-shot CLI process that builds a full program, checks all files, emits outputs, and exits. **`tsserver`** is a long-running background daemon communicating over JSON-RPC/stdio that maintains an **in-memory project graph**, caches ASTs and type resolutions, and responds incrementally to editor events like hover, autocomplete, and go-to-definition.",
+    "keyTakeaway": "tsc is a stateless batch compiler, whereas tsserver is a stateful background daemon optimized for low-latency incremental IDE queries."
+  },
+  {
+    "id": "ts-182",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "How does tsserver keep autocomplete and error squiggles fast as you type without re-checking the entire project on every keystroke?",
+    "explanation": "If you fix a typo in Chapter 5 of a book, you do not re-read Chapters 1 through 4—you only re-read the edited paragraph and check if any table of contents links changed.\n\nWhen you type in an editor, **`tsserver`** uses **incremental AST parsing** (re-parsing only the modified file or text span) and **structural snapshot reuse** for untouched files. It prioritizes **syntactic** and **semantic diagnostics** for the currently open, visible files first, deferring background checks on closed files so autocomplete stays under a few milliseconds.",
+    "keyTakeaway": "tsserver stays responsive by incrementally re-parsing only edited files, reusing cached snapshots, and prioritizing open editor tabs."
+  },
+  {
+    "id": "ts-183",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "Why do VS Code and tsc sometimes disagree on TypeScript errors?",
+    "explanation": "Imagine two inspectors checking the same building—one brought the 2024 rulebook from their car, while the other is reading the 2026 rulebook pinned to the job site wall.\n\nVS Code ships with its own **bundled TypeScript version** for `tsserver`, which may differ from your project's `node_modules/typescript` used by `tsc` unless you select 'Use Workspace Version.' Additionally, an open editor tab can show unsaved in-memory buffers or use a different `tsconfig.json` (like a root `tsconfig.json` with `references` vs `tsconfig.app.json`) than what your CLI build script invokes.",
+    "keyTakeaway": "IDE and CLI mismatches usually stem from differing TypeScript versions, unsaved buffers, or distinct tsconfig.json targets."
+  },
+  {
+    "id": "ts-184",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "What is the difference between a configured project, an inferred project, and an external project in tsserver?",
+    "explanation": "When a guest arrives at a hotel, they might have a formal reservation (`configured`), walk in off the street without one (`inferred`), or arrive as part of a pre-arranged tour group (`external`).\n\nIn **`tsserver`**, a **configured project** is created by walking up the directory tree to find a `tsconfig.json` or `jsconfig.json`. An **inferred project** is created on the fly with default compiler options when you open a standalone `.ts`/`.js` file outside any `tsconfig.json`, while an **external project** is explicitly constructed by host tools (like Visual Studio `.csproj` integrations) that supply their own file lists.",
+    "keyTakeaway": "tsserver classifies workspaces into configured (tsconfig-backed), inferred (standalone files), or external (host-managed) projects."
+  },
+  {
+    "id": "ts-185",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "How do tsserver plugins (like CSS Modules or GraphQL plugins) augment IDE diagnostics without changing tsc output?",
+    "explanation": "Think of a museum audio guide: it overlays extra commentary and highlights into your headphones while you walk through the gallery, without repainting a single brushstroke on the actual canvases.\n\n**Language Service Plugins** configured in `tsconfig.json` (`compilerOptions.plugins`) wrap `tsserver`'s `LanguageService` proxy methods—intercepting calls like `getCompletionsAtPosition` or `getSemanticDiagnostics`. Because **`tsc` ignores `compilerOptions.plugins`** entirely during CLI compilation, plugins enrich your IDE experience without altering emitted JavaScript or CI type-checking.",
+    "keyTakeaway": "tsserver plugins wrap LanguageService APIs to enhance IDE intelligence while remaining completely invisible to the tsc CLI compiler."
+  },
+  {
+    "id": "ts-186",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "Why can Go to Definition in a monorepo jump to .d.ts files instead of .ts source files if declaration maps are missing?",
+    "explanation": "If a textbook only prints the final index at the back without page citations back to the author's original notes, clicking a reference only shows you the summary entry.\n\nWhen a monorepo package compiles with `composite: true`, downstream packages consume its emitted **`.d.ts` files**. Without **`declarationMap: true`** generating `.d.ts.map` source maps, `tsserver` only sees the `.d.ts` boundary and jumps there on Go to Definition; with declaration maps, `tsserver` transparently maps the symbol back to the original `.ts` implementation.",
+    "keyTakeaway": "Declaration maps (.d.ts.map) bridge compiled .d.ts boundaries back to original .ts source files for IDE Go to Definition."
+  },
+  {
+    "id": "ts-187",
+    "topic": "TypeScript",
+    "subtopic": "tsserver & IDE Architecture",
+    "question": "How does TypeScript's 'semantic' vs 'syntactic' diagnostic split help IDEs show syntax errors immediately while type-checking asynchronously?",
+    "explanation": "If you drop a plate in the kitchen, you hear the crash instantly; noticing that you forgot to add salt to the soup takes a taste test later.\n\nTypeScript separates **syntactic diagnostics** (missing brackets, invalid tokens from the Parser) from **semantic diagnostics** (type mismatches, missing properties from the Checker). Because syntactic checks only inspect the single file's **AST** with zero cross-file dependencies, `tsserver` can underline syntax mistakes in milliseconds while full semantic type-checking finishes asynchronously.",
+    "keyTakeaway": "Separating fast single-file syntactic checks from cross-file semantic type-checking keeps IDE feedback instantaneous."
+  },
+  {
+    "id": "ts-188",
+    "topic": "TypeScript",
+    "subtopic": "Error Suppression",
+    "question": "Why is @ts-expect-error almost always preferred over @ts-ignore in production codebases?",
+    "explanation": "Think of `@ts-ignore` like putting a piece of black tape over your car's Check Engine light—even after the mechanic fixes the engine, the tape stays there forever hiding future warnings. **`@ts-expect-error`** is a smart alarm that beeps if the engine light turns *off*, reminding you to peel the tape away.\n\nTechnically, `@ts-expect-error` suppresses a TypeScript error on the next line **only as long as an error actually exists**. The moment an upstream library update or refactor resolves the underlying issue, `@ts-expect-error` itself becomes a compile error, preventing stale suppressions from masking real bugs later.",
+    "keyTakeaway": "@ts-expect-error fails the build if the suppressed error disappears, preventing dead suppressions from hiding future bugs like @ts-ignore does."
+  },
+  {
+    "id": "ts-189",
+    "topic": "TypeScript",
+    "subtopic": "Error Suppression",
+    "question": "What happens when a @ts-expect-error comment suppresses a line that no longer has a TypeScript error?",
+    "explanation": "Imagine hiring a security guard to watch a broken gate, and once the gate is repaired, the guard blows a whistle to say 'My job here is done, you can remove this post.'\n\nWhen TypeScript runs on a line preceded by **`// @ts-expect-error`** and finds **zero** syntactic or semantic errors on that line, the compiler emits `TS2578: Unused '@ts-expect-error' directive`. This self-cleaning behavior makes `@ts-expect-error` invaluable both in app code and in **type-level unit tests** that assert invalid calls must fail.",
+    "keyTakeaway": "An unused @ts-expect-error directive triggers a compiler error (TS2578), enforcing cleanup once the underlying type issue is fixed."
+  },
+  {
+    "id": "ts-190",
+    "topic": "TypeScript",
+    "subtopic": "Error Suppression",
+    "question": "What is @ts-nocheck, and when is it legitimately used versus abused?",
+    "explanation": "Putting `// @ts-nocheck` at the top of a file is like declaring an entire room off-limits to building inspectors. It is handy while remodeling one messy room during a JavaScript-to-TypeScript migration, but dangerous if left permanently on new construction.\n\n**`@ts-nocheck`** disables **semantic type-checking** for the entire file (though syntax errors still report). Its legitimate use is temporarily silencing legacy `.js` or generated files during incremental migration; using it in new `.ts` code to dodge hard type errors defeats the purpose of TypeScript.",
+    "keyTakeaway": "@ts-nocheck disables semantic checking for an entire file and should only serve as a temporary migration bridge, not a shortcut."
+  },
+  {
+    "id": "ts-191",
+    "topic": "TypeScript",
+    "subtopic": "Error Suppression",
+    "question": "Why do @ts-ignore and @ts-expect-error only suppress the next line rather than an entire block or expression?",
+    "explanation": "If you need a waiver for one questionable signature on a contract, you initial that single line—you do not stamp 'waived' across the whole page.\n\nTypeScript's error-suppression directives are intentionally **line-scoped** (applying strictly to the immediately following line) to minimize the blast radius of unsafety. Note, however, that if a single line contains multiple errors, one directive suppresses **all** errors on that line, which is why keeping expressions concise on suppressed lines matters.",
+    "keyTakeaway": "Line-scoping limits @ts-expect-error and @ts-ignore to a single line, containing the blast radius of suppressed type checks."
+  },
+  {
+    "id": "ts-192",
+    "topic": "TypeScript",
+    "subtopic": "Error Suppression",
+    "question": "How does TypeScript's noErrorTruncation flag help when debugging deeply nested type mismatch errors?",
+    "explanation": "Imagine calling tech support and having them cut off the error message mid-sentence with '...and 47 more details' right before telling you which wire is loose.\n\nBy default, TypeScript truncates giant type names in error messages with `...` to keep terminal output readable. Enabling **`noErrorTruncation: true`** forces the compiler to print the **complete, untruncated type expansion**, letting you inspect every nested generic property when debugging complex library or inference mismatches.",
+    "keyTakeaway": "noErrorTruncation disables ellipsis shortening in compiler diagnostics so you can inspect deeply nested type mismatches in full."
+  },
+  {
+    "id": "ts-193",
+    "topic": "TypeScript",
+    "subtopic": "Error Suppression",
+    "question": "Why does TypeScript sometimes report an error at the outer call site instead of the inner property where the mismatch actually occurred?",
+    "explanation": "If a puzzle piece does not fit, sometimes the box lid highlights the whole corner rather than the exact millimeter of cardboard that sticks out—especially when multiple pieces could fit in different ways.\n\nWhen checking **overloaded functions**, **union types**, or **generic constraints**, TypeScript tests assignability across multiple candidate branches. If all branches fail, the checker often attaches the diagnostic to the **outer expression** (or the last overload) when it cannot pinpoint a single unambiguous inner property.",
+    "keyTakeaway": "Overloads and union ambiguity can cause diagnostics to bubble up to the outer call site when no single inner branch is canonical."
+  },
+  {
+    "id": "ts-194",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "How do homomorphic mapped types ({ [K in keyof T]: ... }) automatically preserve readonly and optional (?) modifiers?",
+    "explanation": "Think of photocopying a legal document onto tinted paper: the paper color changes, yet every 'OPTIONAL' stamp and 'DO NOT EDIT' watermark from the original page carries over automatically.\n\nWhen a mapped type iterates directly over **`keyof T`** (where `T` is a type parameter), TypeScript recognizes it as a **homomorphic mapped type**. Instead of stripping property attributes, the compiler copies each property's existing **`readonly`** and **`?` optionality modifiers** from `T` onto the newly mapped type—and even works on arrays and tuples.",
+    "keyTakeaway": "Homomorphic mapped types iterating over keyof T automatically preserve readonly and optional modifiers, as well as array/tuple structure."
+  },
+  {
+    "id": "ts-195",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "How do mapping modifiers +readonly, -readonly, +?, and -? add or strip property attributes in utility types like Required<T>?",
+    "explanation": "Imagine a warehouse stamp kit with both 'ADD FRAGILE' (`+`) and 'REMOVE FRAGILE' (`-`) stamps so you can explicitly rewrite labels on every box.\n\nIn a mapped type, prefixing `readonly` or `?` with **`+`** adds the modifier (the `+` is optional), while prefixing with **`-`** strips it away. Built-in **`Required<T>`** is simply `{ [P in keyof T]-?: T[P] }`, using `-?` to remove optionality from every key, while `Mutable<T>` uses `-readonly` to make frozen properties writable again.",
+    "keyTakeaway": "The + and - mapping modifiers explicitly add or strip readonly and optionality attributes across mapped object properties."
+  },
+  {
+    "id": "ts-196",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "How does key remapping with 'as' inside a mapped type ([K in keyof T as NewKey]) enable renaming and filtering keys simultaneously?",
+    "explanation": "Think of a mailroom sorter that reads each incoming label `K`, optionally rewrites it to a new department name `NewKey`, or tosses the envelope into the shredder (`never`) if it does not belong.\n\nAdding **`as NewKey`** in a mapped type transforms each property key `K` while still letting the value side reference `T[K]`. If `NewKey` evaluates to **`never`**, TypeScript drops the property entirely, letting you rename and filter object keys in a single declarative pass.",
+    "keyTakeaway": "Key remapping with as transforms property names in mapped types and drops any key that evaluates to never."
+  },
+  {
+    "id": "ts-197",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "Why does Partial<T> only make top-level properties optional, and how does a recursive DeepPartial<T> handle nested objects?",
+    "explanation": "Putting a 'Flexible' sticker on the outside of a filing cabinet makes each drawer optional, but once you open a drawer, the folders inside are still strictly required.\n\nBuilt-in **`Partial<T>`** maps `{ [P in keyof T]?: T[P] }` only one level deep, leaving nested object types untouched. A **`DeepPartial<T>`** combines a mapped type with a **recursive conditional type**—checking `T[P] extends object ? DeepPartial<T[P]> : T[P]` (while carefully skipping functions or primitives) to propagate optionality down every nested layer.",
+    "keyTakeaway": "Partial<T> is shallow by design; recursive conditional mapped types are required to propagate optionality into nested objects."
+  },
+  {
+    "id": "ts-198",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "What is the difference between Record<K, V> and an explicit index signature { [key: string]: V }?",
+    "explanation": "A dictionary shelf labeled 'A through Z' (`Record<'a' | 'b', V>`) requires every listed letter to have a book, whereas an open-ended shelf (`{ [key: string]: V }`) accepts any title you slide in.\n\n**`Record<K, V>`** is a **mapped type** (`{ [P in K]: V }`), which means `K` can be a **finite union of string literals** like `'en' | 'es' | 'fr'`, enforcing that every key exists. An **index signature** (`[key: string]: V`) cannot use literal unions as keys and only accepts broad types like `string`, `number`, `symbol`, or template literal patterns.",
+    "keyTakeaway": "Record<K, V> is a mapped type that supports finite literal union keys, whereas index signatures only accept broad key types."
+  },
+  {
+    "id": "ts-199",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "How does Pick<T, K> differ from Omit<T, K> under the hood, and why can Omit lose homomorphic behavior on unions?",
+    "explanation": "Picking 2 specific cards from a hand keeps you looking directly at the hand (`Pick`), whereas throwing away 1 card (`Omit`) first writes down the remaining card names on a fresh list (`Exclude<keyof T, K>`), losing the direct link to each original variant.\n\n`Pick<T, K>` is a **homomorphic** mapped type over `K extends keyof T`, so when `T` is a union, it distributes cleanly. **`Omit<T, K>`** is defined as `Pick<T, Exclude<keyof T, K>>`—because `keyof (A | B)` only yields keys common to *both* `A` and `B`, applying `Omit` to a **discriminated union** collapses away variant-specific properties unless you write a distributive `DistributiveOmit`.",
+    "keyTakeaway": "Omit uses keyof T up front, which collapses discriminated unions down to shared keys unless wrapped in a distributive conditional type."
+  },
+  {
+    "id": "ts-200",
+    "topic": "TypeScript",
+    "subtopic": "Mapped Types",
+    "question": "What happens when you map over a union of keys versus indexing an object type with a union of keys (T[K1 | K2])?",
+    "explanation": "Imagine asking for a menu listing `'soup' | 'salad'` versus asking 'what could be in my bowl if I ordered either soup or salad?' One builds a two-item menu object; the other gives you the union of possible foods.\n\nMapping over `[K in K1 | K2]: T[K]` produces a **new object type** with properties `K1` and `K2`. By contrast, an **indexed access type** `T[K1 | K2]` distributes the lookup over the union and evaluates to the **union of property value types** `T[K1] | T[K2]`.",
+    "keyTakeaway": "Mapped types iterate over a key union to build an object, whereas indexed access T[K1 | K2] returns a union of the property types."
+  },
+  {
+    "id": "ts-201",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "How does Awaited<T> recursively unwrap nested Promises and 'thenable' objects at the type level?",
+    "explanation": "Think of nested Russian dolls where each Promise contains another Promise: when you `await` the outer box in JavaScript, the runtime keeps unwrapping until a plain non-Promise value pops out.\n\nJavaScript's `await` flattens any chain of Promises or objects with a `.then()` method (**thenables**). **`Awaited<T>`** models this exact runtime flattening at the type level using a **recursive conditional type** that checks for `PromiseLike` shapes and recursively unwraps `Awaited<V>` until it reaches a non-thenable value.",
+    "keyTakeaway": "Awaited<T> mirrors JavaScript's runtime await semantics by recursively unwrapping nested Promises and thenables at compile time."
+  },
+  {
+    "id": "ts-202",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "How does TypeScript type the 'this' parameter in standalone functions (function fn(this: Context)) without emitting it to JavaScript?",
+    "explanation": "Imagine stage directions in a play script that say `[Actor must stand on the balcony]`—the audience never hears those words spoken aloud, yet they prevent the actor from standing in the wrong spot.\n\nIn TypeScript, placing **`this: Context`** as the **first parameter** of a function declaration is a purely compile-time contract specifying what `this` must be bound to when called. During **emit**, TypeScript strips the fake `this` parameter completely so the JavaScript function starts with the real second parameter, preserving exact runtime `arguments` and arity.",
+    "keyTakeaway": "A leading this parameter enforces call-site context at compile time and is completely erased from the emitted JavaScript signature."
+  },
+  {
+    "id": "ts-203",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "What is the difference between useDefineForClassFields: true and false, and why did ECMAScript class fields break older TypeScript patterns?",
+    "explanation": "Suppose a child class puts a blank sticky note on a desk (`name;`) without writing anything on it. Under older TypeScript rules, the parent's `name` stayed intact; under modern JavaScript rules, that blank sticky note wipes out whatever the parent wrote.\n\nWith **`useDefineForClassFields: true`** (the ES2022+ standard), class fields are emitted using `Object.defineProperty` semantics (or native JS class fields) that **always initialize to `undefined`** after `super()`, overwriting inherited getters/setters or parent-initialized properties. With `false`, uninitialized declarations like `declare` were not needed because TypeScript omitted them unless assigned.",
+    "keyTakeaway": "useDefineForClassFields: true aligns classes with ES2022 field initialization semantics, which can overwrite inherited properties unless marked declare."
+  },
+  {
+    "id": "ts-204",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "How do the 'using' and 'await using' keywords (Symbol.dispose) bring deterministic resource cleanup to TypeScript?",
+    "explanation": "Think of checking out a library book with an automatic return chute at the exit door: whether you finish reading early or rush out during a fire alarm, the book is guaranteed to be returned when you leave the room.\n\nTypeScript 5.2's **`using`** and **`await using`** keywords implement the TC39 Explicit Resource Management proposal. Any resource implementing **`[Symbol.dispose]()`** (or `Symbol.asyncDispose`) is wrapped in an emitted `try/finally` block, guaranteeing deterministic cleanup of file handles, locks, or DB connections the moment the lexical block exits.",
+    "keyTakeaway": "using and await using automate deterministic resource cleanup at block exit via Symbol.dispose and emitted try/finally blocks."
+  },
+  {
+    "id": "ts-205",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "Why does 'implements' on a class check compatibility without automatically inheriting property types from the interface?",
+    "explanation": "Signing a pledge that says 'I will follow the safety checklist' does not magically hand you a hard hat—the inspector still checks your head to verify you brought one yourself.\n\nIn TypeScript, **`class Foo implements Bar`** only performs a **compile-time verification** that `Foo` structurally satisfies `Bar`; it does **not** copy types or generate properties onto `Foo`. If you write a method parameter without an annotation in `Foo`, TypeScript does not contextually infer it from `Bar`—you must declare the types on `Foo` explicitly.",
+    "keyTakeaway": "implements only validates that a class satisfies an interface contract; it never injects types or contextual inference into class members."
+  },
+  {
+    "id": "ts-206",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "What is the difference between an abstract class and an interface in TypeScript's type and value spaces?",
+    "explanation": "An **interface** is like an architectural blueprint on paper: once the building is finished, the paper blueprint disappears. An **abstract class** is like a partially built steel frame—it still exists at runtime, holding shared walls and helper beams that subclasses inherit.\n\nAn `interface` exists **exclusively in type space** and is completely erased at runtime, whereas an **`abstract class`** exists in **both type space and value space**, emitting a real JavaScript constructor function (which `instanceof` can check) along with concrete shared methods.",
+    "keyTakeaway": "Interfaces are erased pure-type contracts, whereas abstract classes emit runtime JavaScript prototypes with shared implementation."
+  },
+  {
+    "id": "ts-207",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "How do 'private' (TypeScript keyword) and '#private' (ECMAScript private field) differ at compile time and runtime?",
+    "explanation": "TypeScript's `private` is like a 'Staff Only' sign taped to an unlocked door—polite developers obey it, but anyone peeking at runtime (`obj['secret']`) can walk right in. ECMAScript's **`#private`** is a biometric vault door built into the JavaScript engine itself.\n\nTypeScript's **`private`** modifier is **erased during compilation**, leaving a normal public property on the JS object. By contrast, **`#field`** is native **ECMAScript hard privacy**, enforced by the JS runtime so external code, `Object.keys`, and even subclasses cannot access or collide with it—and TypeScript still checks both at compile time.",
+    "keyTakeaway": "TypeScript's private is compile-time-only and erased at runtime, while #private enforces true engine-level encapsulation."
+  },
+  {
+    "id": "ts-208",
+    "topic": "TypeScript",
+    "subtopic": "Modern TypeScript Semantics",
+    "question": "Why does ThisType<T> marker utility allow object literals (like Vue or Pinia options objects) to know the type of 'this' inside methods?",
+    "explanation": "Imagine writing a play where the stage manager whispers into the actors' ears what props will be on stage during opening night, even though the script itself does not list those props.\n\n**`ThisType<T>`** is an empty **marker interface** built into `lib.d.ts` that does nothing on its own at runtime. When intersected into a contextual type (such as `Options & ThisType<State & Methods>`) under `noImplicitThis`, the TypeScript checker recognizes the marker and binds **`this`** inside every method of that object literal to `T`.",
+    "keyTakeaway": "ThisType<T> is a compiler-recognized marker interface that injects a contextual this type into object literal methods."
+  },
+  {
+    "id": "ts-209",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "How do Variadic Tuple Types ([...T, ...U]) preserve exact element positions and labels when composing function arguments?",
+    "explanation": "Think of snapping two LEGO trains together: instead of dumping all the bricks into a mixed bucket (`(string | number)[]`), the front engine stays in front and the caboose stays at the back in exact order.\n\n**Variadic Tuple Types** let you spread generic tuple type parameters (`[...T, ...U]`) inside tuple definitions. This enables typing higher-order functions like `curry`, `concat`, or middleware pipelines while preserving **exact element types, lengths, and parameter labels** across arbitrary argument lists.",
+    "keyTakeaway": "Variadic tuple types spread generic tuples while preserving exact positional types, lengths, and argument labels."
+  },
+  {
+    "id": "ts-210",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "Why do Labeled Tuple Elements ([x: number, y: number]) improve developer ergonomics without changing type assignability?",
+    "explanation": "Putting sticky labels `'Width'` and `'Height'` on two identical numbers in a pair helps you remember which one comes first, even though the math treats them as plain numbers.\n\n**Labeled tuple elements** (`[x: number, y: number]`) exist purely to give IDEs meaningful **parameter names** in autocomplete and tooltips when tuples represent function rest arguments. They have **zero effect on structural assignability**—`[x: number, y: number]` is 100% assignable to and from `[a: number, b: number]` or `[number, number]`.",
+    "keyTakeaway": "Tuple element labels improve IDE parameter hints and readability without affecting structural type compatibility."
+  },
+  {
+    "id": "ts-211",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "How do function overloads work in TypeScript, and why is the implementation signature hidden from external callers?",
+    "explanation": "Think of a restaurant with two specialized menus—one for breakfast and one for dinner—and a single master kitchen manual in the back that handles both. Customers are only allowed to order from the two public menus, never directly from the messy kitchen manual.\n\nIn TypeScript, **overload signatures** define the public call contracts visible to callers, while the final **implementation signature** must be broad enough to cover all overloads internally. TypeScript intentionally **hides the implementation signature** from external callers so someone cannot accidentally pass mismatched combinations that skip the overload rules.",
+    "keyTakeaway": "Overload signatures form the public API contract, while the broader implementation signature stays hidden from external callers."
+  },
+  {
+    "id": "ts-212",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "Why does TypeScript often recommend union parameters or conditional return types over function overloads?",
+    "explanation": "If a store has three separate checkout lines that all accept different combinations of cash and card, a customer holding a mixed wallet (`Cash | Card`) gets stuck because they cannot enter any single line.\n\nFunction **overloads** do not automatically accept a **union** of their separate argument lists—calling an overloaded function with `string | number` fails unless you write a third overload for the union. Using a **union parameter** (or a **conditional return type**) handles union inputs naturally, produces clearer error messages, and avoids duplicating signatures.",
+    "keyTakeaway": "Union parameters and conditional return types handle union inputs seamlessly, whereas separate overloads fail on combined union arguments."
+  },
+  {
+    "id": "ts-213",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "What is the difference between readonly string[] (ReadonlyArray<string>) and string[] regarding subtyping and covariance?",
+    "explanation": "Imagine a sealed display case of gemstones (`readonly Dog[]`) versus an open tray where anyone can swap gems in and out (`Dog[]`). You can safely hand a tray of poodles to someone who only promises to *look* at dogs, because they cannot drop a bulldog into the tray.\n\nBecause **`ReadonlyArray<T>`** removes mutating methods like `.push()` and `.pop()`, `readonly Dog[]` is safely **covariant**—`Poodle[]` is assignable to `readonly Animal[]` without risking array corruption. Conversely, `readonly string[]` is **not** assignable to mutable `string[]`, because a mutable consumer could illegally call `.push()` on a frozen array.",
+    "keyTakeaway": "ReadonlyArray<T> is safely covariant because it forbids mutation, making mutable T[] a subtype of readonly T[] but not vice versa."
+  },
+  {
+    "id": "ts-214",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "How does TypeScript's symbol vs unique symbol distinction allow creating guaranteed collision-free property keys?",
+    "explanation": "Two people might both carry a key labeled 'Locker Key' (`symbol`), yet each physical key has a unique jagged cut (`unique symbol`) that only opens one specific locker.\n\nIn TypeScript, the broad **`symbol`** type represents any runtime Symbol value, so two properties typed with `[sym]: string` cannot be distinguished statically. Declaring `const k: unique symbol = Symbol()` gives `k` a **singleton nominal type** (`typeof k`), letting TypeScript track that exact symbol key across interfaces, classes, and branded types without any risk of collision.",
+    "keyTakeaway": "unique symbol assigns a singleton nominal type to a Symbol constant, enabling collision-free static property tracking."
+  },
+  {
+    "id": "ts-215",
+    "topic": "TypeScript",
+    "subtopic": "Tuples & Edge Cases",
+    "question": "Why does JSON.parse() return 'any' in TypeScript's standard library, and why is wrapping it to return 'unknown' a best practice?",
+    "explanation": "Receiving a sealed cardboard box from the mail (`JSON.parse`) means anything could be inside—a toaster, a brick, or an empty wrapper. Opening it and assuming it is a crystal vase without looking is asking for trouble.\n\n`JSON.parse()` returns **`any`** in `lib.es5.d.ts` largely for historical backward compatibility before `unknown` existed in TypeScript 3.0. Because `any` silently disables all downstream type checking, wrapping `JSON.parse` to return **`unknown`** forces callers to validate the parsed payload with **type guards** or schema libraries (like Zod) before touching any properties.",
+    "keyTakeaway": "Wrapping JSON.parse to return unknown instead of any enforces runtime validation at the deserialization boundary."
+  }
+]

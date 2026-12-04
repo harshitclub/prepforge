@@ -1,0 +1,199 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { usePrep } from "./PrepContext";
+import type { TopicMeta } from "@/lib/topics";
+import {
+  ArrowUpIcon,
+  BrandIcon,
+  CloseIcon,
+  MenuIcon,
+  MoonIcon,
+  QuizIcon,
+  SearchIcon,
+  SunIcon,
+  TopicIcon
+} from "./Icons";
+import { GlobalSearchModal } from "./GlobalSearchModal";
+
+interface SectionLink {
+  id: string;
+  title: string;
+}
+
+interface PrepShellProps {
+  topics: TopicMeta[];
+  activeTopicId?: string;
+  sections?: SectionLink[];
+  children: React.ReactNode;
+}
+
+export function PrepShell({ topics, activeTopicId, sections = [], children }: PrepShellProps) {
+  const router = useRouter();
+  const { searchQuery, setSearchQuery, quizMode, toggleQuizMode, theme, toggleTheme } = usePrep();
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [showTop, setShowTop] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
+      setShowTop(window.scrollY >= 400);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setQuickOpen((v) => !v);
+        return;
+      }
+      if (e.key === "/" && document.activeElement !== searchRef.current) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    if (!activeTopicId && val.trim()) {
+      router.push("/topics/javascript");
+    }
+  };
+
+  return (
+    <>
+      <div className="reading-progress" style={{ width: `${scrollPct}%` }} />
+
+      <header className="topbar">
+        <div className="topbar-left">
+          <button
+            className="icon-btn mobile-only"
+            aria-label="Toggle Menu"
+            title="Menu"
+            onClick={() => setSidebarOpen((v) => !v)}
+          >
+            <MenuIcon />
+          </button>
+          <Link href="/" className="brand" onClick={() => setSidebarOpen(false)}>
+            <span className="brand-logo">
+              <BrandIcon size={15} />
+            </span>
+            <span className="brand-text">Backend Prep Hub</span>
+          </Link>
+        </div>
+
+        <div className="search-wrap">
+          <span className="search-icon">
+            <SearchIcon />
+          </span>
+          <input
+            ref={searchRef}
+            type="search"
+            value={searchQuery}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Search questions, concepts, SQL, Redis..."
+            autoComplete="off"
+          />
+          {searchQuery ? (
+            <button className="clear-btn" title="Clear search" onClick={() => setSearchQuery("")}>
+              <CloseIcon />
+            </button>
+          ) : (
+            <kbd className="kbd-hint">/</kbd>
+          )}
+        </div>
+
+        <div className="topbar-actions">
+          <button
+            type="button"
+            className="pill-btn"
+            title="Quick search all 2,210+ theory Q&As (Ctrl+K)"
+            onClick={() => setQuickOpen(true)}
+          >
+            <SearchIcon /> <span className="hide-sm">Quick Jump</span>
+          </button>
+          <button
+            className={`pill-btn ${quizMode ? "active" : ""}`}
+            title="Blur answers to test yourself"
+            onClick={toggleQuizMode}
+          >
+            <QuizIcon /> <span className="hide-sm">Quiz Mode</span>
+          </button>
+          <button className="icon-btn" aria-label="Toggle theme" title="Toggle Dark/Light" onClick={toggleTheme}>
+            {theme === "dark" ? <MoonIcon /> : <SunIcon />}
+          </button>
+        </div>
+      </header>
+
+      <div className="layout">
+        {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />}
+
+        <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+          <div className="sidebar-section">
+            <div className="sidebar-label">Study Topics</div>
+            <nav className="topic-nav">
+              {topics.map((t) => (
+                <Link
+                  key={t.id}
+                  href={`/topics/${t.id}`}
+                  className={`topic-item ${activeTopicId === t.id ? "active" : ""}`}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span className="topic-item-left">
+                    <TopicIcon id={t.id} size={15} />
+                    <span className="topic-item-title">{t.title}</span>
+                  </span>
+                  <span className="topic-badge">{t.badge}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {sections.length > 0 && (
+            <div className="sidebar-section">
+              <div className="sidebar-label">Sections in Topic</div>
+              <nav className="section-nav">
+                {sections.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`#sec-${s.id}`}
+                    className="section-link"
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    {s.title}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          )}
+        </aside>
+
+        <main className="main-content">{children}</main>
+      </div>
+
+      {showTop && (
+        <button
+          className="back-to-top"
+          title="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          <ArrowUpIcon />
+        </button>
+      )}
+      <GlobalSearchModal topics={topics} open={quickOpen} onClose={() => setQuickOpen(false)} />
+    </>
+  );
+}
