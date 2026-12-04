@@ -1,5 +1,12 @@
-const CACHE_NAME = "prephub-offline-v1";
-const PRECACHE_URLS = ["/", "/icon-192.png", "/icon-512.png", "/icon.svg"];
+const CACHE_NAME = "prephub-offline-v2";
+const PRECACHE_URLS = [
+  "/",
+  "/api/theory-search",
+  "/manifest.webmanifest",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/icon.svg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -23,7 +30,27 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for same-origin pages, static chunks, and API JSON
+  // Cache-First for immutable Next.js static chunks & icons
+  if (
+    url.pathname.startsWith("/_next/static/") ||
+    url.pathname.startsWith("/icon-") ||
+    url.pathname === "/icon.svg"
+  ) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.status === 200) {
+          cache.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      })
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for pages & API JSON
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(req);

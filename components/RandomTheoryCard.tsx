@@ -56,12 +56,29 @@ function getTopicColor(topic: string): string {
   return TOPIC_COLOR_MAP[topic] ?? "blue";
 }
 
-export function RandomTheoryCard({ questions }: { questions: TheoryQuestion[] }) {
+let cachedFullBank: TheoryQuestion[] | null = null;
+
+export function RandomTheoryCard({
+  initialQuestions,
+  totalCount,
+  topicCounts
+}: {
+  initialQuestions: TheoryQuestion[];
+  totalCount: number;
+  topicCounts: { topic: string; count: number }[];
+}) {
+  const [questions, setQuestions] = useState<TheoryQuestion[]>(
+    () => cachedFullBank ?? initialQuestions
+  );
+
   const topics = useMemo(() => {
+    if (topicCounts.length > 0) {
+      return ["All", ...topicCounts.map((t) => t.topic)];
+    }
     const set = new Set<string>();
     for (const q of questions) set.add(q.topic);
     return ["All", ...Array.from(set)];
-  }, [questions]);
+  }, [topicCounts, questions]);
 
   const [selectedTopic, setSelectedTopic] = useState<string>("All");
   const [deck, setDeck] = useState<string[]>([]);
@@ -110,13 +127,64 @@ export function RandomTheoryCard({ questions }: { questions: TheoryQuestion[] })
     return questions.filter((q) => q.topic === selectedTopic);
   }, [questions, selectedTopic]);
 
-  // Initialize shuffled deck on mount
+  // Initialize shuffled deck on mount (using initial 20 cards for 0ms paint)
+  const initializedRef = useRef(false);
   useEffect(() => {
-    if (questions.length > 0) {
-      setDeck(shuffleIds(questions));
-      setDeckPos(0);
-    }
+    if (initializedRef.current || questions.length === 0) return;
+    initializedRef.current = true;
+    setDeck(shuffleIds(questions));
+    setDeckPos(0);
   }, [questions]);
+
+  // Lazily load full 2,210-card bank during browser idle time without blocking first paint
+  useEffect(() => {
+    if (cachedFullBank) {
+      setQuestions(cachedFullBank);
+      return;
+    }
+    let cancelled = false;
+    const loadFull = () => {
+      fetch("/api/theory-search")
+        .then((res) => res.json())
+        .then((data) => {
+          if (!cancelled && Array.isArray(data) && data.length > 0) {
+            cachedFullBank = data;
+            setQuestions(data);
+            setDeck((prevDeck) => {
+              const currentShown = prevDeck[deckPos];
+              const target =
+                selectedTopic === "All"
+                  ? data
+                  : data.filter((q: TheoryQuestion) => q.topic === selectedTopic);
+              const fullShuffled = shuffleIds(target, currentShown);
+              if (currentShown) {
+                return [currentShown, ...fullShuffled.filter((id) => id !== currentShown)];
+              }
+              return fullShuffled;
+            });
+            setDeckPos(0);
+          }
+        })
+        .catch(() => {});
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === "function") {
+      const idleId = win.requestIdleCallback(loadFull, { timeout: 600 });
+      return () => {
+        cancelled = true;
+        win.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timer = setTimeout(loadFull, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
 
   const currentId = overrideId ?? deck[deckPos] ?? null;
   const current = useMemo(() => {
@@ -328,7 +396,7 @@ export function RandomTheoryCard({ questions }: { questions: TheoryQuestion[] })
           >
             {topics.map((t) => (
               <option key={t} value={t}>
-                {t === "All" ? `All Topics (${questions.length.toLocaleString()})` : t}
+                {t === "All" ? `All Topics (${totalCount.toLocaleString()})` : t}
               </option>
             ))}
           </select>

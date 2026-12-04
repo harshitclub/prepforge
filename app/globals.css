@@ -1938,3 +1938,9 @@ th {
   color: #38bdf8;
   border-color: #334155;
 }
+
+/* Mobile 60fps Virtualized Layout for Large Question Lists */
+.q-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}

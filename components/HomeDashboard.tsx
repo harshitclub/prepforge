@@ -42,10 +42,14 @@ const TRACKS = [
 
 export function HomeDashboard({
   topics,
-  theoryQuestions = []
+  initialTheoryCards = [],
+  theoryTotalCount = 0,
+  theoryTopicCounts = []
 }: {
   topics: TopicMeta[];
-  theoryQuestions?: TheoryQuestion[];
+  initialTheoryCards?: TheoryQuestion[];
+  theoryTotalCount?: number;
+  theoryTopicCounts?: { topic: string; count: number }[];
 }) {
   const { toggleQuizMode, quizMode } = usePrep();
   const totalQuestions = topics.reduce((sum, t) => sum + t.totalNum, 0);
@@ -97,7 +101,7 @@ export function HomeDashboard({
           <div className="kpi-card">
             <span className="kpi-label">Theory Cards</span>
             <strong className="kpi-value" style={{ color: "var(--c-purple)" }}>
-              {theoryQuestions.length.toLocaleString()}
+              {theoryTotalCount.toLocaleString()}
             </strong>
             <span className="kpi-sub">Random deep-dive Q&amp;As</span>
           </div>
@@ -105,7 +109,13 @@ export function HomeDashboard({
       </div>
 
       {/* On-the-Go Random Theory Reader */}
-      {theoryQuestions.length > 0 && <RandomTheoryCard questions={theoryQuestions} />}
+      {initialTheoryCards.length > 0 && (
+        <RandomTheoryCard
+          initialQuestions={initialTheoryCards}
+          totalCount={theoryTotalCount}
+          topicCounts={theoryTopicCounts}
+        />
+      )}
 
       {/* Study Tracks */}
       {TRACKS.map((track) => {
