@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePrep } from "./PrepContext";
+import { DIAGRAM_TOPICS } from "@/lib/diagram-helpers";
 import type { TopicMeta } from "@/lib/topics";
 import {
   ArrowUpIcon,
@@ -27,6 +28,7 @@ interface PrepShellProps {
   topics: TopicMeta[];
   activeTopicId?: string;
   activeRoute?: "home" | "diagrams";
+  activeDiagramTopic?: string;
   sections?: SectionLink[];
   children: React.ReactNode;
 }
@@ -35,6 +37,7 @@ export function PrepShell({
   topics,
   activeTopicId,
   activeRoute,
+  activeDiagramTopic,
   sections = [],
   children
 }: PrepShellProps) {
@@ -154,7 +157,7 @@ export function PrepShell({
             <nav className="topic-nav">
               <Link
                 href="/diagrams"
-                className={`topic-item ${activeRoute === "diagrams" ? "active" : ""}`}
+                className={`topic-item ${activeRoute === "diagrams" && !activeDiagramTopic ? "active" : ""}`}
                 onClick={() => setSidebarOpen(false)}
               >
                 <span className="topic-item-left">
@@ -176,8 +179,22 @@ export function PrepShell({
                   </svg>
                   <span className="topic-item-title">All Diagrams</span>
                 </span>
-                <span className="topic-badge">29 SVGs</span>
+                <span className="topic-badge">63 SVGs</span>
               </Link>
+              {activeRoute === "diagrams" && (
+                <div className="diagram-sub-nav">
+                  {DIAGRAM_TOPICS.map((dt) => (
+                    <Link
+                      key={dt.slug}
+                      href={`/diagrams/${dt.slug}`}
+                      className={`section-link ${activeDiagramTopic === dt.slug ? "active" : ""}`}
+                      onClick={() => setSidebarOpen(false)}
+                    >
+                      {dt.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </nav>
           </div>
 

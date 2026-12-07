@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import type { ArchitectureDiagram } from "@/lib/architecture-diagrams";
-import { DIAGRAM_CATEGORIES } from "@/lib/architecture-diagrams";
+import Link from "next/link";
+import type { ArchitectureDiagram, DiagramTopicMeta } from "@/lib/architecture-diagrams";
 
 function renderInlineRich(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -21,34 +21,44 @@ function renderInlineRich(text: string): React.ReactNode[] {
   });
 }
 
-export function DiagramsGallery({ diagrams }: { diagrams: ArchitectureDiagram[] }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+export function DiagramsGallery({
+  topicMeta,
+  allTopics,
+  diagrams
+}: {
+  topicMeta: DiagramTopicMeta;
+  allTopics: DiagramTopicMeta[];
+  diagrams: ArchitectureDiagram[];
+}) {
   const [filterText, setFilterText] = useState<string>("");
 
   const filtered = useMemo(() => {
     const q = filterText.trim().toLowerCase();
-    return diagrams.filter((d) => {
-      if (selectedCategory !== "All" && d.category !== selectedCategory) return false;
-      if (!q) return true;
-      return (
+    if (!q) return diagrams;
+    return diagrams.filter(
+      (d) =>
         d.title.toLowerCase().includes(q) ||
         d.subtitle.toLowerCase().includes(q) ||
-        d.category.toLowerCase().includes(q) ||
         d.explanation.toLowerCase().includes(q)
-      );
-    });
-  }, [diagrams, selectedCategory, filterText]);
+    );
+  }, [diagrams, filterText]);
 
   return (
     <section className="diagrams-page">
-      <div className="diagrams-hero">
+      <div className="diagrams-hero" data-topic-color={topicMeta.color}>
+        <div className="diagrams-breadcrumb-row">
+          <Link href="/diagrams" className="pill-btn">
+            ← All Diagram Tracks
+          </Link>
+          <span className="diagrams-count-pill">
+            {filtered.length} of {diagrams.length} Diagrams
+          </span>
+        </div>
+
         <div>
-          <div className="eyebrow">Visual Architecture Library</div>
-          <h1>How Everything Works — {diagrams.length} Interactive Diagrams</h1>
-          <p>
-            Every core concept from JavaScript, Node.js, Databases, Networking, System Design, OS,
-            and AI explained visually with step-by-step flows and intuitive stories.
-          </p>
+          <div className="eyebrow">Visual Architecture Track</div>
+          <h1>{topicMeta.title} Diagrams</h1>
+          <p>{topicMeta.description}</p>
         </div>
 
         <div className="diagrams-filter-bar">
@@ -57,24 +67,20 @@ export function DiagramsGallery({ diagrams }: { diagrams: ArchitectureDiagram[] 
             className="diagrams-search-input"
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
-            placeholder="Filter diagrams (e.g. Node.js, MVCC, QUIC, RAG, B+Tree)..."
-            aria-label="Filter diagrams"
+            placeholder={`Search within ${topicMeta.title} diagrams...`}
+            aria-label={`Search ${topicMeta.title} diagrams`}
           />
-          <span className="diagrams-count-pill">
-            Showing {filtered.length} of {diagrams.length}
-          </span>
         </div>
 
         <div className="filter-pills">
-          {DIAGRAM_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={`filter-pill ${selectedCategory === cat ? "active" : ""}`}
-              onClick={() => setSelectedCategory(cat)}
+          {allTopics.map((t) => (
+            <Link
+              key={t.slug}
+              href={`/diagrams/${t.slug}`}
+              className={`filter-pill ${t.slug === topicMeta.slug ? "active" : ""}`}
             >
-              {cat}
-            </button>
+              {t.title}
+            </Link>
           ))}
         </div>
       </div>
@@ -83,7 +89,7 @@ export function DiagramsGallery({ diagrams }: { diagrams: ArchitectureDiagram[] 
         <div className="empty-state">No diagrams match your filter. Try clearing the search box.</div>
       ) : (
         <div className="diagrams-list">
-          {filtered.map((d) => {
+          {filtered.map((d, idx) => {
             const paragraphs = d.explanation
               .split(/\n{2,}/)
               .map((p) => p.trim())
@@ -98,8 +104,8 @@ export function DiagramsGallery({ diagrams }: { diagrams: ArchitectureDiagram[] 
               >
                 <div className="diagram-gallery-header">
                   <div className="diagram-gallery-meta">
-                    <span className="diagram-num-badge">#{String(d.number).padStart(2, "0")}</span>
-                    <span className="theory-topic-pill">{d.category}</span>
+                    <span className="diagram-num-badge">#{String(idx + 1).padStart(2, "0")}</span>
+                    <span className="theory-topic-pill">{topicMeta.title}</span>
                   </div>
                   <h2>{d.title}</h2>
                   <p className="diagram-gallery-subtitle">{d.subtitle}</p>
@@ -112,9 +118,9 @@ export function DiagramsGallery({ diagrams }: { diagrams: ArchitectureDiagram[] 
 
                 {d.steps.length > 0 && (
                   <div className="diagram-steps-grid">
-                    {d.steps.map((step, idx) => (
-                      <div key={idx} className="diagram-step-item">
-                        <span className="diagram-step-num">{idx + 1}</span>
+                    {d.steps.map((step, sIdx) => (
+                      <div key={sIdx} className="diagram-step-item">
+                        <span className="diagram-step-num">{sIdx + 1}</span>
                         <span>{renderInlineRich(step)}</span>
                       </div>
                     ))}
@@ -122,8 +128,8 @@ export function DiagramsGallery({ diagrams }: { diagrams: ArchitectureDiagram[] 
                 )}
 
                 <div className="theory-explanation-body">
-                  {paragraphs.map((para, idx) => (
-                    <p key={idx} className="theory-explanation">
+                  {paragraphs.map((para, pIdx) => (
+                    <p key={pIdx} className="theory-explanation">
                       {renderInlineRich(para)}
                     </p>
                   ))}

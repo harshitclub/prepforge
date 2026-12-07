@@ -94,7 +94,7 @@ export function HomeDashboard({
           <Link href="/diagrams" className="kpi-card kpi-card-link">
             <span className="kpi-label">Visualizations</span>
             <strong className="kpi-value" style={{ color: "var(--c-orange)" }}>
-              29
+              63
             </strong>
             <span className="kpi-sub">View all diagrams →</span>
           </Link>

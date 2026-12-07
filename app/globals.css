@@ -2162,3 +2162,105 @@ th {
     min-width: 560px;
   }
 }
+
+/* Diagrams Hub Grid & Topic Sub-Navigation */
+.diagrams-breadcrumb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diagram-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.diagram-hub-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.diagram-hub-card[data-topic-color] {
+  border-top: 3px solid var(--tc);
+}
+
+.diagram-hub-card[data-topic-color]:hover {
+  border-color: var(--tc);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -14px var(--tc);
+}
+
+.diagram-hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.diagram-hub-card[data-topic-color] .diagram-num-badge {
+  color: var(--tc);
+  background: var(--tc-soft);
+  border-color: transparent;
+}
+
+.diagram-hub-card[data-topic-color] .topic-badge {
+  color: var(--tc);
+  background: var(--tc-soft);
+  border-color: transparent;
+}
+
+.diagram-hub-card h2 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.diagram-hub-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.diagram-hub-preview-list {
+  margin: 4px 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.diagram-hub-more {
+  list-style: none;
+  margin-left: -16px;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.diagram-sub-nav {
+  margin: 4px 0 0 14px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section-link.active {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
+}

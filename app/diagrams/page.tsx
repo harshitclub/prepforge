@@ -1,17 +1,12 @@
 import { TOPICS } from "@/lib/topics";
-import { ARCHITECTURE_DIAGRAMS } from "@/lib/architecture-diagrams";
+import { ARCHITECTURE_DIAGRAMS, DIAGRAM_TOPICS } from "@/lib/architecture-diagrams";
 import { PrepShell } from "@/components/PrepShell";
-import { DiagramsGallery } from "@/components/DiagramsGallery";
+import { DiagramsHub } from "@/components/DiagramsHub";
 
 export default function DiagramsPage() {
-  const sectionLinks = ARCHITECTURE_DIAGRAMS.map((d) => ({
-    id: d.id,
-    title: `${String(d.number).padStart(2, "0")}. ${d.title}`
-  }));
-
   return (
-    <PrepShell topics={TOPICS} activeRoute="diagrams" sections={sectionLinks}>
-      <DiagramsGallery diagrams={ARCHITECTURE_DIAGRAMS} />
+    <PrepShell topics={TOPICS} activeRoute="diagrams">
+      <DiagramsHub topics={DIAGRAM_TOPICS} diagrams={ARCHITECTURE_DIAGRAMS} />
     </PrepShell>
   );
 }

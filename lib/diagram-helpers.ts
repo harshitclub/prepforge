@@ -10,10 +10,79 @@ export type DiagramColor =
   | "pink"
   | "lime";
 
+export type DiagramTopicSlug =
+  | "javascript"
+  | "typescript"
+  | "nodejs"
+  | "express"
+  | "backend"
+  | "database"
+  | "system-design"
+  | "ai";
+
+export interface DiagramTopicMeta {
+  slug: DiagramTopicSlug;
+  title: string;
+  color: DiagramColor;
+  description: string;
+}
+
+export const DIAGRAM_TOPICS: DiagramTopicMeta[] = [
+  {
+    slug: "javascript",
+    title: "JavaScript",
+    color: "yellow",
+    description: "Event loop, V8 JIT pipeline, closures, prototypes, GC, promises, and modules."
+  },
+  {
+    slug: "typescript",
+    title: "TypeScript",
+    color: "blue",
+    description: "Compiler pipeline, structural typing, type narrowing, generics, and type erasure."
+  },
+  {
+    slug: "nodejs",
+    title: "Node.js",
+    color: "green",
+    description: "libuv, thread pool, event loop phases, streams, clusters, buffers, and AsyncLocalStorage."
+  },
+  {
+    slug: "express",
+    title: "Express.js",
+    color: "lime",
+    description: "Middleware pipeline, router stack, error forwarding, CORS preflight, and graceful shutdown."
+  },
+  {
+    slug: "backend",
+    title: "Backend, Networking & OS",
+    color: "indigo",
+    description: "DNS/TCP/TLS/HTTP3, auth, rate limiting, webhooks, idempotency, syscalls, and virtual memory."
+  },
+  {
+    slug: "database",
+    title: "Databases & Caching",
+    color: "orange",
+    description: "SQL planner, B+Trees, LSM-Trees, MVCC, Redis, sharding, replication, and isolation levels."
+  },
+  {
+    slug: "system-design",
+    title: "System Design",
+    color: "cyan",
+    description: "Load balancers, consistent hashing, Kafka, Outbox+CDC, Sagas, CQRS, CDNs, and circuit breakers."
+  },
+  {
+    slug: "ai",
+    title: "AI & Machine Learning",
+    color: "purple",
+    description: "Neural networks, self-attention, LLM training (SFT/RLHF), KV cache, RAG, and AI agent loops."
+  }
+];
+
 export interface ArchitectureDiagram {
   id: string;
   number: number;
   category: string;
+  topicSlug?: DiagramTopicSlug;
   color: DiagramColor;
   title: string;
   subtitle: string;
