@@ -92,6 +92,51 @@ export interface ArchitectureDiagram {
   keyTakeaway: string;
 }
 
+function decodeEntityLen(str: string): number {
+  return str
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"').length;
+}
+
+function splitTwoLines(text: string, maxChars: number): [string, string] | null {
+  const plain = text
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+  if (plain.length <= maxChars) return null;
+
+  const mid = Math.floor(plain.length / 2);
+  let splitIdx = -1;
+  let bestDist = Infinity;
+
+  for (let i = 3; i < plain.length - 3; i++) {
+    const ch = plain[i];
+    if (ch === " " || ch === "/" || ch === "," || ch === ";") {
+      const dist = Math.abs(i - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        splitIdx = ch === " " ? i : i + 1;
+      }
+    }
+  }
+
+  if (splitIdx === -1) return null;
+
+  const encode = (s: string) =>
+    s
+      .trim()
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  const left = encode(plain.slice(0, splitIdx));
+  const right = encode(plain.slice(splitIdx));
+  if (!left || !right) return null;
+  return [left, right];
+}
+
 export const dBox = (
   x: number,
   y: number,
@@ -102,11 +147,41 @@ export const dBox = (
   stroke = "var(--border)",
   fill = "var(--bg-muted)",
   titleColor = "var(--text)"
-): string => `
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
-  <text x="${x + w / 2}" y="${y + (sub ? h / 2 - 5 : h / 2 + 4)}" text-anchor="middle" fill="${titleColor}" font-size="12" font-weight="600" font-family="var(--font-sans), Inter, sans-serif">${title}</text>
-  ${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-family="var(--font-mono), monospace">${sub}</text>` : ""}
-`;
+): string => {
+  const innerW = Math.max(40, w - 16);
+  const titleChars = decodeEntityLen(title);
+  const titleSize = Math.min(12, Math.max(9.2, Number((innerW / Math.max(1, titleChars * 0.62)).toFixed(1))));
+
+  let subHtml = "";
+  let titleY = y + (sub ? h / 2 - 5 : h / 2 + 4);
+
+  if (sub) {
+    const maxSubChars = Math.floor(innerW / 5.7);
+    const wrapped = h >= 58 ? splitTwoLines(sub, maxSubChars) : null;
+
+    if (wrapped) {
+      titleY = y + h / 2 - 10;
+      const line1Len = decodeEntityLen(wrapped[0]);
+      const line2Len = decodeEntityLen(wrapped[1]);
+      const maxLineLen = Math.max(line1Len, line2Len);
+      const subSize = Math.min(9.5, Math.max(7.8, Number((innerW / Math.max(1, maxLineLen * 0.6)).toFixed(1))));
+      subHtml = `
+        <text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" fill="var(--text-muted)" font-size="${subSize}" font-family="var(--font-mono), monospace">${wrapped[0]}</text>
+        <text x="${x + w / 2}" y="${y + h / 2 + 17}" text-anchor="middle" fill="var(--text-muted)" font-size="${subSize}" font-family="var(--font-mono), monospace">${wrapped[1]}</text>
+      `;
+    } else {
+      const subChars = decodeEntityLen(sub);
+      const subSize = Math.min(9.5, Math.max(7.6, Number((innerW / Math.max(1, subChars * 0.6)).toFixed(1))));
+      subHtml = `<text x="${x + w / 2}" y="${y + h / 2 + 12}" text-anchor="middle" fill="var(--text-muted)" font-size="${subSize}" font-family="var(--font-mono), monospace">${sub}</text>`;
+    }
+  }
+
+  return `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+    ${title ? `<text x="${x + w / 2}" y="${titleY}" text-anchor="middle" fill="${titleColor}" font-size="${titleSize}" font-weight="600" font-family="var(--font-sans), Inter, sans-serif">${title}</text>` : ""}
+    ${subHtml}
+  `;
+};
 
 export const dLabel = (
   x: number,
@@ -127,10 +202,23 @@ export const dArrow = (
   color = "var(--text-muted)"
 ): string => {
   const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2 - 6;
+  const isDiagonal = Math.abs(x2 - x1) > 12 && Math.abs(y2 - y1) > 12;
+  const my = isDiagonal ? (y1 + y2) / 2 : (y1 + y2) / 2 - 9;
+
+  let labelHtml = "";
+  if (label) {
+    const chars = decodeEntityLen(label);
+    const pillW = Math.max(28, chars * 5.7 + 12);
+    const pillH = 15;
+    labelHtml = `
+      <rect x="${mx - pillW / 2}" y="${my - 10}" width="${pillW}" height="${pillH}" rx="4" fill="var(--bg-code)" fill-opacity="0.94" stroke="var(--border)" stroke-width="0.7"/>
+      <text x="${mx}" y="${my + 1}" text-anchor="middle" fill="${color}" font-size="9.2" font-weight="600" font-family="var(--font-sans), Inter, sans-serif">${label}</text>
+    `;
+  }
+
   return `
     <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.6" marker-end="url(#darr)"/>
-    ${label ? `<text x="${mx}" y="${my}" text-anchor="middle" fill="${color}" font-size="9.5" font-weight="600" font-family="var(--font-sans), Inter, sans-serif">${label}</text>` : ""}
+    ${labelHtml}
   `;
 };
 

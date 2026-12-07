@@ -26,9 +26,8 @@ export const DIAGRAMS_PART_1: ArchitectureDiagram[] = [
 
       ${dArrow(193, 66, 265, 66, "offload", "var(--c-blue)")}
       ${dArrow(465, 64, 530, 64, "resolve", "var(--c-purple)")}
-      ${dArrow(465, 86, 530, 152, "", "var(--c-orange)")}
-      ${dLabel(495, 134, "done", "var(--c-orange)", 9.5)}
-      ${dArrow(530, 88, 465, 178, "", "var(--c-purple)")}
+      ${dArrow(465, 86, 530, 152, "done", "var(--c-orange)")}
+      ${dArrow(530, 88, 465, 178, "microtask", "var(--c-purple)")}
       ${dArrow(530, 178, 465, 200, "", "var(--c-orange)")}
       ${dArrow(265, 198, 193, 198, "push", "var(--c-green)")}
       `
