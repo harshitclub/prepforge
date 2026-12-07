@@ -91,13 +91,13 @@ export function HomeDashboard({
             </strong>
             <span className="kpi-sub">Beginner → Advanced</span>
           </div>
-          <div className="kpi-card">
+          <Link href="/diagrams" className="kpi-card kpi-card-link">
             <span className="kpi-label">Visualizations</span>
             <strong className="kpi-value" style={{ color: "var(--c-orange)" }}>
-              24
+              29
             </strong>
-            <span className="kpi-sub">SVG diagrams</span>
-          </div>
+            <span className="kpi-sub">View all diagrams →</span>
+          </Link>
           <div className="kpi-card">
             <span className="kpi-label">Theory Cards</span>
             <strong className="kpi-value" style={{ color: "var(--c-purple)" }}>

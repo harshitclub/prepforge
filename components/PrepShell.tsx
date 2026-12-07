@@ -26,11 +26,18 @@ interface SectionLink {
 interface PrepShellProps {
   topics: TopicMeta[];
   activeTopicId?: string;
+  activeRoute?: "home" | "diagrams";
   sections?: SectionLink[];
   children: React.ReactNode;
 }
 
-export function PrepShell({ topics, activeTopicId, sections = [], children }: PrepShellProps) {
+export function PrepShell({
+  topics,
+  activeTopicId,
+  activeRoute,
+  sections = [],
+  children
+}: PrepShellProps) {
   const router = useRouter();
   const { searchQuery, setSearchQuery, quizMode, toggleQuizMode, theme, toggleTheme } = usePrep();
 
@@ -142,6 +149,38 @@ export function PrepShell({ topics, activeTopicId, sections = [], children }: Pr
         {sidebarOpen && <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />}
 
         <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+          <div className="sidebar-section">
+            <div className="sidebar-label">Visual Library</div>
+            <nav className="topic-nav">
+              <Link
+                href="/diagrams"
+                className={`topic-item ${activeRoute === "diagrams" ? "active" : ""}`}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <span className="topic-item-left">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                  </svg>
+                  <span className="topic-item-title">All Diagrams</span>
+                </span>
+                <span className="topic-badge">29 SVGs</span>
+              </Link>
+            </nav>
+          </div>
+
           <div className="sidebar-section">
             <div className="sidebar-label">Study Topics</div>
             <nav className="topic-nav">

@@ -1,6 +1,7 @@
-const CACHE_NAME = "prephub-offline-v2";
+const CACHE_NAME = "prephub-offline-v3";
 const PRECACHE_URLS = [
   "/",
+  "/diagrams",
   "/api/theory-search",
   "/manifest.webmanifest",
   "/icon-192.png",

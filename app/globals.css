@@ -1944,3 +1944,221 @@ th {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
+
+/* Dedicated Architecture Diagrams Gallery */
+.diagrams-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.diagrams-hero {
+  background:
+    radial-gradient(circle at 12% 18%, var(--c-cyan-soft), transparent 45%),
+    radial-gradient(circle at 88% 22%, var(--c-orange-soft), transparent 45%),
+    var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.diagrams-hero h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 4px 0 6px;
+}
+
+.diagrams-hero p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.diagrams-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diagrams-search-input {
+  flex: 1;
+  min-width: 220px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.diagrams-search-input:focus {
+  border-color: var(--accent);
+}
+
+.diagrams-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.diagrams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.diagram-gallery-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 72px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+.diagram-gallery-card[data-topic-color] {
+  border-top: 3px solid var(--tc);
+}
+
+.diagram-gallery-card[data-topic-color] .diagram-num-badge {
+  color: var(--tc);
+  background: var(--tc-soft);
+  border-color: var(--tc);
+}
+
+.diagram-gallery-card[data-topic-color] .theory-topic-pill {
+  color: var(--tc);
+  background: var(--tc-soft);
+  border-color: transparent;
+}
+
+.diagram-gallery-card[data-topic-color] .theory-explanation strong {
+  color: var(--tc);
+}
+
+.diagram-gallery-card[data-topic-color] .theory-takeaway {
+  border-left-color: var(--tc);
+  background: var(--tc-soft);
+}
+
+.diagram-gallery-card[data-topic-color] .diagram-step-num {
+  background: var(--tc-soft);
+  color: var(--tc);
+}
+
+.diagram-gallery-header h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 6px 0 4px;
+}
+
+.diagram-gallery-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diagram-num-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.diagram-gallery-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.diagram-gallery-canvas {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.diagram-gallery-canvas svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.diagram-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.diagram-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (max-width: 640px) {
+  .diagrams-hero,
+  .diagram-gallery-card {
+    padding: 16px;
+  }
+
+  .diagrams-hero h1 {
+    font-size: 1.35rem;
+  }
+
+  .diagram-gallery-canvas {
+    padding: 10px;
+    justify-content: flex-start;
+  }
+
+  .diagram-gallery-canvas svg {
+    min-width: 560px;
+  }
+}
