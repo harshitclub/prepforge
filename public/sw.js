@@ -1,4 +1,4 @@
-const CACHE_NAME = "prephub-offline-v4";
+const CACHE_NAME = "prephub-offline-v5";
 const PRECACHE_URLS = [
   "/",
   "/diagrams",
@@ -30,6 +30,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") return;
 
   // Cache-First for immutable Next.js static chunks & icons
   if (

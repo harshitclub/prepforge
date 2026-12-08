@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePrep } from "./PrepContext";
 import { DIAGRAM_TOPICS } from "@/lib/diagram-helpers";
+import { GUIDES } from "@/lib/guides";
 import type { TopicMeta } from "@/lib/topics";
 import {
   ArrowUpIcon,
@@ -27,8 +28,9 @@ interface SectionLink {
 interface PrepShellProps {
   topics: TopicMeta[];
   activeTopicId?: string;
-  activeRoute?: "home" | "diagrams";
+  activeRoute?: "home" | "diagrams" | "guides";
   activeDiagramTopic?: string;
+  activeGuideSlug?: string;
   sections?: SectionLink[];
   children: React.ReactNode;
 }
@@ -38,6 +40,7 @@ export function PrepShell({
   activeTopicId,
   activeRoute,
   activeDiagramTopic,
+  activeGuideSlug,
   sections = [],
   children
 }: PrepShellProps) {
@@ -195,6 +198,40 @@ export function PrepShell({
                   ))}
                 </div>
               )}
+            </nav>
+          </div>
+
+          <div className="sidebar-section">
+            <div className="sidebar-label">Guides</div>
+            <nav className="topic-nav">
+              {GUIDES.map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`/guides/${g.slug}`}
+                  className={`topic-item ${activeRoute === "guides" && activeGuideSlug === g.slug ? "active" : ""}`}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span className="topic-item-left">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                      <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    <span className="topic-item-title">{g.title}</span>
+                  </span>
+                  <span className="topic-badge">{g.badge}</span>
+                </Link>
+              ))}
             </nav>
           </div>
 
