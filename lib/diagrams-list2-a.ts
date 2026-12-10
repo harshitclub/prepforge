@@ -253,7 +253,7 @@ export const DIAGRAMS_LIST2_A: ArchitectureDiagram[] = [
       ${dArrow(235, 80, 275, 80, "call", "var(--c-blue)")}
       ${dBox(275, 35, 225, 90, "2. Call-Site Inference", "pick({ id: 42, role: 'admin' }, 'role')", "var(--c-cyan)", "var(--c-cyan-soft)", "var(--c-cyan)")}
       ${dArrow(500, 80, 540, 80, "bind", "var(--c-green)")}
-      ${dBox(540, 35, 200, 90, "3. Resolved Return", "T[K] -&gt; 'admin' / string", "var(--c-green)", "var(--c-green-soft)", "var(--c-green)")}
+      ${dBox(540, 35, 200, 90, "3. Resolved Return", "T[K] -&gt; string (inferred type)", "var(--c-green)", "var(--c-green-soft)", "var(--c-green)")}
 
       <rect x="20" y="152" width="720" height="98" rx="8" fill="var(--bg-muted)" stroke="var(--border)" stroke-width="1.2"/>
       ${dLabel(38, 174, "Compiler Pipeline Steps:", "var(--text)", 11, "start")}

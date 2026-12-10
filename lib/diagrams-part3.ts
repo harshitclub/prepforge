@@ -262,7 +262,7 @@ export const DIAGRAMS_PART_3: ArchitectureDiagram[] = [
       "4. The kernel validates permissions, fetches data via VFS/drivers, copies bytes back, and returns to Ring 3 via SYSRET."
     ],
     explanation:
-      "User Space is like a bank lobby where customers fill out withdrawal slips, while Kernel Space is the armored vault behind bulletproof glass. No matter how buggy or malicious a customer app is, it cannot walk into the vault and grab hardware directly.\n\nWhen your program calls `read()` or `socket()`, `libc` places the syscall ID into a register (e.g., `rax`) and triggers the `SYSCALL` CPU instruction. That mode switch elevates privileges to `Ring 0`, lets the kernel validate pointers and perform `DMA` disk or network I/O, and then drops back to `Ring 3` via `SYSRET`—which is why excessive syscalls carry measurable context-switch overhead.",
+      "User Space is like a bank lobby where customers fill out withdrawal slips, while Kernel Space is the armored vault behind bulletproof glass. No matter how buggy or malicious a customer app is, it cannot walk into the vault and grab hardware directly.\n\nWhen your program calls `read()` or `socket()`, `libc` places the syscall ID into a CPU register (`rax`) and triggers the `SYSCALL` instruction. That mode switch elevates privileges from unprivileged `Ring 3` (apps) to `Ring 0` (the OS kernel), lets the kernel validate pointers and perform fast `DMA` (direct memory-to-device) I/O, and then drops back to `Ring 3` via `SYSRET`—which is why excessive syscalls carry measurable context-switch overhead.",
     keyTakeaway: "System calls are the controlled hardware gate between unprivileged Ring 3 apps and privileged Ring 0 kernel drivers."
   },
   {
@@ -300,7 +300,7 @@ export const DIAGRAMS_PART_3: ArchitectureDiagram[] = [
       "4. If the Page Table Entry is marked invalid, a Page Fault traps to the OS to load the page from disk or terminate on segfault."
     ],
     explanation:
-      "Virtual memory gives every process its own private, contiguous address book—even though its actual pages are scattered across physical RAM like hotel rooms across different floors. The **TLB** is the front desk's sticky note of the most recent room lookups.\n\nOn every memory read, the `MMU` extracts the `VPN` and checks the `TLB` cache first. A `TLB Miss` forces a multi-level `Page Table` walk in main memory (`CR3` register on x86), while an unmapped page triggers a `Page Fault` so the OS kernel can swap the page in from NVMe/SSD—or raise `SIGSEGV` if the address is illegal.",
+      "Virtual memory gives every process its own private, contiguous address book—even though its actual pages are scattered across physical RAM like hotel rooms across different floors. The **TLB** is the front desk's sticky note of the most recent room lookups.\n\nOn every memory read, the `MMU` extracts the Virtual Page Number (`VPN`) and checks the `TLB` cache first. A `TLB Miss` forces a multi-level `Page Table` walk in main memory (`CR3` page-table base register on x86) to find the Physical Frame (`PFN`). An unmapped page triggers a `Page Fault` so the OS kernel can load it on demand (enabling **memory overcommit**—promising more virtual RAM than physically free until actually touched) or raise a `SIGSEGV` crash if the address is illegal.",
     keyTakeaway: "Virtual memory isolates processes and enables overcommit, while the TLB keeps address translation fast."
   },
   {
@@ -330,8 +330,8 @@ export const DIAGRAMS_PART_3: ArchitectureDiagram[] = [
       ${dArrow(472, 105, 498, 105, "", "var(--c-orange)")}
       ${dArrow(608, 105, 632, 105, "", "var(--c-green)")}
 
-      <polyline points="678,138 678,214 74,214 74,144" fill="none" stroke="var(--c-purple)" stroke-width="1.6" marker-end="url(#darr)"/>
-      ${dLabel(376, 234, "Autoregressive Loop: append predicted token &amp; reuse KV cache", "var(--c-purple)", 10)}
+      <polyline points="678,138 678,214 217,214 217,144" fill="none" stroke="var(--c-purple)" stroke-width="1.6" marker-end="url(#darr)"/>
+      ${dLabel(447, 234, "Autoregressive Loop: feed predicted token ID into Embeddings &amp; reuse KV cache", "var(--c-purple)", 10)}
       `
     ),
     steps: [
@@ -386,7 +386,7 @@ export const DIAGRAMS_PART_3: ArchitectureDiagram[] = [
       "4. Those retrieved chunks are injected into the LLM's prompt context so it generates an accurate, cited answer."
     ],
     explanation:
-      "Asking a base LLM about your company's internal policies is like asking a brilliant professor to take an exam on your private notes without letting them read the binder. **RAG** turns that closed-book exam into an open-book exam by handing the model the exact relevant pages right before it answers.\n\nBy indexing document chunks into an `HNSW` vector database alongside optional keyword (`BM25`) hybrid search, retrieval finds `Top-K` passages in milliseconds. Injecting those passages into the system prompt grounds generation in fresh, permission-checked facts without expensive model fine-tuning.",
+      "Asking a base LLM about your company's internal policies is like asking a brilliant professor to take an exam on your private notes without letting them read the binder. **RAG** turns that closed-book exam into an open-book exam by handing the model the exact relevant pages right before it answers.\n\nBy indexing document chunks into an `HNSW` (fast approximate vector index) database alongside optional `BM25` (keyword search) hybrid retrieval, the system finds `Top-K` passages in milliseconds. Injecting those passages into the system prompt grounds generation in fresh, permission-checked facts without expensive model fine-tuning.",
     keyTakeaway: "RAG pairs fast vector retrieval with LLM reasoning to deliver up-to-date, verifiable answers without retraining weights."
   }
 ];

@@ -26,9 +26,14 @@ function renderInlineRich(text: string): React.ReactNode[] {
 export function GuideReader({ guide }: { guide: FullGuide }) {
   const [query, setQuery] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [revealedQa, setRevealedQa] = useState<Record<string, boolean>>({});
 
   const totalCommands = useMemo(
-    () => guide.sections.reduce((acc, s) => acc + (s.commands?.length ?? 0), 0),
+    () =>
+      guide.sections.reduce(
+        (acc, s) => acc + (s.commands?.length ?? 0) + (s.qa?.length ?? 0),
+        0
+      ),
     [guide]
   );
 
@@ -58,9 +63,15 @@ export function GuideReader({ guide }: { guide: FullGuide }) {
             c.desc.toLowerCase().includes(q) ||
             (c.example?.toLowerCase().includes(q) ?? false)
         );
+        const matchingQa = sec.qa?.filter(
+          (item) =>
+            item.q.toLowerCase().includes(q) ||
+            item.a.toLowerCase().includes(q) ||
+            (item.code?.toLowerCase().includes(q) ?? false)
+        );
         if (secMatches) return sec;
-        if (matchingCommands && matchingCommands.length > 0) {
-          return { ...sec, commands: matchingCommands };
+        if ((matchingCommands && matchingCommands.length > 0) || (matchingQa && matchingQa.length > 0)) {
+          return { ...sec, commands: matchingCommands, qa: matchingQa };
         }
         return null;
       })
@@ -86,7 +97,7 @@ export function GuideReader({ guide }: { guide: FullGuide }) {
             aria-label="Search guide commands and topics"
           />
           <span className="diagrams-count-pill">
-            {guide.sections.length} Chapters · {totalCommands} Commands
+            {guide.sections.length} Chapters · {totalCommands} Items
           </span>
         </div>
       </div>
@@ -206,6 +217,56 @@ export function GuideReader({ guide }: { guide: FullGuide }) {
                             {c.example && (
                               <div className="guide-cmd-example">
                                 <span>Example:</span> <code>{c.example}</code>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {sec.qa && sec.qa.length > 0 && (
+                  <div className="guide-commands-wrap">
+                    <div className="guide-commands-title">
+                      Practice Questions &amp; Answers ({sec.qa.length})
+                    </div>
+                    <div className="guide-command-list">
+                      {sec.qa.map((item, qIdx) => {
+                        const qaKey = `${sec.id}-qa-${qIdx}`;
+                        const isOpen = Boolean(revealedQa[qaKey]);
+                        return (
+                          <div key={qaKey} className="guide-qa-card">
+                            <div className="guide-qa-top">
+                              <strong className="guide-qa-question">
+                                Q{qIdx + 1}. {renderInlineRich(item.q)}
+                              </strong>
+                              <button
+                                type="button"
+                                className={`theory-mini-btn ${isOpen ? "active" : ""}`}
+                                onClick={() =>
+                                  setRevealedQa((prev) => ({ ...prev, [qaKey]: !prev[qaKey] }))
+                                }
+                              >
+                                {isOpen ? "Hide Answer" : "Show Answer"}
+                              </button>
+                            </div>
+
+                            {item.code && (
+                              <pre className="guide-qa-code">
+                                <code>{item.code}</code>
+                              </pre>
+                            )}
+
+                            {isOpen && (
+                              <div className="guide-qa-answer">
+                                {item.a
+                                  .split(/\n{2,}/)
+                                  .map((p) => p.trim())
+                                  .filter(Boolean)
+                                  .map((para, pIdx) => (
+                                    <p key={pIdx}>{renderInlineRich(para)}</p>
+                                  ))}
                               </div>
                             )}
                           </div>

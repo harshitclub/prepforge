@@ -1675,9 +1675,9 @@
     "id": "db-210",
     "topic": "Databases",
     "subtopic": "Keyset vs OFFSET Pagination",
-    "question": "Why does `OFFSET 1000000 LIMIT 20` get progressively slower on deep pages, and how does Keyset (Seek) Pagination stay O(1)?",
-    "explanation": "Imagine asking a librarian for 'books 1,000,001 through 1,000,020' in a giant catalog. The librarian still has to count out 1,000,000 cards one by one from card #1 just to throw them away before handing you the next 20! Instead, if you bookmark the exact title of the last book you read (`id > 1000000`), the librarian jumps straight to that spot in the B+Tree.\n\nWith **`OFFSET N`**, the database engine cannot jump to row *N* in a B+Tree because MVCC visibility differs per transaction and rows have variable sizes; it must physically scan and discard all *N* preceding rows (plus suffer **drift/duplicates** if rows are inserted mid-scroll). **Keyset (Seek) Pagination** (`WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20`) uses the index to seek directly to the cursor in constant `O(log N)` time.",
-    "keyTakeaway": "OFFSET scans and discards all preceding rows on every page, whereas Keyset Pagination seeks directly to the last seen index key in constant logarithmic time."
+    "question": "Why does `OFFSET 1000000 LIMIT 20` get progressively slower on deep pages, and how does Keyset (Seek) Pagination stay consistently fast?",
+    "explanation": "Imagine asking a librarian for 'books 1,000,001 through 1,000,020' in a giant catalog. The librarian still has to count out 1,000,000 cards one by one from card #1 just to throw them away before handing you the next 20! Instead, if you bookmark the exact title of the last book you read (`id > 1000000`), the librarian jumps straight to that spot in the B+Tree.\n\nWith **`OFFSET N`**, the database engine cannot jump to row *N* in a B+Tree because MVCC visibility differs per transaction and rows have variable sizes; it must physically scan and discard all *N* preceding rows (plus suffer **drift/duplicates** if rows are inserted mid-scroll). **Keyset (Seek) Pagination** (`WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20`) uses the index to seek directly to the cursor in consistent `O(log N)` time.",
+    "keyTakeaway": "Keyset pagination replaces linear `O(N)` offset scanning with a consistent `O(log N)` B+Tree index seek to the last seen key."
   },
   {
     "id": "db-211",

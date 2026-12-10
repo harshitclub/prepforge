@@ -22,7 +22,7 @@ export const GIT_GUIDE: FullGuide = {
       color: "orange",
       summary: "How a 2005 licensing breakup over the Linux kernel sparked the world's most popular version control system",
       explanation:
-        "From 2002 to 2005, **Linus Torvalds** and thousands of Linux kernel contributors coordinated patches using a proprietary distributed tool called **BitKeeper**. In April 2005, after a licensing dispute between BitMover and a kernel developer, BitKeeper's free license was revoked overnight. Existing open-source tools like **CVS** and **Subversion (SVN)** were centralized—meaning every developer had to talk to one slow central server over the internet just to check history or create a branch, and merging thousands of concurrent kernel patches was a nightmare.\n\nInstead of settling for slow centralized tools, Linus Torvalds stepped back from kernel work and wrote the first working version of **Git** in roughly **10 days** in April 2005. He designed it around four non-negotiable rules: **fully distributed** (every clone has the entire history offline), **blazing fast** (branching and diffing in milliseconds), **cryptographically tamper-proof** (every commit is hashed with SHA-1 so history cannot silently corrupt), and **effortless non-linear branching**. As for the name, Linus famously joked: *'I'm an egotistical bastard, and I name all my projects after myself. First Linux, now Git.'*",
+        "From 2002 to 2005, **Linus Torvalds** and thousands of Linux kernel contributors coordinated patches using a proprietary distributed tool called **BitKeeper**. In April 2005, after a licensing dispute between BitMover and a kernel developer, BitKeeper's free license was revoked overnight. Existing open-source tools like **CVS** and **Subversion (SVN)** were centralized—meaning every developer had to talk to one slow central server over the internet just to check history or create a branch, and merging thousands of concurrent kernel patches was a nightmare.\n\nInstead of settling for slow centralized tools, Linus Torvalds stepped back from kernel work and wrote the first working version of **Git** in roughly **10 days** in April 2005. He designed it around four non-negotiable rules: **fully distributed** (every clone has the entire history offline), **blazing fast** (branching and diffing in milliseconds), **integrity-checked with cryptographic hashes** (SHA-1, with SHA-256 support in newer Git, so corruption or silent tampering is detected), and **effortless non-linear branching**. As for the name, Linus famously joked: *'I'm an egotistical bastard, and I name all my projects after myself. First Linux, now Git.'*",
       keyTakeaway:
         "Git was born in 10 days to let thousands of distributed engineers work offline, branch in milliseconds, and merge safely without a central bottleneck."
     },
@@ -113,7 +113,7 @@ export const GIT_GUIDE: FullGuide = {
       color: "cyan",
       summary: "Reading commit graphs, comparing branches, finding who changed a line, and checking reflog",
       explanation:
-        "Every commit in Git is a **complete snapshot** of your project pointing back to its parent commit(s), forming a Directed Acyclic Graph (DAG). Because Git stores all history locally in `.git`, searching 50,000 commits or comparing two branches from two years ago happens instantaneously without internet.\n\nWhether you're reviewing what you changed before committing (`git diff`), checking a PR's changes (`git diff main..feature`), or tracking down which commit introduced a subtle bug (`git log -S` or `git blame`), these inspection commands give you X-ray vision over your codebase.",
+        "Every commit in Git is a **complete snapshot** of your project pointing back to its parent commit(s), forming a one-way branching timeline (known as a Directed Acyclic Graph, or **DAG**—meaning commits point backward in history and never loop). Because Git stores all history locally in `.git`, searching 50,000 commits or comparing two branches from two years ago happens instantaneously without internet.\n\nWhether you're reviewing what you changed before committing (`git diff`), checking a PR's changes (`git diff main..feature`), or tracking down which commit introduced a subtle bug (`git log -S` or `git blame`), these inspection commands give you X-ray vision over your codebase.",
       keyTakeaway:
         "Always check `git diff --staged` before running `git commit` so you never accidentally commit `console.log`s or `.env` secrets.",
       commands: [
@@ -230,7 +230,7 @@ export const GIT_GUIDE: FullGuide = {
       color: "purple",
       summary: "Keeping PR history linear, squashing messy WIP commits, and copying single fixes across branches",
       explanation:
-        "While `git merge` preserves the exact messy timeline with merge commits, **`git rebase`** replays your feature commits one by one on top of the latest `main`—as if you wrote your feature today on fresh code! This creates a clean, linear commit history with zero noisy merge commits.\n\n**Golden Rule of Rebasing:** Never rebase commits that you have already pushed to a shared public branch (like `main`) where other teammates are basing work on them, because rebasing generates brand-new commit SHAs. On your own personal feature/PR branch, rebasing and interactive squashing (`git rebase -i`) are encouraged before merging!",
+        "While `git merge` preserves the exact messy timeline with merge commits, **`git rebase`** replays your feature commits one by one on top of the latest `main`—as if you wrote your feature today on fresh code! This creates a clean, linear commit history with zero noisy merge commits.\n\n**Golden Rule of Rebasing:** Never rebase commits that you have already pushed to a shared public branch (like `main`) where other teammates are basing work on them, because rebasing rewrites commits with brand-new IDs (SHAs)—if teammates already pulled the old commits, Git will think the histories diverged and force everyone through messy duplicate conflicts. On your own personal feature/PR branch, rebasing and interactive squashing (`git rebase -i HEAD~3`, where `HEAD~3` means the last 3 commits) are encouraged before merging!",
       keyTakeaway:
         "Use `git rebase main` to update your personal PR branch cleanly, and `git rebase -i HEAD~N` to squash messy 'wip' commits before asking for review.",
       diagram: {
@@ -330,7 +330,7 @@ export const GIT_GUIDE: FullGuide = {
         },
         {
           cmd: "git reset --soft HEAD~1",
-          desc: "Undo the last commit while keeping all its changes staged.",
+          desc: "Undo the last commit (`HEAD~1` = 1 commit before current `HEAD`) while keeping all its changes staged.",
           useCase: "Committed too early or on the wrong branch? Soft-reset, switch branch, and commit cleanly.",
           flags: [
             "`--mixed` (default): Undoes commit and unstages files, keeping edits in Working Directory.",
@@ -466,9 +466,9 @@ export const GIT_GUIDE: FullGuide = {
           example: "git bisect reset"
         },
         {
-          cmd: "git worktree add ../hotfix main",
-          desc: "Check out another branch in a separate folder simultaneously without stashing your current work.",
-          useCase: "Run tests or fix a production bug in `../hotfix` while your main folder stays untouched (`git worktree remove ../hotfix` when done).",
+          cmd: "git worktree add -b hotfix ../hotfix main",
+          desc: "Create a new `hotfix` branch from `main` in a separate sibling folder simultaneously without stashing your current work.",
+          useCase: "Run tests or fix a production bug in `../hotfix` while your main folder stays untouched (note: Git doesn't allow the exact same branch to be checked out in two worktrees at once; run `git worktree remove ../hotfix` when done).",
           example: "git worktree list"
         }
       ]

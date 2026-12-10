@@ -143,7 +143,7 @@ export const DIAGRAMS_PART_1: ArchitectureDiagram[] = [
       ${dLabel(370, 22, "COMPILE TIME (tsc / bundler)", "var(--c-blue)", 11)}
       ${dBox(18, 36, 135, 68, ".ts Source Code", "interface User { ... }", "var(--c-blue)", "var(--c-blue-soft)", "var(--c-blue)")}
       ${dBox(198, 36, 150, 68, "Type Checker", "Structural analysis", "var(--c-indigo)", "var(--c-indigo-soft)", "var(--c-indigo)")}
-      ${dBox(393, 36, 145, 68, "Type Erasure", "Strips types &amp; enums", "var(--c-blue)", "var(--c-blue-soft)", "var(--c-blue)")}
+      ${dBox(393, 36, 145, 68, "Type Erasure", "Strips types &amp; interfaces", "var(--c-blue)", "var(--c-blue-soft)", "var(--c-blue)")}
       ${dBox(583, 36, 138, 68, "Emitted .js", "Pure JavaScript", "var(--c-green)", "var(--c-green-soft)", "var(--c-green)")}
 
       ${dArrow(153, 70, 198, 70, "AST", "var(--c-blue)")}
@@ -224,7 +224,7 @@ export const DIAGRAMS_PART_1: ArchitectureDiagram[] = [
       270,
       `
       <rect x="18" y="20" width="704" height="54" rx="8" fill="var(--bg-card)" stroke="var(--c-red)" stroke-width="1.5"/>
-      ${dLabel(150, 51, "Between EVERY Phase:", "var(--c-red)", 11)}
+      ${dLabel(145, 51, "After Callbacks &amp; Phases:", "var(--c-red)", 10.5)}
       ${dBox(265, 29, 195, 36, "1. process.nextTick()", "Highest priority", "var(--c-red)", "var(--c-red-soft)", "var(--c-red)")}
       ${dBox(495, 29, 212, 36, "2. Promise Microtasks", "Promise.then / await", "var(--c-orange)", "var(--c-orange-soft)", "var(--c-orange)")}
       ${dArrow(460, 47, 495, 47, "", "var(--c-red)")}
@@ -251,12 +251,12 @@ export const DIAGRAMS_PART_1: ArchitectureDiagram[] = [
       "1. The Timers phase executes expired setTimeout() and setInterval() callbacks.",
       "2. Pending and Idle/Prepare phases handle deferred system callbacks and internal libuv housekeeping.",
       "3. The Poll phase retrieves new I/O events and executes I/O callbacks, blocking briefly if no timers or setImmediate() are waiting.",
-      "4. Check runs setImmediate(), Close handles cleanup, and process.nextTick() plus Promise queues drain between every phase transition."
+      "4. Check runs setImmediate(), Close handles cleanup, and since Node v11+, process.nextTick() plus Promise queues drain after every callback and between phases."
     ],
     explanation:
       "Think of the Node.js Event Loop as a six-station subway train circling a track. At every station, the train stops to handle one category of work—timers at Station 1, incoming network/disk data at Station 4 (**Poll**), and `setImmediate` at Station 5 (**Check**). Before the train is allowed to leave any station, express couriers (**Microtasks**) must clear their entire bag.\n\nIn Node.js, `process.nextTick()` is an even faster express lane than `Promise.then`. Between every `libuv` phase, Node drains the `nextTick` queue first and the `Promise` microtask queue second. That is why calling `setImmediate()` inside an `fs.readFile` callback always runs before `setTimeout(..., 0)`: after the **Poll** phase, the loop immediately enters **Check**.",
     keyTakeaway:
-      "Node.js cycles through six libuv phases while draining process.nextTick and Promise microtasks between every phase transition."
+      "Node.js cycles through six libuv phases while draining process.nextTick and Promise microtasks after every callback and between phase transitions."
   },
   {
     id: "node-streams",
@@ -347,7 +347,7 @@ export const DIAGRAMS_PART_1: ArchitectureDiagram[] = [
       ${dBox(16, 36, 134, 64, "1. SQL Query", "SELECT * FROM users", "var(--c-blue)", "var(--c-blue-soft)", "var(--c-blue)")}
       ${dBox(190, 36, 144, 64, "2. Parser", "Lexer &amp; Parse Tree", "var(--c-indigo)", "var(--c-indigo-soft)", "var(--c-indigo)")}
       ${dBox(374, 36, 162, 64, "3. Query Optimizer", "Cost-based Plan", "var(--c-orange)", "var(--c-orange-soft)", "var(--c-orange)")}
-      ${dBox(576, 36, 146, 64, "4. Executor", "Volcano Pull Model", "var(--c-green)", "var(--c-green-soft)", "var(--c-green)")}
+      ${dBox(576, 36, 146, 64, "4. Executor", "Pull-Based Row Pipeline", "var(--c-green)", "var(--c-green-soft)", "var(--c-green)")}
 
       ${dBox(374, 158, 162, 58, "Catalog &amp; Stats", "Row counts, histograms", "var(--border)", "var(--bg-muted)")}
       ${dBox(576, 158, 146, 58, "Buffer Pool &amp; Disk", "8KB RAM pages / SSD", "var(--c-cyan)", "var(--c-cyan-soft)", "var(--c-cyan)")}
@@ -371,7 +371,7 @@ export const DIAGRAMS_PART_1: ArchitectureDiagram[] = [
       "4. Pages are fetched from the RAM Buffer Pool—or loaded from SSD on a cache miss—and streamed back to the client."
     ],
     explanation:
-      "SQL is declarative: you tell the database *what* groceries you want, not which aisles to walk down. The **Query Optimizer** acts like a GPS navigation system—checking live traffic (**table statistics**) to decide whether taking the highway (**index scan**) or side streets (**sequential scan**) will get you there fastest.\n\nFirst, the **Parser** validates syntax and builds an AST. Next, the **Optimizer** estimates I/O and CPU costs using catalog histograms to generate a physical execution plan. Finally, the **Executor** pulls tuples operator-by-operator from the **Buffer Pool** (in-memory 8KB pages), only hitting disk storage when a requested page is not already cached.",
+      "SQL is declarative: you tell the database *what* groceries you want, not which aisles to walk down. The **Query Optimizer** acts like a GPS navigation system—checking live traffic (**table statistics**) to decide whether taking the highway (**index scan**) or side streets (**sequential scan**) will get you there fastest.\n\nFirst, the **Parser** validates syntax and builds an AST. Next, the **Optimizer** estimates I/O and CPU costs using catalog histograms to generate a physical execution plan. Finally, the **Executor** pulls rows step-by-step (known as the Volcano pull model) from the **Buffer Pool** (in-memory 8KB pages), only hitting disk storage when a requested page is not already cached.",
     keyTakeaway:
       "Databases separate what you ask for from how it is fetched by compiling SQL through a cost-based optimizer before touching storage pages."
   },

@@ -196,7 +196,7 @@ export const DOCKER_GUIDE: FullGuide = {
         { cmd: "docker run -d --name mongo -p 27017:27017 -v mongodata:/data/db mongo:8", desc: "Start a persistent local MongoDB 8 container." },
         { cmd: "docker exec -it mongo mongosh", desc: "Open the MongoDB shell (mongosh) inside a running Mongo container." },
         { cmd: "docker run --rm -it --entrypoint sh <image>", desc: "Override an image's ENTRYPOINT with `sh` so you can inspect files even if the app normally crashes on boot." },
-        { cmd: "docker debug <container|image>", desc: "Attach a built-in debug shell toolbox into minimal/distroless containers that have no `sh` or `bash` installed." }
+        { cmd: "docker debug <container|image>", desc: "Attach a built-in debug shell toolbox into minimal/distroless containers that have no `sh` or `bash` installed (Docker Desktop)." }
       ]
     },
     {
@@ -208,7 +208,7 @@ export const DOCKER_GUIDE: FullGuide = {
       explanation:
         "Images live in **Registries** like Docker Hub (`docker.io`), GitHub Container Registry (`ghcr.io`), or AWS ECR. Every image name follows `<registry>/<namespace>/<repo>:<tag>`. When you omit `<registry>`, Docker defaults to Docker Hub; when you omit `<tag>`, it defaults to `:latest`.\n\nOver weeks of building images, unused dangling layers and BuildKit caches silently eat 20–50 GB of SSD space. `docker system df` shows exactly where disk space went, and `docker system prune` safely cleans up stopped containers, unused networks, dangling images, and build cache.",
       keyTakeaway:
-        "Check `docker system df` regularly and run `docker system prune -af` when you need to reclaim disk space safely.",
+        "Check `docker system df` regularly. Run `docker system prune` to remove only dangling clutter, or `docker system prune -af` when you want to wipe ALL unused cached images too (note: `-f` skips confirmation and `-a` forces re-downloading unused images next time).",
       commands: [
         { cmd: "docker images", desc: "List all locally cached images (alias: docker image ls)." },
         { cmd: "docker pull <image>:<tag>", desc: "Download an image from a registry without starting a container.", example: "docker pull postgres:17-alpine" },
@@ -247,7 +247,7 @@ export const DOCKER_GUIDE: FullGuide = {
           ${dLabel(183, 42, "Stage 1: Builder (node:22-alpine AS builder)", "var(--c-yellow)", 11)}
           ${dBox(35, 58, 296, 38, "COPY package*.json ./", "Invalidated only on dep change", "var(--c-blue)", "var(--c-blue-soft)")}
           ${dBox(35, 104, 296, 46, "RUN --mount=type=cache,target=/root/.npm npm ci", "Reuses host BuildKit npm cache!", "var(--c-cyan)", "var(--c-cyan-soft)")}
-          ${dBox(35, 158, 296, 48, "COPY . . && npm run build", "Produces dist/ (devDeps stay here)", "var(--c-orange)", "var(--c-orange-soft)")}
+          ${dBox(35, 158, 296, 48, "COPY . . + RUN npm run build", "Produces dist/ (devDeps stay here)", "var(--c-orange)", "var(--c-orange-soft)")}
 
           ${dArrow(348, 130, 415, 130, "COPY --from=builder", "var(--c-green)")}
 
@@ -359,7 +359,7 @@ dist
       color: "pink",
       summary: "How to persist database data safely across container restarts and share local code during dev",
       explanation:
-        "Because a container's writable layer disappears when you run `docker rm`, you need external storage mounts for anything you want to keep. Docker gives you three mount types:\n\n1. **Named Volumes** (`-v pgdata:/var/lib/postgresql/data`): Managed by Docker in `/var/lib/docker/volumes/`. Best for databases, Redis persistence, and production state—fast, portable, and safe from accidental deletion.\n2. **Bind Mounts** (`-v $(pwd):/app`): Maps an exact folder on your laptop directly into the container. Best for local development hot-reloading.\n3. **tmpfs Mounts** (`--tmpfs /app/cache`): Stored strictly in host RAM, never written to disk. Ideal for secrets or ephemeral scratch files.",
+        "Because a container's writable layer disappears when you run `docker rm`, you need external storage mounts for anything you want to keep. (Note: `$(pwd)` below works in bash, zsh, and PowerShell; in Windows `cmd.exe`, use `%cd%` instead.) Docker gives you three mount types:\n\n1. **Named Volumes** (`-v pgdata:/var/lib/postgresql/data`): Managed by Docker. Best for databases, Redis persistence, and production state—fast, portable, and safe from accidental deletion.\n2. **Bind Mounts** (`-v $(pwd):/app`): Maps an exact folder on your laptop directly into the container. Best for local development hot-reloading.\n3. **tmpfs Mounts** (`--tmpfs /app/cache`): Stored strictly in host RAM, never written to disk. Ideal for secrets or ephemeral scratch files.",
       keyTakeaway:
         "Use Named Volumes for database state in production, Bind Mounts (or Compose Watch) for local source code, and tmpfs for sensitive in-memory files.",
       diagram: {
@@ -370,7 +370,7 @@ dist
           `
           ${dBox(25, 30, 215, 175, "", "", "var(--c-green)", "var(--bg-card)")}
           ${dLabel(132, 54, "Container Filesystem", "var(--c-green)", 11.5)}
-          ${dBox(42, 72, 180, 38, "/var/lib/pg/data", "Database files", "var(--c-orange)", "var(--c-orange-soft)")}
+          ${dBox(42, 72, 180, 38, "/var/lib/postgresql/data", "Database files", "var(--c-orange)", "var(--c-orange-soft)")}
           ${dBox(42, 118, 180, 38, "/app/src", "Live source code", "var(--c-blue)", "var(--c-blue-soft)")}
           ${dBox(42, 164, 180, 30, "/run/secrets", "Ephemeral keys", "var(--c-purple)", "var(--c-purple-soft)")}
 
@@ -378,7 +378,7 @@ dist
           ${dArrow(240, 137, 355, 132, "Bind Mount", "var(--c-blue)")}
           ${dArrow(240, 179, 355, 192, "tmpfs", "var(--c-purple)")}
 
-          ${dBox(355, 28, 380, 56, "Docker-Managed Volume (pgdata)", "/var/lib/docker/volumes/pgdata (Best for DBs)", "var(--c-orange)", "var(--c-orange-soft)", "var(--c-orange)")}
+          ${dBox(355, 28, 380, 56, "Docker-Managed Volume (pgdata)", "Managed by Docker (Linux: /var/lib/docker/volumes/...)", "var(--c-orange)", "var(--c-orange-soft)", "var(--c-orange)")}
           ${dBox(355, 98, 380, 56, "Host Folder Bind Mount (./src)", "Your laptop project folder (Best for Dev)", "var(--c-blue)", "var(--c-blue-soft)", "var(--c-blue)")}
           ${dBox(355, 168, 380, 48, "Host RAM Only (tmpfs)", "Never hits disk; wiped on container stop", "var(--c-purple)", "var(--c-purple-soft)", "var(--c-purple)")}
           `
@@ -545,12 +545,13 @@ volumes:
           example: "docker exec -it pgvec psql -U postgres -c 'CREATE EXTENSION IF NOT EXISTS vector;'"
         },
         {
-          cmd: "docker run -d --name es -e discovery.type=single-node -e xpack.security.enabled=false -p 9200:9200 elasticsearch:8.17.0",
+          cmd: "docker run -d --name es -e discovery.type=single-node -e xpack.security.enabled=false -e ES_JAVA_OPTS=\"-Xms512m -Xmx512m\" -p 9200:9200 docker.elastic.co/elasticsearch/elasticsearch:8.17.0",
           desc: "5. Elasticsearch 8 — Distributed full-text search and log analytics engine.",
           useCase: "Use for typo-tolerant search bars, faceted e-commerce filtering, autocomplete, and searching millions of application logs.",
           flags: [
             "`-e discovery.type=single-node`: Tells Elasticsearch to run as a standalone dev node instead of waiting for cluster peers.",
             "`-e xpack.security.enabled=false`: Disables TLS/auth locally so you can curl `http://localhost:9200` immediately in dev.",
+            "`-e ES_JAVA_OPTS=\"-Xms512m -Xmx512m\"`: Caps JVM heap to 512 MB so it won't OOM-crash on laptops with 2–4 GB Docker RAM.",
             "`-p 9200:9200`: Exposes Elasticsearch's HTTP REST API port."
           ],
           example: "curl http://localhost:9200/_cluster/health"
@@ -564,7 +565,7 @@ volumes:
             "`-p 6334:6334`: High-throughput gRPC port for fast vector upserts.",
             "`-v qdrant_data:/qdrant/storage`: Persists vector collections and HNSW graphs on disk."
           ],
-          example: "open http://localhost:6333/dashboard"
+          example: "Open http://localhost:6333/dashboard in your browser"
         },
         {
           cmd: "docker run -d --name clickhouse -p 8123:8123 -p 9000:9000 -v ch_data:/var/lib/clickhouse clickhouse/clickhouse-server",
@@ -606,7 +607,7 @@ volumes:
             "`-p 15672:15672`: Built-in Management Web Dashboard (login: `guest` / `guest`).",
             "`rabbitmq:4-management-alpine`: The `-management` tag includes the web UI plugin pre-enabled."
           ],
-          example: "open http://localhost:15672"
+          example: "Open http://localhost:15672 in your browser"
         },
         {
           cmd: "docker run -d --name kafka -p 9092:9092 apache/kafka:latest",
@@ -647,7 +648,7 @@ volumes:
             "`-v /var/run/docker.sock:/var/run/docker.sock`: Lets Traefik listen to Docker events so it sees new containers start/stop automatically.",
             "`--api.insecure=true --providers.docker=true`: Enables the dev dashboard and Docker label provider."
           ],
-          example: "open http://localhost:8081"
+          example: "Open http://localhost:8081 in your browser"
         },
         {
           cmd: "docker run -d --name minio -p 9000:9000 -p 9001:9001 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin -v miniodata:/data minio/minio server /data --console-address ':9001'",
@@ -659,7 +660,7 @@ volumes:
             "`-e MINIO_ROOT_USER/PASSWORD`: Sets login & S3 access keys.",
             "`server /data --console-address ':9001'`: Starts MinIO storage server and binds the web console to port `9001`."
           ],
-          example: "open http://localhost:9001"
+          example: "Open http://localhost:9001 in your browser"
         },
         {
           cmd: "docker run -d --name mailpit -p 1025:1025 -p 8025:8025 axllent/mailpit",
@@ -669,7 +670,7 @@ volumes:
             "`-p 1025:1025`: Fake SMTP port your backend sends emails to.",
             "`-p 8025:8025`: Web inbox UI showing every captured email, HTML preview, and headers."
           ],
-          example: "open http://localhost:8025"
+          example: "Open http://localhost:8025 in your browser"
         },
         {
           cmd: "docker run -d --name adminer -p 8082:8080 adminer",
@@ -678,7 +679,7 @@ volumes:
           flags: [
             "`-p 8082:8080`: Maps Adminer's internal port `8080` to `localhost:8082`."
           ],
-          example: "open http://localhost:8082"
+          example: "Open http://localhost:8082 in your browser"
         },
         {
           cmd: "docker run -d --name grafana -p 3001:3000 -v grafanadata:/var/lib/grafana grafana/grafana",
@@ -688,7 +689,7 @@ volumes:
             "`-p 3001:3000`: Maps Grafana's port `3000` to `3001` so it doesn't collide with your Next.js/Node app on `3000` (default login: `admin` / `admin`).",
             "`-v grafanadata:/var/lib/grafana`: Saves your dashboards and data-source configs."
           ],
-          example: "open http://localhost:3001"
+          example: "Open http://localhost:3001 in your browser"
         },
         {
           cmd: "docker run -d --name prometheus -p 9090:9090 -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus",
@@ -698,7 +699,7 @@ volumes:
             "`-p 9090:9090`: Prometheus web UI & PromQL query explorer.",
             "`-v $(pwd)/prometheus.yml:...`: Mounts your scrape-target config file into Prometheus."
           ],
-          example: "open http://localhost:9090"
+          example: "Open http://localhost:9090 in your browser"
         },
         {
           cmd: "docker run -d --name localstack -p 4566:4566 -v /var/run/docker.sock:/var/run/docker.sock localstack/localstack",

@@ -63,7 +63,7 @@ export const DIAGRAMS_LIST2_C: ArchitectureDiagram[] = [
       ${dLabel(28, 30, "WRITE SIDE (Commands &amp; Immutable Facts)", "var(--c-blue)", 10, "start")}
 
       ${dBox(28, 44, 105, 56, "Client", "POST /orders", "var(--c-blue)", "var(--bg-card)", "var(--c-blue)")}
-      ${dBox(178, 44, 130, 56, "Command Handler", "Validate Invariants", "var(--c-cyan)", "var(--bg-card)", "var(--c-cyan)")}
+      ${dBox(178, 44, 130, 56, "Command Handler", "Validate Business Rules", "var(--c-cyan)", "var(--bg-card)", "var(--c-cyan)")}
       ${dBox(358, 44, 155, 56, "Aggregate", "OrderState.apply()", "var(--c-indigo)", "var(--bg-card)", "var(--c-indigo)")}
       ${dBox(563, 44, 168, 56, "Event Store", "Append-Only Log", "var(--c-purple)", "var(--bg-card)", "var(--c-purple)")}
 
@@ -193,7 +193,7 @@ export const DIAGRAMS_LIST2_C: ArchitectureDiagram[] = [
       "4. The trace backend stitches all spans sharing the same traceId into a causal waterfall, instantly exposing which hop caused the latency spike."
     ],
     explanation:
-      "When a package crosses four shipping hubs and arrives three days late, a single tracking number printed on the box lets you see the exact warehouse where it sat idle. In microservices, a `traceId` is that tracking number, and each hub's timestamped scan is a **span**.\n\nUsing the W3C **traceparent** header (`version-traceId-parentId-flags`), **OpenTelemetry** propagates context across process and async queue boundaries. Each service records its own `span_id` and `parent_span_id` without blocking the request, shipping batches out-of-band to an `OTel Collector`. Because high-traffic systems generate millions of spans, tail-based sampling keeps 100% of error or slow traces while sampling healthy ones.",
+      "When a package crosses four shipping hubs and arrives three days late, a single tracking number printed on the box lets you see the exact warehouse where it sat idle. In microservices, a `traceId` is that tracking number, and each hub's timestamped scan is a **span**.\n\nUsing the W3C **traceparent** header (`version-traceId-parentId-flags`), **OpenTelemetry** propagates context across process and async queue boundaries. Each service records its own `span_id` and `parent_span_id` without blocking the request, shipping batches out-of-band to an `OTel Collector`. Because high-traffic systems generate millions of spans, **tail-based sampling** waits until a trace finishes so it can keep 100% of error or slow traces while sampling healthy ones.",
     keyTakeaway: "Propagating a shared traceId and parentSpanId via traceparent lets OpenTelemetry reconstruct exact cross-service causality and pinpoint latency bottlenecks."
   },
 
@@ -365,7 +365,7 @@ export const DIAGRAMS_LIST2_C: ArchitectureDiagram[] = [
       ${dArrow(494, 183, 516, 183, "", "var(--c-purple)")}
 
       <rect x="14" y="232" width="732" height="32" rx="5" fill="var(--bg-muted)" stroke="var(--border)" stroke-width="1"/>
-      <text x="380" y="252" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5" font-family="var(--font-mono), monospace">Compute Split:  99% GPU-hours in Pre-training  |  &lt;1% in SFT &amp; Post-training Alignment (with KL-penalty)</text>
+      <text x="380" y="252" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5" font-family="var(--font-mono), monospace">Compute Split:  99% GPU-hours in Pre-training  |  &lt;1% in SFT &amp; Post-training Alignment (KL-penalty keeps base skills intact)</text>
     `),
     steps: [
       "1. Pre-training consumes ~99% of total compute, training a transformer to predict the next token across trillions of web, book, and code tokens.",
@@ -419,8 +419,8 @@ export const DIAGRAMS_LIST2_C: ArchitectureDiagram[] = [
       "4. A tiny Draft Model rapidly guesses K tokens, and the large Target Model verifies all K tokens in one parallel forward pass, yielding 2-3x speedup with zero quality loss."
     ],
     explanation:
-      "Reading a 500-page book just to write the next single word is exhausting; keeping sticky notes on the key facts (**KV Cache**) lets you write each new word by glancing only at your notes. **Speculative Decoding** goes a step further: an intern drafts the next four words, and the senior editor checks all four in one glance.\n\nWithout a **KV Cache**, generating `N` tokens requires `O(N^2)` attention recomputations. Caching previous `K` and `V` tensors reduces each decode step to `O(N)`, shifting the bottleneck from FLOPs to **GPU HBM memory bandwidth**. **Speculative Decoding** exploits that idle compute by having a small draft model propose `K` tokens and using rejection sampling in one parallel target-model pass—guaranteeing mathematically identical output probabilities.",
-    keyTakeaway: "KV caching eliminates redundant O(N^2) attention work, while Speculative Decoding turns memory-bound sequential decoding into parallel batch verification."
+      "Reading a 500-page book just to write the next single word is exhausting; keeping sticky notes on the key facts (**KV Cache**) lets you write each new word by glancing only at your notes. **Speculative Decoding** goes a step further: an intern drafts the next four words, and the senior editor checks all four in one glance.\n\nWithout a **KV Cache**, generating `N` tokens repeats `O(t^2)` attention work at each step (`O(N^3)` total across `N` tokens). Caching previous `K` and `V` tensors drops each decode step to `O(t)` (`O(N^2)` total), shifting the bottleneck from FLOPs to **GPU HBM memory bandwidth**. **Speculative Decoding** exploits that idle compute by having a small draft model propose `K` tokens and using rejection sampling in one parallel target-model pass—guaranteeing mathematically identical output probabilities.",
+    keyTakeaway: "KV caching cuts total generation attention work from O(N^3) to O(N^2), while Speculative Decoding turns memory-bound sequential decoding into parallel batch verification."
   },
 
   {

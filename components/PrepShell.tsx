@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { usePrep } from "./PrepContext";
 import { DIAGRAM_TOPICS } from "@/lib/diagram-helpers";
 import { GUIDES } from "@/lib/guides";
+import { DSA_TOPICS } from "@/lib/dsa-guides";
 import type { TopicMeta } from "@/lib/topics";
 import {
   ArrowUpIcon,
@@ -28,9 +29,10 @@ interface SectionLink {
 interface PrepShellProps {
   topics: TopicMeta[];
   activeTopicId?: string;
-  activeRoute?: "home" | "diagrams" | "guides";
+  activeRoute?: "home" | "diagrams" | "guides" | "dsa";
   activeDiagramTopic?: string;
   activeGuideSlug?: string;
+  activeDsaSlug?: string;
   sections?: SectionLink[];
   children: React.ReactNode;
 }
@@ -41,6 +43,7 @@ export function PrepShell({
   activeRoute,
   activeDiagramTopic,
   activeGuideSlug,
+  activeDsaSlug,
   sections = [],
   children
 }: PrepShellProps) {
@@ -250,6 +253,40 @@ export function PrepShell({
                     <span className="topic-item-title">{t.title}</span>
                   </span>
                   <span className="topic-badge">{t.badge}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="sidebar-section">
+            <div className="sidebar-label">DSA</div>
+            <nav className="topic-nav">
+              {DSA_TOPICS.map((d) => (
+                <Link
+                  key={d.slug}
+                  href={`/dsa/${d.slug}`}
+                  className={`topic-item ${activeRoute === "dsa" && activeDsaSlug === d.slug ? "active" : ""}`}
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span className="topic-item-left">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="18" y1="20" x2="18" y2="10" />
+                      <line x1="12" y1="20" x2="12" y2="4" />
+                      <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    <span className="topic-item-title">{d.title}</span>
+                  </span>
+                  <span className="topic-badge">{d.badge}</span>
                 </Link>
               ))}
             </nav>

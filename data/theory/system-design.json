@@ -428,8 +428,8 @@
     "topic": "System Design",
     "subtopic": "Consensus Algorithms",
     "question": "What is the FLP Impossibility Result, and how do real systems work around it?",
-    "explanation": "The FLP theorem proves that in a completely asynchronous network—where messages can be delayed arbitrarily long and you can never tell if a node is dead or just slow—no deterministic consensus protocol can guarantee both safety and liveness if even one node can crash. Real systems like Raft and Paxos do not break this law; instead, they prioritize *safety* (never agreeing on wrong data) at all times, and achieve *liveness* (making progress) by assuming partial synchrony—using timeouts and randomized backoff so the cluster converges once the network stabilizes.",
-    "keyTakeaway": "FLP proves deterministic consensus cannot guarantee both safety and liveness in unbounded delays, so real protocols guarantee safety and use timeouts for liveness."
+    "explanation": "Imagine three friends trying to agree on a restaurant by text message, where any text can be delayed for hours. You can never tell if a silent friend is still thinking or dropped off the grid—so you cannot both guarantee an immediate answer AND guarantee nobody picks the wrong place.\n\nThe **FLP Impossibility Theorem** proves that in an **asynchronous network** (where message delays have no upper bound), no deterministic consensus algorithm can guarantee both **Safety** (everyone agrees on the same valid value) and **Liveness** (everyone eventually decides) if even one node can crash silently. Practical systems like **Raft** and **Paxos** work around FLP by using **randomized election timeouts** and assuming partial synchrony—sacrificing brief availability during rare message delays while strictly preserving Safety.",
+    "keyTakeaway": "FLP proves you cannot guarantee both 100% Safety and 100% Liveness in an unbounded asynchronous network with crash failures; Raft/Paxos use randomized timeouts to stay safe and recover liveness."
   },
   {
     "id": "sd-55",

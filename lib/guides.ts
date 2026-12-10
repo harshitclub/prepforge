@@ -22,6 +22,12 @@ export interface GuideCodeBlock {
   code: string;
 }
 
+export interface GuideQA {
+  q: string;
+  a: string;
+  code?: string;
+}
+
 export interface GuideSection {
   id: string;
   number: number;
@@ -36,6 +42,7 @@ export interface GuideSection {
   };
   codeBlocks?: GuideCodeBlock[];
   commands?: GuideCommand[];
+  qa?: GuideQA[];
 }
 
 export interface FullGuide {

@@ -400,8 +400,8 @@ export const DIAGRAMS_PART_2: ArchitectureDiagram[] = [
 
       <line x1="370" y1="15" x2="370" y2="245" stroke="var(--border)" stroke-width="1.5"/>
 
-      ${dLabel(555, 22, "Sliding Window (Smooth Boundary)", "var(--c-cyan)", 11.5, "middle")}
-      ${dBox(395, 40, 325, 52, "Rolling Window [t - W, t]", "Weighted prev + current window count", "var(--c-cyan)", "var(--c-cyan-soft)", "var(--c-cyan)")}
+      ${dLabel(555, 22, "Sliding Window Counter (Approx.)", "var(--c-cyan)", 11.5, "middle")}
+      ${dBox(395, 40, 325, 52, "Rolling Window Estimate", "Weighted prev + current window count", "var(--c-cyan)", "var(--c-cyan-soft)", "var(--c-cyan)")}
       ${dBox(395, 148, 325, 58, "Threshold Check", "count &lt;= Limit -&gt; Allow | &gt; Limit -&gt; 429", "var(--c-purple)", "var(--c-purple-soft)", "var(--c-purple)")}
       ${dArrow(557, 92, 557, 148, "", "var(--c-cyan)")}
       ${dLabel(568, 124, "Evaluate", "var(--c-cyan)", 9.5, "start")}
